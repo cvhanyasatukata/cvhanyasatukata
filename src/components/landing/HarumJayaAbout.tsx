@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { CheckCircle, Award, Shield, FileCheck2 } from "lucide-react";
+import { CheckCircle, Award, ShieldCheck, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface AboutProps {
@@ -10,49 +10,49 @@ interface AboutProps {
 
 export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
   return (
-    <section id="tentang" className="py-16 bg-white border-b border-gray-200">
+    <section id="tentang" className="py-16 sm:py-20 bg-white border-b border-slate-200">
       <div className="container mx-auto max-w-7xl px-4">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           
           {/* Image & Experience Badge */}
           <div className="lg:col-span-5 relative">
-            <div className="rounded-xl overflow-hidden shadow-xl border-4 border-white">
+            <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
               <img 
                 src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=80" 
-                alt="Proyek PT Harum Jaya"
+                alt="Proyek PT Hanya Satu Kata"
                 className="w-full h-80 sm:h-96 object-cover"
               />
             </div>
-            <div className="absolute -bottom-5 -right-3 sm:right-6 bg-[#243342] text-white p-5 rounded-lg shadow-xl border-2 border-amber-400 max-w-[220px]">
-              <p className="text-3xl font-black font-serif text-amber-400">15+ Tahun</p>
-              <p className="text-xs text-gray-200 font-medium mt-0.5">Pengalaman Dedikasi Konstruksi & Sertifikasi Terpercaya</p>
+            <div className="absolute -bottom-5 -right-3 sm:right-6 bg-slate-900 text-white p-5 rounded-xl shadow-2xl border-2 border-sky-400 max-w-[230px]">
+              <p className="text-3xl font-black font-sans text-sky-400">Terpercaya</p>
+              <p className="text-xs text-slate-300 font-medium mt-0.5">Komitmen Kualitas Konstruksi, Pasokan Leveransier &amp; Uji Sertifikasi</p>
             </div>
           </div>
 
           {/* Content */}
           <div className="lg:col-span-7 space-y-4">
-            <span className="text-[#c8232c] font-bold text-xs uppercase tracking-widest">
-              TENTANG PERUSAHAAN
+            <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
+              PROFIL PERUSAHAAN
             </span>
-            <h2 className="text-2xl sm:text-3xl font-serif font-black text-gray-900 leading-snug">
-              PT Harum Jaya: Mewujudkan Rencana Menjadi Kenyataan Nyata
+            <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 leading-snug">
+              PT HANYA SATU KATA: Solusi Terintegrasi Contractor &amp; Leveransier
             </h2>
-            <p className="text-gray-600 text-sm leading-relaxed">
-              Sebagai salah satu perusahaan konstruksi dan arsitektur terkemuka, <strong>PT HARUM JAYA</strong> berkomitmen memberikan standar kualitas tertinggi dalam setiap pengerjaan infrastruktur, gedung, serta pengembangan SDM konstruksi nasional melalui uji kompetensi resmi berlisensi BNSP.
+            <p className="text-slate-600 text-sm leading-relaxed">
+              <strong>PT HANYA SATU KATA</strong> beroperasi sebagai kontraktor umum (*general contractor*) dan leveransier terkemuka yang menyediakan jasa konstruksi terpadu, penyediaan pasokan material proyek secara tepat waktu, serta pusat sertifikasi tenaga kerja berlisensi resmi BNSP.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               {[
-                "Terlisensi Resmi BNSP & LPJK",
-                "Standar Mutu & Keselamatan K3",
-                "Didukung Tenaga Ahli Bersertifikat",
-                "Portofolio Proyek Swasta & Pemerintah",
-                "Peralatan & Teknologi Terkini",
-                "Komitmen Tepat Waktu & Anggaran",
+                "Penyedia Jasa Konstruksi & Leveransier",
+                "Lisensi Uji Kompetensi BNSP Resmi",
+                "Suplai Material & Alat Berat Terlengkap",
+                "Standar Mutu & Keselamatan K3 Ketat",
+                "Tim Ahli & Tenaga Kerja Terlatih",
+                "Jaminan Ketepatan Waktu & Anggaran",
               ].map((point, i) => (
-                <div key={i} className="flex items-center gap-2 text-xs sm:text-sm font-medium text-gray-800">
-                  <CheckCircle className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                <div key={i} className="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-800">
+                  <CheckCircle className="w-4 h-4 text-sky-600 flex-shrink-0" />
                   <span>{point}</span>
                 </div>
               ))}
@@ -61,16 +61,16 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
             <div className="pt-4 flex flex-wrap gap-3">
               <Button 
                 onClick={onOpenRegister}
-                className="bg-[#c8232c] hover:bg-red-800 text-white font-bold text-xs uppercase px-6"
+                className="bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs uppercase px-6 h-10 shadow-md shadow-sky-600/20"
               >
                 Daftar Sertifikasi BNSP
               </Button>
-              <a href="#proyek">
+              <a href="#layanan">
                 <Button 
                   variant="outline"
-                  className="border-gray-400 text-gray-800 hover:bg-gray-100 font-bold text-xs uppercase px-6"
+                  className="border-slate-300 text-slate-800 hover:bg-slate-100 font-bold text-xs uppercase px-6 h-10"
                 >
-                  Lihat Portofolio Proyek
+                  Katalog Leveransier
                 </Button>
               </a>
             </div>

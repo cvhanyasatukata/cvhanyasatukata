@@ -20,17 +20,17 @@ const Index: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white text-gray-800 flex flex-col font-sans selection:bg-amber-500 selection:text-white">
+    <div className="min-h-screen bg-white text-slate-800 flex flex-col font-sans selection:bg-sky-500 selection:text-white">
       {/* 1. Top Sub-header Bar */}
       <HarumJayaTopBar />
 
-      {/* 2. Main Company Header with Logo & Contacts */}
+      {/* 2. Main Company Header with HSK Logo & Contacts */}
       <HarumJayaHeader />
 
-      {/* 3. Dark Blue / Navy Navigation Bar with Icons & Search */}
+      {/* 3. Dark Charcoal/Navy Navigation Bar */}
       <HarumJayaNavbar onOpenRegister={handleOpenRegister} />
 
-      {/* 4. Exact Matching Hero Banner */}
+      {/* 4. Hero Banner & Content Sections */}
       <main className="flex-1">
         <HarumJayaHero onOpenRegister={handleOpenRegister} />
         <HarumJayaServices onOpenRegister={handleOpenRegister} />

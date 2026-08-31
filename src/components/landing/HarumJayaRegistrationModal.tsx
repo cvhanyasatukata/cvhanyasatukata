@@ -40,7 +40,7 @@ export const HarumJayaRegistrationModal: React.FC<RegistrationModalProps> = ({
       spread: 70,
       origin: { y: 0.6 }
     });
-    showSuccess(`Pendaftaran SKK BNSP atas nama ${name} berhasil dikirim!`);
+    showSuccess(`Pendaftaran Sertifikasi BNSP atas nama ${name} berhasil dikirim!`);
   };
 
   const handleClose = () => {
@@ -54,16 +54,16 @@ export const HarumJayaRegistrationModal: React.FC<RegistrationModalProps> = ({
         {!submitted ? (
           <>
             <DialogHeader className="border-b pb-3">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded bg-amber-500 text-white flex items-center justify-center">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-lg bg-sky-600 text-white flex items-center justify-center shadow-md">
                   <Award className="w-5 h-5" />
                 </div>
                 <div>
-                  <DialogTitle className="text-lg font-serif font-bold text-gray-900">
-                    Formulir Pendaftaran Sertifikat Kompetensi (BNSP)
+                  <DialogTitle className="text-lg font-sans font-bold text-slate-900">
+                    Formulir Uji Kompetensi &amp; Sertifikat (BNSP)
                   </DialogTitle>
-                  <DialogDescription className="text-xs text-gray-600">
-                    LSP / Tempat Uji Kompetensi PT Harum Jaya Terlisensi Resmi BNSP
+                  <DialogDescription className="text-xs text-slate-500">
+                    PT HANYA SATU KATA - Tempat Uji Kompetensi Terlisensi Resmi BNSP
                   </DialogDescription>
                 </div>
               </div>
@@ -102,7 +102,7 @@ export const HarumJayaRegistrationModal: React.FC<RegistrationModalProps> = ({
                   <Input
                     id="email"
                     type="email"
-                    placeholder="email@domain.com"
+                    placeholder="email@perusahaan.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
@@ -143,30 +143,30 @@ export const HarumJayaRegistrationModal: React.FC<RegistrationModalProps> = ({
               <div className="pt-3">
                 <Button 
                   type="submit" 
-                  className="w-full bg-[#243342] hover:bg-neutral-900 text-amber-400 font-bold uppercase text-xs h-10 tracking-wider shadow"
+                  className="w-full bg-slate-900 hover:bg-sky-600 text-sky-400 hover:text-white font-bold uppercase text-xs h-10 tracking-wider shadow-md transition-colors"
                 >
                   KIRIM PENDAFTARAN SEKARANG
                 </Button>
-                <p className="text-[10px] text-center text-gray-500 mt-2">
-                  Petugas LSP PT Harum Jaya akan segera menghubungi nomor WhatsApp Anda untuk konfirmasi jadwal uji kompetensi.
+                <p className="text-[10px] text-center text-slate-500 mt-2">
+                  Petugas PT Hanya Satu Kata akan segera menghubungi nomor WhatsApp Anda untuk konfirmasi jadwal uji kompetensi.
                 </p>
               </div>
             </form>
           </>
         ) : (
           <div className="py-6 text-center space-y-4">
-            <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <DialogTitle className="text-xl font-serif font-bold text-gray-900">
+            <DialogTitle className="text-xl font-sans font-bold text-slate-900">
               Pendaftaran Berhasil Dikirim!
             </DialogTitle>
-            <p className="text-xs text-gray-600 max-w-sm mx-auto">
-              Terima kasih, berkas pendaftaran Anda telah tercatat pada sistem registrasi Uji Kompetensi PT Harum Jaya. Tim kami akan segera melakukan verifikasi berkas.
+            <p className="text-xs text-slate-600 max-w-sm mx-auto">
+              Terima kasih, berkas pendaftaran Anda telah tercatat pada sistem registrasi Uji Kompetensi PT Hanya Satu Kata. Tim kami akan segera melakukan verifikasi berkas.
             </p>
             <div className="pt-2">
-              <Button onClick={handleClose} className="bg-[#243342] text-amber-400 text-xs px-6 font-bold uppercase">
-                Tutup & Kembali
+              <Button onClick={handleClose} className="bg-slate-900 text-sky-400 text-xs px-6 font-bold uppercase hover:bg-slate-800">
+                Tutup &amp; Selesai
               </Button>
             </div>
           </div>

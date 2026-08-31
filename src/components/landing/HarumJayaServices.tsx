@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Building2, Award, HardHat, Home, Wrench, ShieldCheck } from "lucide-react";
+import { Building2, Award, HardHat, Truck, Wrench, ShieldCheck, Layers, PackageCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface ServicesProps {
@@ -14,58 +14,58 @@ export const HarumJayaServices: React.FC<ServicesProps> = ({ onOpenRegister }) =
       icon: Award,
       title: "Sertifikasi Kompetensi Kerja (SKK)",
       desc: "Uji kompetensi terlisensi BNSP & LPJK untuk Tenaga Ahli & Terampil bidang Konstruksi, Arsitektur, dan Sipil.",
-      badge: "Terlisensi BNSP",
-      action: "Daftar SKK",
+      badge: "Lisensi BNSP",
+      action: "Daftar Sertifikasi",
+    },
+    {
+      icon: Truck,
+      title: "Jasa Leveransier & Pengadaan",
+      desc: "Suplai material konstruksi berkualitas tinggi, agregat pasir/batu, besi beton, semen, dan logistik proyek tepat waktu.",
+      badge: "Leveransier",
+      action: "Pesan Material",
     },
     {
       icon: Building2,
-      title: "Konstruksi & Kontraktor Gedung",
-      desc: "Pelaksanaan pembangunan gedung komersial, fasilitas publik, perumahan, serta infrastruktur berskala nasional.",
-      badge: "Konstruksi",
-      action: "Konsultasi",
+      title: "General Contractor Gedung",
+      desc: "Pembangunan fisik gedung perkantoran, fasilitas komersial, perumahan, dan infrastruktur berskala nasional.",
+      badge: "Kontraktor",
+      action: "Konsultasi Proyek",
     },
     {
       icon: HardHat,
       title: "Arsitektur & Desain Struktur",
-      desc: "Perencanaan gambar kerja arsitektur 3D modern, perhitungan struktur tahan gempa, dan manajemen konstruksi.",
-      badge: "Desain 3D",
+      desc: "Perencanaan gambar teknik 3D modern, analisis kelayakan struktur tahan gempa, dan manajemen biaya RAB.",
+      badge: "Arsitektur",
       action: "Lihat Desain",
+    },
+    {
+      icon: PackageCheck,
+      title: "Sewa & Pengadaan Alat Berat",
+      desc: "Penyediaan armada excavator, crane, dump truck, dan perlengkapan konstruksi modern dengan operator bersertifikat.",
+      badge: "Alat Berat",
+      action: "Sewa Alat",
     },
     {
       icon: ShieldCheck,
       title: "Pelatihan K3 Konstruksi",
-      desc: "Bimbingan teknis Kesehatan dan Keselamatan Kerja (K3) standar Kementerian Ketenagakerjaan.",
-      badge: "Diklat K3",
-      action: "Ikuti Diklat",
-    },
-    {
-      icon: Home,
-      title: "Harum Jaya Guest House",
-      desc: "Fasilitas akomodasi dan penginapan representatif yang nyaman bagi para mitra, peserta pelatihan, dan tamu.",
-      badge: "Akomodasi",
-      action: "Reservasi",
-    },
-    {
-      icon: Wrench,
-      title: "Konsultasi & Pengawasan Proyek",
-      desc: "Layanan supervisi profesional untuk menjamin mutu, ketepatan waktu, dan efisiensi anggaran pembangunan.",
-      badge: "Supervisi",
-      action: "Hubungi Kami",
+      desc: "Bimbingan teknis K3 (Kesehatan dan Keselamatan Kerja) sesuai standar ketat Kementerian Ketenagakerjaan.",
+      badge: "K3 Standar",
+      action: "Ikuti Bimtek",
     },
   ];
 
   return (
-    <section id="layanan" className="py-16 bg-gray-50 border-b border-gray-200">
+    <section id="layanan" className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
       <div className="container mx-auto max-w-7xl px-4">
         
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-[#c8232c] font-bold text-xs uppercase tracking-widest">
-            BIDANG USAHA & LAYANAN UNGGULAN
+          <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
+            BIDANG USAHA &amp; LAYANAN UTAMA
           </span>
-          <h2 className="text-2xl sm:text-3xl font-serif font-black text-gray-900 mt-1">
-            Solusi Terpadu Konstruksi, Arsitektur & Sertifikasi Kerja
+          <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">
+            Solusi Terpadu Contractor, Leveransier &amp; Sertifikasi
           </h2>
-          <div className="w-20 h-1 bg-[#c8232c] mx-auto mt-3 rounded-full" />
+          <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -74,31 +74,31 @@ export const HarumJayaServices: React.FC<ServicesProps> = ({ onOpenRegister }) =
             return (
               <div 
                 key={idx}
-                className="bg-white rounded-lg p-6 border border-gray-200 shadow-sm hover:shadow-md hover:border-amber-500 transition-all flex flex-col justify-between"
+                className="bg-white rounded-xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-sky-500 transition-all flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-lg bg-[#243342] text-amber-400 flex items-center justify-center shadow-inner">
+                    <div className="w-12 h-12 rounded-xl bg-slate-900 text-sky-400 flex items-center justify-center shadow-inner group-hover:bg-sky-500 group-hover:text-white transition-colors">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <span className="text-[11px] font-bold uppercase bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded">
+                    <span className="text-[11px] font-bold uppercase bg-sky-50 text-sky-700 border border-sky-200 px-2.5 py-0.5 rounded-full">
                       {item.badge}
                     </span>
                   </div>
-                  <h3 className="font-serif font-bold text-lg text-gray-900 mb-2">
+                  <h3 className="font-sans font-bold text-lg text-slate-900 mb-2 group-hover:text-sky-600 transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
+                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-gray-100">
+                <div className="mt-6 pt-4 border-t border-slate-100">
                   <Button 
                     variant="outline" 
                     size="sm"
                     onClick={onOpenRegister}
-                    className="w-full text-xs font-bold border-gray-300 hover:bg-[#243342] hover:text-amber-400 hover:border-[#243342] transition-colors"
+                    className="w-full text-xs font-bold border-slate-300 group-hover:bg-slate-900 group-hover:text-sky-400 group-hover:border-slate-900 transition-colors"
                   >
                     {item.action} &rarr;
                   </Button>

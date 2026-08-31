@@ -2,84 +2,80 @@
 
 import React from "react";
 import { Mail, Phone, MapPin, Globe, ChevronRight } from "lucide-react";
+import { HskLogo } from "./HskLogo";
 
 export const HarumJayaFooter: React.FC = () => {
   return (
-    <footer className="bg-[#1a2530] text-gray-300 border-t-4 border-amber-500 text-xs">
+    <footer className="bg-[#0f172a] text-slate-300 border-t-4 border-sky-500 text-xs">
       <div className="container mx-auto max-w-7xl px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           
           {/* Brand Col */}
-          <div className="space-y-3">
-            <h3 className="text-xl font-serif font-black text-white tracking-tight">
-              PT HARUM JAYA
-            </h3>
-            <p className="text-xs italic text-red-400 font-serif font-semibold">
-              We engineer your plan to a reality
-            </p>
-            <p className="text-gray-400 text-xs leading-relaxed pt-1">
-              Perusahaan jasa konstruksi, perancangan arsitektur, pengawasan sipil, serta tempat uji kompetensi kerja terlisensi resmi BNSP di Indonesia.
+          <div className="space-y-4">
+            <HskLogo size="md" lightMode={true} />
+            <p className="text-slate-400 text-xs leading-relaxed pt-1">
+              Perusahaan General Contractor, Leveransier Suplai Material &amp; Alat Berat, serta Pusat Pelatihan &amp; Tempat Uji Kompetensi Kerja berlisensi resmi BNSP di Indonesia.
             </p>
           </div>
 
           {/* Quick Links */}
           <div className="space-y-3">
-            <h4 className="text-sm font-bold text-amber-400 uppercase tracking-wider border-b border-gray-700 pb-2">
-              Menu Cepat
+            <h4 className="text-sm font-bold text-sky-400 uppercase tracking-wider border-b border-slate-800 pb-2">
+              Menu Utama
             </h4>
-            <ul className="space-y-1.5 text-gray-300">
-              <li><a href="#tentang" className="hover:text-amber-400 flex items-center gap-1"><ChevronRight className="w-3 h-3 text-amber-500" /> Profil Perusahaan</a></li>
-              <li><a href="#proyek" className="hover:text-amber-400 flex items-center gap-1"><ChevronRight className="w-3 h-3 text-amber-500" /> Galeri Proyek</a></li>
-              <li><a href="#layanan" className="hover:text-amber-400 flex items-center gap-1"><ChevronRight className="w-3 h-3 text-amber-500" /> Sertifikasi BNSP</a></li>
-              <li><a href="#guesthouse" className="hover:text-amber-400 flex items-center gap-1"><ChevronRight className="w-3 h-3 text-amber-500" /> Harum Jaya Guest House</a></li>
-              <li><a href="#karir" className="hover:text-amber-400 flex items-center gap-1"><ChevronRight className="w-3 h-3 text-amber-500" /> Karir & Lowongan</a></li>
+            <ul className="space-y-1.5 text-slate-300">
+              <li><a href="#tentang" className="hover:text-sky-400 flex items-center gap-1"><ChevronRight className="w-3 h-3 text-sky-500" /> Profil Perusahaan</a></li>
+              <li><a href="#proyek" className="hover:text-sky-400 flex items-center gap-1"><ChevronRight className="w-3 h-3 text-sky-500" /> Portofolio Kontraktor</a></li>
+              <li><a href="#layanan" className="hover:text-sky-400 flex items-center gap-1"><ChevronRight className="w-3 h-3 text-sky-500" /> Pasokan Leveransier</a></li>
+              <li><a href="#layanan" className="hover:text-sky-400 flex items-center gap-1"><ChevronRight className="w-3 h-3 text-sky-500" /> Sertifikasi Uji BNSP</a></li>
+              <li><a href="#tentang" className="hover:text-sky-400 flex items-center gap-1"><ChevronRight className="w-3 h-3 text-sky-500" /> Legalitas &amp; Izin Usaha</a></li>
             </ul>
           </div>
 
           {/* Training / BNSP */}
           <div className="space-y-3">
-            <h4 className="text-sm font-bold text-amber-400 uppercase tracking-wider border-b border-gray-700 pb-2">
-              Layanan Sertifikasi
+            <h4 className="text-sm font-bold text-sky-400 uppercase tracking-wider border-b border-slate-800 pb-2">
+              Layanan Utama
             </h4>
-            <ul className="space-y-1.5 text-gray-300">
-              <li><span className="text-gray-400">• Sertifikat Kompetensi Kerja (SKK)</span></li>
-              <li><span className="text-gray-400">• Pelaksana Bangunan Gedung</span></li>
-              <li><span className="text-gray-400">• Petugas Keselamatan K3 Konstruksi</span></li>
-              <li><span className="text-gray-400">• Drafter Arsitektur & BIM 3D</span></li>
-              <li><span className="text-gray-400">• Pengawas Lapangan Struktur Sipil</span></li>
+            <ul className="space-y-1.5 text-slate-400">
+              <li>• General Contractor Bangunan Gedung</li>
+              <li>• Leveransier Material Agregat &amp; Baja</li>
+              <li>• Pengadaan &amp; Rental Alat Berat</li>
+              <li>• Sertifikasi Tenaga Kerja (SKK BNSP)</li>
+              <li>• Bimbingan Ahli K3 Konstruksi</li>
             </ul>
           </div>
 
           {/* Contact Col */}
           <div className="space-y-3">
-            <h4 className="text-sm font-bold text-amber-400 uppercase tracking-wider border-b border-gray-700 pb-2">
-              Kantor Pusat
+            <h4 className="text-sm font-bold text-sky-400 uppercase tracking-wider border-b border-slate-800 pb-2">
+              Kantor Operasional
             </h4>
-            <div className="space-y-2 text-gray-300">
+            <div className="space-y-2 text-slate-300">
               <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
-                <span>Banda Aceh, Aceh - Indonesia</span>
+                <MapPin className="w-4 h-4 text-sky-400 flex-shrink-0 mt-0.5" />
+                <span>Jakarta / Kantor Cabang Wilayah Indonesia</span>
               </div>
               <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-amber-400 flex-shrink-0" />
-                <span>(0651) 8016088</span>
+                <Phone className="w-4 h-4 text-sky-400 flex-shrink-0" />
+                <span>(021) 8899-2345 / 0812-3456-7890</span>
               </div>
               <div className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-amber-400 flex-shrink-0" />
-                <span>pt.harumjaya@yahoo.co.id</span>
+                <Mail className="w-4 h-4 text-sky-400 flex-shrink-0" />
+                <span>info@hanyasatukata.co.id</span>
               </div>
               <div className="flex items-center gap-2">
-                <Globe className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                <span>www.harumjaya.co.id</span>
+                <Globe className="w-4 h-4 text-sky-400 flex-shrink-0" />
+                <span>www.hanyasatukata.co.id</span>
               </div>
             </div>
           </div>
 
         </div>
 
-        <div className="mt-10 pt-6 border-t border-gray-800 text-center text-gray-500 text-[11px] flex flex-col sm:flex-row justify-between items-center gap-2">
-          <p>© {new Date().getFullYear()} PT HARUM JAYA Construction & Architecture Company. All Rights Reserved.</p>
-          <p className="text-gray-400">Lisensi Lembaga Sertifikasi Profesi Resmi BNSP</p>
+        <div className="mt-10 pt-6 border-t border-slate-800 text-center text-slate-500 text-[11px] flex flex-col sm:flex-row justify-between items-center gap-2">
+          <p>© {new Date().getFullYear()} PT HANYA SATU KATA (Contractor &amp; Leveransier). All Rights Reserved.</p>
+          <p className="text-sky-400 font-medium">Mitra Kontraktor &amp; Leveransier Terpercaya</p>
         </div>
       </div>
     </footer>
