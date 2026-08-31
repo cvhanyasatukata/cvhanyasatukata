@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { HarumJayaTopBar } from "@/components/landing/HarumJayaTopBar";
 import { HarumJayaHeader } from "@/components/landing/HarumJayaHeader";
 import { HarumJayaNavbar } from "@/components/landing/HarumJayaNavbar";
@@ -10,27 +10,24 @@ import { HarumJayaRegistrationModal } from "@/components/landing/HarumJayaRegist
 import { HarumJayaFooter } from "@/components/landing/HarumJayaFooter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { 
   Search, 
   Award, 
   ShieldCheck, 
   Truck, 
-  FileText, 
   CheckCircle2, 
   XCircle, 
   Download, 
-  ArrowRight,
-  ExternalLink,
   PhoneCall,
   Mail,
-  HelpCircle,
   Building2,
-  HardHat
+  Lock,
+  ArrowRight
 } from "lucide-react";
 import { showSuccess, showError } from "@/utils/toast";
 
 export const PublicPortal: React.FC = () => {
+  const navigate = useNavigate();
   const [registerOpen, setRegisterOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -95,23 +92,27 @@ export const PublicPortal: React.FC = () => {
 
       {/* 2. Public Portal Banner */}
       <section className="bg-[#0f172a] text-white py-12 border-b-4 border-sky-500">
-        <div className="container mx-auto max-w-7xl px-4 text-center max-w-3xl space-y-3">
+        <div className="container mx-auto max-w-7xl px-4 text-center max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/20 text-sky-400 border border-sky-500/30 text-xs font-bold uppercase tracking-wider">
             <ShieldCheck className="w-4 h-4" /> Portal Layanan Publik Mandiri
           </div>
           <h1 className="text-3xl sm:text-4xl font-sans font-black tracking-tight text-white uppercase leading-tight">
-            Pusat Verifikasi SKK &amp; Permintaan Pasokan Leveransier
+            Pusat Verifikasi SKK & Permintaan Pasokan Leveransier
           </h1>
           <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
             Akses cepat pengecekan sertifikasi BNSP resmi tenaga kerja konstruksi, formulir permohonan pasokan bahan bangunan, dan konsultasi proyek.
           </p>
 
-          <div className="pt-2 flex items-center justify-center gap-3">
-            <Link to="/admin">
-              <Button variant="outline" size="sm" className="bg-slate-900 border-slate-700 text-sky-400 text-xs font-bold hover:bg-slate-800">
-                Masuk ke Panel Admin &rarr;
-              </Button>
-            </Link>
+          {/* Direct Redirection to Admin Panel */}
+          <div className="pt-3">
+            <button
+              onClick={() => navigate("/admin")}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-800/90 hover:bg-sky-600 text-slate-300 hover:text-white text-xs font-bold border border-slate-700 transition-all shadow-md group"
+            >
+              <Lock className="w-3.5 h-3.5 text-sky-400 group-hover:text-white" />
+              <span>Masuk ke Halaman Panel Admin Internal</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </button>
           </div>
         </div>
       </section>
@@ -158,7 +159,7 @@ export const PublicPortal: React.FC = () => {
                 <div className="space-y-4 bg-emerald-50/70 border-emerald-300 p-5 rounded-lg">
                   <div className="flex items-center gap-2 text-emerald-800 font-bold text-sm">
                     <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-                    <span>DATA SERTIFIKASI VALID &amp; TERDAFTAR RESMI</span>
+                    <span>DATA SERTIFIKASI VALID & TERDAFTAR RESMI</span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -206,8 +207,8 @@ export const PublicPortal: React.FC = () => {
                 <Truck className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-bold text-lg text-slate-900">Katalog Material &amp; Sewa Alat Leveransier</h3>
-                <p className="text-xs text-slate-500">Daftar komoditas siap suplai untuk wilayah Banda Aceh &amp; Aceh Besar</p>
+                <h3 className="font-bold text-lg text-slate-900">Katalog Material & Sewa Alat Leveransier</h3>
+                <p className="text-xs text-slate-500">Daftar komoditas siap suplai untuk wilayah Banda Aceh & Aceh Besar</p>
               </div>
             </div>
 
@@ -235,7 +236,7 @@ export const PublicPortal: React.FC = () => {
           {/* Module C: INFO LAYANAN & PUSAT BANTUAN */}
           <div className="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl border border-sky-500/30 space-y-5">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/20 text-sky-400 text-xs font-bold">
-              <PhoneCall className="w-3.5 h-3.5" /> Bantuan Konsultasi 24/7
+              <PhoneCall className="w-3.5 h-3.5" /> Bantuan Konsultasi
             </div>
             
             <h3 className="text-xl font-bold font-sans">
