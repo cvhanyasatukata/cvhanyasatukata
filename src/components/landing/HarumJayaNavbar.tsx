@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { 
   Home, 
   Building2, 
@@ -11,7 +12,8 @@ import {
   Search,
   Menu,
   PanelLeft,
-  ChevronDown
+  ShieldCheck,
+  Globe
 } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
 
@@ -31,12 +33,12 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
   };
 
   const navItems = [
-    { label: "HOME", href: "#", icon: Home },
-    { label: "PERUSAHAAN", href: "#tentang", icon: Building2 },
-    { label: "PROYEK", href: "#proyek", icon: FolderKanban },
-    { label: "PELAYANAN", href: "#layanan", icon: Wrench },
-    { label: "KARIR", href: "#karir", icon: Briefcase },
-    { label: "NEWS", href: "#berita", icon: Newspaper },
+    { label: "HOME", href: "/", icon: Home },
+    { label: "PERUSAHAAN", href: "/#tentang", icon: Building2 },
+    { label: "PROYEK", href: "/#proyek", icon: FolderKanban },
+    { label: "PELAYANAN", href: "/#layanan", icon: Wrench },
+    { label: "KARIR", href: "/#karir", icon: Briefcase },
+    { label: "NEWS", href: "/#berita", icon: Newspaper },
   ];
 
   return (
@@ -73,15 +75,26 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
           </div>
         </div>
 
-        {/* Right Search Input & Mobile Trigger */}
+        {/* Right Action Buttons */}
         <div className="flex items-center gap-2">
-          <form onSubmit={handleSearch} className="relative hidden sm:flex items-center">
+          
+          {/* Direct Link to Admin Panel Button */}
+          <Link
+            to="/admin"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition-all shadow-md"
+          >
+            <ShieldCheck className="w-3.5 h-3.5" />
+            <span className="uppercase">Panel Admin</span>
+          </Link>
+
+          {/* Search Input */}
+          <form onSubmit={handleSearch} className="relative hidden xl:flex items-center">
             <input
               type="text"
-              placeholder="Cari info, proyek, pengadaan..."
+              placeholder="Cari info..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="bg-slate-900 text-slate-200 text-xs px-3 py-1.5 pr-8 rounded border border-slate-700 focus:outline-none focus:border-sky-500 w-44 md:w-56 transition-all placeholder:text-slate-500"
+              className="bg-slate-900 text-slate-200 text-xs px-3 py-1.5 pr-8 rounded border border-slate-700 focus:outline-none focus:border-sky-500 w-36 transition-all placeholder:text-slate-500"
             />
             <button type="submit" className="absolute right-2 text-slate-400 hover:text-sky-400">
               <Search className="w-3.5 h-3.5" />

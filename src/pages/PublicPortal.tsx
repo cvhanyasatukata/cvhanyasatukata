@@ -8,6 +8,7 @@ import { HarumJayaNavbar } from "@/components/landing/HarumJayaNavbar";
 import { HskSidebar } from "@/components/landing/HskSidebar";
 import { HarumJayaRegistrationModal } from "@/components/landing/HarumJayaRegistrationModal";
 import { HarumJayaFooter } from "@/components/landing/HarumJayaFooter";
+import { QuickNavSwitcher } from "@/components/common/QuickNavSwitcher";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { 
@@ -107,11 +108,11 @@ export const PublicPortal: React.FC = () => {
           <div className="pt-3">
             <button
               onClick={() => navigate("/admin")}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-800/90 hover:bg-sky-600 text-slate-300 hover:text-white text-xs font-bold border border-slate-700 transition-all shadow-md group"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs font-black uppercase tracking-wider transition-all shadow-xl shadow-sky-500/30 hover:scale-105"
             >
-              <Lock className="w-3.5 h-3.5 text-sky-400 group-hover:text-white" />
-              <span>Masuk ke Halaman Panel Admin Internal</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              <Lock className="w-4 h-4 text-white" />
+              <span>Buka Halaman Panel Admin Internal</span>
+              <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -280,6 +281,9 @@ export const PublicPortal: React.FC = () => {
 
       {/* 5. Footer */}
       <HarumJayaFooter />
+
+      {/* 6. Quick Floating Switcher */}
+      <QuickNavSwitcher />
     </div>
   );
 };
