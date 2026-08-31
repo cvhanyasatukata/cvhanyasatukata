@@ -4,19 +4,26 @@ import React, { useState } from "react";
 import { HarumJayaTopBar } from "@/components/landing/HarumJayaTopBar";
 import { HarumJayaHeader } from "@/components/landing/HarumJayaHeader";
 import { HarumJayaNavbar } from "@/components/landing/HarumJayaNavbar";
+import { HskSidebar } from "@/components/landing/HskSidebar";
 import { HarumJayaHero } from "@/components/landing/HarumJayaHero";
 import { HarumJayaServices } from "@/components/landing/HarumJayaServices";
 import { HarumJayaAbout } from "@/components/landing/HarumJayaAbout";
 import { HarumJayaProjects } from "@/components/landing/HarumJayaProjects";
+import { HarumJayaCareerNews } from "@/components/landing/HarumJayaCareerNews";
 import { HarumJayaRegistrationModal } from "@/components/landing/HarumJayaRegistrationModal";
 import { HarumJayaFooter } from "@/components/landing/HarumJayaFooter";
 import { MadeWithDyad } from "@/components/made-with-dyad";
 
 const Index: React.FC = () => {
   const [registerModalOpen, setRegisterModalOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const handleOpenRegister = () => {
     setRegisterModalOpen(true);
+  };
+
+  const handleOpenSidebar = () => {
+    setSidebarOpen(true);
   };
 
   return (
@@ -27,24 +34,35 @@ const Index: React.FC = () => {
       {/* 2. Main Company Header with HSK Logo & Contacts */}
       <HarumJayaHeader />
 
-      {/* 3. Dark Charcoal/Navy Navigation Bar */}
-      <HarumJayaNavbar onOpenRegister={handleOpenRegister} />
+      {/* 3. Navigation Bar with Site Bar button */}
+      <HarumJayaNavbar 
+        onOpenRegister={handleOpenRegister} 
+        onOpenSidebar={handleOpenSidebar}
+      />
 
-      {/* 4. Hero Banner & Content Sections */}
+      {/* 4. Slide-in Site Bar (Sidebar Drawer with Home, Perusahaan, Proyek, Pelayanan, Karir, News) */}
+      <HskSidebar 
+        open={sidebarOpen} 
+        onOpenChange={setSidebarOpen} 
+        onOpenRegister={handleOpenRegister}
+      />
+
+      {/* 5. Main Sections */}
       <main className="flex-1">
         <HarumJayaHero onOpenRegister={handleOpenRegister} />
-        <HarumJayaServices onOpenRegister={handleOpenRegister} />
         <HarumJayaAbout onOpenRegister={handleOpenRegister} />
         <HarumJayaProjects />
+        <HarumJayaServices onOpenRegister={handleOpenRegister} />
+        <HarumJayaCareerNews onOpenRegister={handleOpenRegister} />
       </main>
 
-      {/* 5. Interactive SKK BNSP Registration Modal */}
+      {/* 6. Interactive SKK BNSP Registration Modal */}
       <HarumJayaRegistrationModal 
         open={registerModalOpen} 
         onOpenChange={setRegisterModalOpen} 
       />
 
-      {/* 6. Footer */}
+      {/* 7. Footer */}
       <HarumJayaFooter />
       <MadeWithDyad />
     </div>
