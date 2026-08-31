@@ -1,54 +1,51 @@
 "use client";
 
 import React, { useState } from "react";
-import { Navbar } from "@/components/landing/Navbar";
-import { HeroSection } from "@/components/landing/HeroSection";
-import { PartnersSection } from "@/components/landing/PartnersSection";
-import { FeaturesSection } from "@/components/landing/FeaturesSection";
-import { ProductPreview } from "@/components/landing/ProductPreview";
-import { TestimonialsSection } from "@/components/landing/TestimonialsSection";
-import { PricingSection } from "@/components/landing/PricingSection";
-import { FaqSection } from "@/components/landing/FaqSection";
-import { CtaSection } from "@/components/landing/CtaSection";
-import { Footer } from "@/components/landing/Footer";
-import { LeadDialog } from "@/components/landing/LeadDialog";
+import { HarumJayaTopBar } from "@/components/landing/HarumJayaTopBar";
+import { HarumJayaHeader } from "@/components/landing/HarumJayaHeader";
+import { HarumJayaNavbar } from "@/components/landing/HarumJayaNavbar";
+import { HarumJayaHero } from "@/components/landing/HarumJayaHero";
+import { HarumJayaServices } from "@/components/landing/HarumJayaServices";
+import { HarumJayaAbout } from "@/components/landing/HarumJayaAbout";
+import { HarumJayaProjects } from "@/components/landing/HarumJayaProjects";
+import { HarumJayaRegistrationModal } from "@/components/landing/HarumJayaRegistrationModal";
+import { HarumJayaFooter } from "@/components/landing/HarumJayaFooter";
 import { MadeWithDyad } from "@/components/made-with-dyad";
 
 const Index: React.FC = () => {
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [selectedPlan, setSelectedPlan] = useState("Starter");
+  const [registerModalOpen, setRegisterModalOpen] = useState(false);
 
-  const handleOpenDemo = (plan = "Starter") => {
-    setSelectedPlan(plan);
-    setDialogOpen(true);
+  const handleOpenRegister = () => {
+    setRegisterModalOpen(true);
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col selection:bg-indigo-500 selection:text-white">
-      {/* Sticky Navigation */}
-      <Navbar onOpenDemo={() => handleOpenDemo()} />
+    <div className="min-h-screen bg-white text-gray-800 flex flex-col font-sans selection:bg-amber-500 selection:text-white">
+      {/* 1. Top Sub-header Bar */}
+      <HarumJayaTopBar />
 
-      {/* Main Content */}
+      {/* 2. Main Company Header with Logo & Contacts */}
+      <HarumJayaHeader />
+
+      {/* 3. Dark Blue / Navy Navigation Bar with Icons & Search */}
+      <HarumJayaNavbar onOpenRegister={handleOpenRegister} />
+
+      {/* 4. Exact Matching Hero Banner */}
       <main className="flex-1">
-        <HeroSection onOpenDemo={() => handleOpenDemo()} />
-        <PartnersSection />
-        <FeaturesSection />
-        <ProductPreview onOpenDemo={() => handleOpenDemo()} />
-        <TestimonialsSection />
-        <PricingSection onOpenDemo={handleOpenDemo} />
-        <FaqSection />
-        <CtaSection onOpenDemo={() => handleOpenDemo()} />
+        <HarumJayaHero onOpenRegister={handleOpenRegister} />
+        <HarumJayaServices onOpenRegister={handleOpenRegister} />
+        <HarumJayaAbout onOpenRegister={handleOpenRegister} />
+        <HarumJayaProjects />
       </main>
 
-      {/* Interactive Modal for Lead Capture / Free Trial */}
-      <LeadDialog 
-        open={dialogOpen} 
-        onOpenChange={setDialogOpen} 
-        selectedPlan={selectedPlan}
+      {/* 5. Interactive SKK BNSP Registration Modal */}
+      <HarumJayaRegistrationModal 
+        open={registerModalOpen} 
+        onOpenChange={setRegisterModalOpen} 
       />
 
-      {/* Footer */}
-      <Footer />
+      {/* 6. Footer */}
+      <HarumJayaFooter />
       <MadeWithDyad />
     </div>
   );
