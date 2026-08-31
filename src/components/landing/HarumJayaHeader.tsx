@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Mail, PhoneCall, Clock } from "lucide-react";
+import { Mail, MapPin, Clock } from "lucide-react";
 import { HskLogo } from "./HskLogo";
 
 export const HarumJayaHeader: React.FC = () => {
@@ -27,29 +27,26 @@ export const HarumJayaHeader: React.FC = () => {
                 EMAIL KAMI
               </div>
               <a 
-                href="mailto:info@hanyasatukata.co.id" 
+                href="mailto:hanyasatukata@gmail.com" 
                 className="text-slate-600 hover:text-sky-600 text-xs font-medium"
               >
-                info@hanyasatukata.co.id
+                hanyasatukata@gmail.com
               </a>
             </div>
           </div>
 
-          {/* Call Us */}
+          {/* Kode Pos */}
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl border border-sky-200 bg-sky-50 flex items-center justify-center text-sky-600 shadow-sm">
-              <PhoneCall className="w-4 h-4" />
+              <MapPin className="w-4 h-4" />
             </div>
             <div>
               <div className="font-bold text-[11px] uppercase tracking-wider text-slate-900">
-                HUBUNGI KAMI
+                KODE POS
               </div>
-              <a 
-                href="tel:081234567890" 
-                className="text-slate-600 hover:text-sky-600 text-xs font-bold"
-              >
-                (021) 8899-2345 / 0812-3456-7890
-              </a>
+              <span className="text-slate-700 text-xs font-bold tracking-wide">
+                23236
+              </span>
             </div>
           </div>
 
@@ -62,8 +59,8 @@ export const HarumJayaHeader: React.FC = () => {
               <div className="font-bold text-[11px] uppercase tracking-wider text-slate-900">
                 JAM KERJA
               </div>
-              <span className="text-slate-600 text-xs">
-                Senin - Sabtu: 08:00 - 17:00
+              <span className="text-slate-600 text-xs font-medium">
+                Senin - Sabtu: 08.00 - 17.30
               </span>
             </div>
           </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Mail, Phone, MapPin, Globe, ChevronRight } from "lucide-react";
+import { Mail, MapPin, Globe, ChevronRight, Clock } from "lucide-react";
 import { HskLogo } from "./HskLogo";
 
 export const HarumJayaFooter: React.FC = () => {
@@ -51,18 +51,22 @@ export const HarumJayaFooter: React.FC = () => {
             <h4 className="text-sm font-bold text-sky-400 uppercase tracking-wider border-b border-slate-800 pb-2">
               Kantor Operasional
             </h4>
-            <div className="space-y-2 text-slate-300">
+            <div className="space-y-2.5 text-slate-300">
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-sky-400 flex-shrink-0 mt-0.5" />
-                <span>Jakarta / Kantor Cabang Wilayah Indonesia</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-sky-400 flex-shrink-0" />
-                <span>(021) 8899-2345 / 0812-3456-7890</span>
+                <span className="leading-relaxed">
+                  Jl. Kampus UNIDA No. 16, Gam. Lamteumen Timur, Kec. Jaya, Kota Banda Aceh, Kode Pos 23236
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-sky-400 flex-shrink-0" />
-                <span>info@hanyasatukata.co.id</span>
+                <a href="mailto:hanyasatukata@gmail.com" className="hover:text-sky-400 transition-colors">
+                  hanyasatukata@gmail.com
+                </a>
+              </div>
+              <div className="flex items-center gap-2">
+                <Clock className="w-4 h-4 text-sky-400 flex-shrink-0" />
+                <span>Senin - Sabtu: 08.00 - 17.30</span>
               </div>
               <div className="flex items-center gap-2">
                 <Globe className="w-4 h-4 text-sky-400 flex-shrink-0" />
@@ -75,7 +79,7 @@ export const HarumJayaFooter: React.FC = () => {
 
         <div className="mt-10 pt-6 border-t border-slate-800 text-center text-slate-500 text-[11px] flex flex-col sm:flex-row justify-between items-center gap-2">
           <p>© {new Date().getFullYear()} PT HANYA SATU KATA (Contractor &amp; Leveransier). All Rights Reserved.</p>
-          <p className="text-sky-400 font-medium">Mitra Kontraktor &amp; Leveransier Terpercaya</p>
+          <p className="text-sky-400 font-medium">Banda Aceh, Aceh - Kode Pos 23236</p>
         </div>
       </div>
     </footer>
