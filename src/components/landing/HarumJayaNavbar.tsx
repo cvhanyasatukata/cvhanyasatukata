@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { 
   Home, 
@@ -13,16 +13,7 @@ import {
   Menu,
   PanelLeft,
   ShieldCheck,
-  Globe,
-  ChevronDown,
-  Award,
-  Heart,
-  Target,
-  Users,
-  Map,
-  BookOpen,
-  FileText,
-  Trophy
+  Globe
 } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
 
@@ -33,7 +24,6 @@ interface NavbarProps {
 
 export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenSidebar }) => {
   const [searchTerm, setSearchTerm] = useState("");
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,35 +34,12 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
 
   const navItems = [
     { label: "HOME", href: "/", icon: Home },
+    { label: "PERUSAHAAN", href: "/#tentang", icon: Building2 },
     { label: "PROYEK", href: "/#proyek", icon: FolderKanban },
     { label: "PELAYANAN", href: "/#layanan", icon: Wrench },
     { label: "KARIR", href: "/#karir", icon: Briefcase },
     { label: "NEWS", href: "/#berita", icon: Newspaper },
   ];
-
-  const dropdownItems = [
-    { label: "Struktur", href: "/#tentang", icon: Users },
-    { label: "Nilai", href: "/#tentang", icon: Heart },
-    { label: "Visi & Misi", href: "/#tentang", icon: Target },
-    { label: "Penghargaan & Sertifikat", href: "/#tentang", icon: Trophy },
-  ];
-
-  // Close dropdown when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      const target = event.target as HTMLElement;
-      if (!target.closest(".dropdown-container")) {
-        setOpenDropdown(null);
-      }
-    };
-
-    document.addEventListener("click", handleClickOutside);
-    return () => document.removeEventListener("click", handleClickOutside);
-  }, []);
-
-  const toggleDropdown = (label: string) => {
-    setOpenDropdown(openDropdown === label ? null : label);
-  };
 
   return (
     <nav className="bg-[#111827] text-white sticky top-0 z-40 shadow-lg border-b border-sky-500/20">
@@ -105,36 +72,6 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
                 </a>
               );
             })}
-
-            {/* PERUSAHAAN Dropdown Menu */}
-            <div className="relative dropdown-container">
-              <button
-                onClick={() => toggleDropdown("PERUSAHAAN")}
-                className="flex items-center gap-1.5 px-3 py-3 text-slate-200 hover:text-sky-400 transition-colors uppercase"
-              >
-                <Building2 className="w-3.5 h-3.5 text-sky-400" />
-                <span>PERUSAHAAN</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openDropdown === "PERUSAHAAN" ? "rotate-180" : ""}`} />
-              </button>
-
-              {openDropdown === "PERUSAHAAN" && (
-                <div className="absolute top-full left-0 mt-1 w-56 bg-slate-800 border border-slate-700 rounded-lg shadow-xl z-50 py-2">
-                  {dropdownItems.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <a
-                        key={item.label}
-                        href={item.href}
-                        className="flex items-center gap-2.5 px-4 py-2.5 text-slate-200 hover:bg-sky-600 hover:text-white transition-colors text-sm"
-                      >
-                        <Icon className="w-4 h-4 text-sky-400" />
-                        <span>{item.label}</span>
-                      </a>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
           </div>
         </div>
 
