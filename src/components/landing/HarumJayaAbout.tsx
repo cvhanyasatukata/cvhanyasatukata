@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { CheckCircle, Target, Briefcase, Heart, Building, Truck, Award, ShieldCheck } from "lucide-react";
+import { CheckCircle, Target, Briefcase, Heart, Building, Truck, Award, ShieldCheck, BadgeCheck, FileText, Medal, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface AboutProps {
@@ -14,7 +14,7 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
       <div className="container mx-auto max-w-7xl px-4">
         
         {/* 1. Visi & Misi Section */}
-        <div className="mb-16">
+        <div id="visi-misi" className="mb-16 scroll-mt-20">
           <div className="text-center mb-10">
             <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
               VISI & MISI
@@ -74,7 +74,7 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
         </div>
 
         {/* 2. Nilai Section */}
-        <div className="mb-16">
+        <div id="nilai" className="mb-16 scroll-mt-20">
           <div className="text-center mb-10">
             <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
               NILAI KAMI
@@ -84,51 +84,43 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
-                  <Heart className="w-5 h-5" />
-                </div>
-                <h4 className="font-bold text-slate-900 text-sm">Integritas</h4>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 text-center hover:shadow-md hover:border-sky-500 transition-all">
+              <div className="w-14 h-14 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3">
+                <Heart className="w-7 h-7" />
               </div>
-              <p className="text-xs text-slate-500 mt-2 ml-10">
+              <h4 className="font-bold text-slate-900 text-sm mb-2">Integritas</h4>
+              <p className="text-xs text-slate-500">
                 Tetap tulus dan transparan dalam setiap proses bisnis kami
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
-                  <CheckCircle className="w-5 h-5" />
-                </div>
-                <h4 className="font-bold text-slate-900 text-sm">Komitmen</h4>
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 text-center hover:shadow-md hover:border-sky-500 transition-all">
+              <div className="w-14 h-14 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mx-auto mb-3">
+                <CheckCircle className="w-7 h-7" />
               </div>
-              <p className="text-xs text-slate-500 mt-2 ml-10">
+              <h4 className="font-bold text-slate-900 text-sm mb-2">Komitmen</h4>
+              <p className="text-xs text-slate-500">
                 Berkomitmen pada kualitas dan kepuasan pelanggan sekaligus
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-green-100 text-green-600 flex items-center justify-center">
-                  <Award className="w-5 h-5" />
-                </div>
-                <h4 className="font-bold text-slate-900 text-sm">Inovasi</h4>
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 text-center hover:shadow-md hover:border-sky-500 transition-all">
+              <div className="w-14 h-14 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto mb-3">
+                <Star className="w-7 h-7" />
               </div>
-              <p className="text-xs text-slate-500 mt-2 ml-10">
+              <h4 className="font-bold text-slate-900 text-sm mb-2">Inovasi</h4>
+              <p className="text-xs text-slate-500">
                 Selalu mencari solusi terbaik melalui inovasi teknologi dan proses
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
-                <h4 className="font-bold text-slate-900 text-sm">Kepatuhan</h4>
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 text-center hover:shadow-md hover:border-sky-500 transition-all">
+              <div className="w-14 h-14 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center mx-auto mb-3">
+                <ShieldCheck className="w-7 h-7" />
               </div>
-              <p className="text-xs text-slate-500 mt-2 ml-10">
+              <h4 className="font-bold text-slate-900 text-sm mb-2">Kepatuhan</h4>
+              <p className="text-xs text-slate-500">
                 Patuh pada standar dan regulasi yang berlaku secara ketat
               </p>
             </div>
@@ -136,7 +128,7 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
         </div>
 
         {/* 3. Struktur Bisnis Section */}
-        <div className="mb-16">
+        <div id="struktur" className="mb-16 scroll-mt-20">
           <div className="text-center mb-10">
             <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
               STRUKTUR BISNIS
@@ -149,7 +141,7 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             
             {/* Division 1 */}
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 text-center hover:shadow-md transition-shadow">
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 text-center hover:shadow-md hover:border-sky-500 transition-all">
               <div className="w-14 h-14 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center mx-auto mb-3">
                 <Building className="w-7 h-7" />
               </div>
@@ -160,7 +152,7 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
             </div>
 
             {/* Division 2 */}
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 text-center hover:shadow-md transition-shadow">
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 text-center hover:shadow-md hover:border-sky-500 transition-all">
               <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3">
                 <Truck className="w-7 h-7" />
               </div>
@@ -171,7 +163,7 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
             </div>
 
             {/* Division 3 */}
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 text-center hover:shadow-md transition-shadow">
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 text-center hover:shadow-md hover:border-sky-500 transition-all">
               <div className="w-14 h-14 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3">
                 <Award className="w-7 h-7" />
               </div>
@@ -182,7 +174,7 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
             </div>
 
             {/* Division 4 */}
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 text-center hover:shadow-md transition-shadow">
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 text-center hover:shadow-md hover:border-sky-500 transition-all">
               <div className="w-14 h-14 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto mb-3">
                 <ShieldCheck className="w-7 h-7" />
               </div>
@@ -190,6 +182,130 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
               <p className="text-xs text-slate-500">
                 Pengelolaan keselamatan kerja secara ketat
               </p>
+            </div>
+
+          </div>
+        </div>
+
+        {/* 4. Penghargaan & Sertifikat Section */}
+        <div id="penghargaan" className="mb-16 scroll-mt-20">
+          <div className="text-center mb-10">
+            <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
+              PENGHARGAAN & SERTIFIKAT
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 leading-snug mt-3">
+              Penghargaan & Sertifikat Kami
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            {/* Sertifikat 1 */}
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 hover:shadow-md hover:border-amber-500 transition-all">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center flex-shrink-0">
+                  <Medal className="w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-slate-900 text-sm mb-1">Lisensi BNSP Resmi</h4>
+                  <p className="text-xs text-slate-500 mb-2">
+                    Tempat Uji Kompetensi (TUK) berlisensi resmi dari Badan Nasional Sertifikasi Profesi
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
+                    <BadgeCheck className="w-3 h-3" /> Terverifikasi
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Sertifikat 2 */}
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 hover:shadow-md hover:border-sky-500 transition-all">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center flex-shrink-0">
+                  <FileText className="w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-slate-900 text-sm mb-1">ISO 9001:2015</h4>
+                  <p className="text-xs text-slate-500 mb-2">
+                    Sistem Manajemen Mutu internasional untuk jasa konstruksi dan leveransier
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
+                    <BadgeCheck className="w-3 h-3" /> Aktif
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Sertifikat 3 */}
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 hover:shadow-md hover:border-green-500 transition-all">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-xl bg-green-100 text-green-600 flex items-center justify-center flex-shrink-0">
+                  <ShieldCheck className="w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-slate-900 text-sm mb-1">Sertifikat K3 Konstruksi</h4>
+                  <p className="text-xs text-slate-500 mb-2">
+                    Penerapan standar Keselamatan dan Kesehatan Kerja (K3) dalam setiap proyek
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
+                    <BadgeCheck className="w-3 h-3" /> Tersertifikasi
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Sertifikat 4 */}
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 hover:shadow-md hover:border-purple-500 transition-all">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center flex-shrink-0">
+                  <Award className="w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-slate-900 text-sm mb-1">Akreditasi LPJK Nasional</h4>
+                  <p className="text-xs text-slate-500 mb-2">
+                    Terakreditasi Lembaga Pengembangan Jasa Konstruksi untuk uji kompetensi
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
+                    <BadgeCheck className="w-3 h-3" /> Terakreditasi
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Sertifikat 5 */}
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 hover:shadow-md hover:border-rose-500 transition-all">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center flex-shrink-0">
+                  <Medal className="w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-slate-900 text-sm mb-1">Penghargaan Kontraktor Terbaik</h4>
+                  <p className="text-xs text-slate-500 mb-2">
+                    Penghargaan atas kontribusi dalam pembangunan infrastruktur di Aceh
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">
+                    <Star className="w-3 h-3" /> 2024
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Sertifikat 6 */}
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 hover:shadow-md hover:border-indigo-500 transition-all">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center flex-shrink-0">
+                  <BadgeCheck className="w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-slate-900 text-sm mb-1">NIB & TDP Resmi</h4>
+                  <p className="text-xs text-slate-500 mb-2">
+                    Nomor Induk Berusaha dan Tanda Daftar Perusahaan resmi dari pemerintah
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
+                    <BadgeCheck className="w-3 h-3" /> Legal
+                  </span>
+                </div>
+              </div>
             </div>
 
           </div>
