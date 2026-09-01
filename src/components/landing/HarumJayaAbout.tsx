@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { CheckCircle, Award, ShieldCheck, Truck, Target, Heart, Globe, Users, Building, Briefcase } from "lucide-react";
+import { CheckCircle, Target, Briefcase, Heart, Building, Truck, Award, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface AboutProps {
@@ -13,73 +13,14 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
     <section id="tentang" className="py-16 sm:py-20 bg-white border-b border-slate-200">
       <div className="container mx-auto max-w-7xl px-4">
         
-        {/* 1. Company Profile Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          
-          {/* Image & Experience Badge */}
-          <div className="lg:col-span-5 relative">
-            <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
-              <img 
-                src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=80" 
-                alt="Proyek PT Hanya Satu Kata"
-                className="w-full h-80 sm:h-96 object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-5 -right-3 sm:right-6 bg-slate-900 text-white p-5 rounded-xl shadow-2xl border-2 border-sky-400 max-w-[230px]">
-              <p className="text-3xl font-black font-sans text-sky-400">Terpercaya</p>
-              <p className="text-xs text-slate-300 font-medium mt-0.5">Komitmen Kualitas Konstruksi, Pasokan Leveransier & Uji Sertifikasi</p>
-            </div>
-          </div>
-
-          {/* Content */}
-          <div className="lg:col-span-7 space-y-4">
+        {/* 1. Visi & Misi Section */}
+        <div className="mb-16">
+          <div className="text-center mb-10">
             <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
-              PROFIL PERUSAHAAN
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 leading-snug">
-              PT HANYA SATU KATA: Solusi Terintegrasi Contractor & Leveransier
-            </h2>
-            <p className="text-slate-600 text-sm leading-relaxed">
-              <strong>PT HANYA SATU KATA</strong> beroperasi sebagai kontraktor umum (*general contractor*) dan leveransier terkemuka yang menyediakan jasa konstruksi terpadu, penyediaan pasokan material proyek secara tepat waktu, serta pusat sertifikasi tenaga kerja berlisensi resmi BNSP.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-              {["Penyedia Jasa Konstruksi & Leveransier", "Lisensi Uji Kompetensi BNSP Resmi", "Suplai Material & Alat Berat Terlengkap", "Standar Mutu & Keselamatan K3 Ketat", "Tim Ahli & Tenaga Kerja Terlatih", "Jaminan Ketepatan Waktu & Anggaran"].map((point, i) => (
-                <div key={i} className="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-800">
-                  <CheckCircle className="w-4 h-4 text-sky-600 flex-shrink-0" />
-                  <span>{point}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="pt-4 flex flex-wrap gap-3">
-              <Button 
-                onClick={onOpenRegister}
-                className="bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs uppercase px-6 h-10 shadow-md shadow-sky-600/20"
-              >
-                Daftar Sertifikasi BNSP
-              </Button>
-              <a href="#layanan">
-                <Button 
-                  variant="outline"
-                  className="border-slate-300 text-slate-800 hover:bg-slate-100 font-bold text-xs uppercase px-6 h-10"
-                >
-                  Katalog Leveransier
-                </Button>
-              </a>
-            </div>
-
-          </div>
-        </div>
-
-        {/* 2. Visi, Misi & Nilai Section */}
-        <div className="mt-20 pt-10 border-t border-slate-200">
-          <div className="text-center mb-12">
-            <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
-              VISI, MISI & NILAI KAMI
+              VISI & MISI
             </span>
             <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 leading-snug mt-3">
-              Dapatkan Solusi Terbaik untuk Kebutuhan Proyek Anda
+              Visi & Misi Perusahaan
             </h2>
           </div>
 
@@ -101,7 +42,7 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
             </div>
 
             {/* Misi Section */}
-            <div className="lg:col-span-4">
+            <div className="lg:col-span-8">
               <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-4 h-full">
                 <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
                   <Briefcase className="w-6 h-6" />
@@ -109,7 +50,7 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
                 <h3 className="text-xl font-bold text-slate-900 font-sans">
                   Misi Kami
                 </h3>
-                <ul className="space-y-3 text-slate-600 text-sm leading-relaxed">
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 text-slate-600 text-sm leading-relaxed">
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
                     <span>Menyediakan jasa konstruksi terpadu dengan standar mutu tinggi</span>
@@ -129,48 +70,79 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
                 </ul>
               </div>
             </div>
+          </div>
+        </div>
 
-            {/* Nilai Section */}
-            <div className="lg:col-span-4">
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-4 h-full">
-                <div className="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
-                  <Heart className="w-6 h-6" />
+        {/* 2. Nilai Section */}
+        <div className="mb-16">
+          <div className="text-center mb-10">
+            <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
+              NILAI KAMI
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 leading-snug mt-3">
+              Nilai-Nilai Kami
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
+                  <Heart className="w-5 h-5" />
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 font-sans">
-                  Nilai Kami
-                </h3>
-                <ul className="space-y-3 text-slate-600 text-sm leading-relaxed">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
-                    <span><strong>Integritas:</strong> Tetap tulus dan transparan dalam setiap proses</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
-                    <span><strong>Komitmen:</strong> Berkomitmen pada kualitas dan kepuasan pelanggan</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
-                    <span><strong>Inovasi:</strong> Selalu mencari solusi terbaik melalui inovasi</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
-                    <span><strong>Kepatuhan:</strong> Patuh pada standar dan regulasi yang berlaku</span>
-                  </li>
-                </ul>
+                <h4 className="font-bold text-slate-900 text-sm">Integritas</h4>
               </div>
+              <p className="text-xs text-slate-500 mt-2 ml-10">
+                Tetap tulus dan transparan dalam setiap proses bisnis kami
+              </p>
             </div>
 
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
+                  <CheckCircle className="w-5 h-5" />
+                </div>
+                <h4 className="font-bold text-slate-900 text-sm">Komitmen</h4>
+              </div>
+              <p className="text-xs text-slate-500 mt-2 ml-10">
+                Berkomitmen pada kualitas dan kepuasan pelanggan sekaligus
+              </p>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-green-100 text-green-600 flex items-center justify-center">
+                  <Award className="w-5 h-5" />
+                </div>
+                <h4 className="font-bold text-slate-900 text-sm">Inovasi</h4>
+              </div>
+              <p className="text-xs text-slate-500 mt-2 ml-10">
+                Selalu mencari solusi terbaik melalui inovasi teknologi dan proses
+              </p>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center">
+                  <ShieldCheck className="w-5 h-5" />
+                </div>
+                <h4 className="font-bold text-slate-900 text-sm">Kepatuhan</h4>
+              </div>
+              <p className="text-xs text-slate-500 mt-2 ml-10">
+                Patuh pada standar dan regulasi yang berlaku secara ketat
+              </p>
+            </div>
           </div>
         </div>
 
         {/* 3. Struktur Bisnis Section */}
-        <div className="mt-20 pt-10 border-t border-slate-200">
-          <div className="text-center mb-12">
+        <div className="mb-16">
+          <div className="text-center mb-10">
             <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
               STRUKTUR BISNIS
             </span>
             <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 leading-snug mt-3">
-              Organisasi yang Terdepan untuk Solusi Terpadu
+              Struktur Organisasi Perusahaan
             </h2>
           </div>
 
@@ -183,7 +155,7 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
               </div>
               <h4 className="font-bold text-slate-900 text-sm mb-2">Konstruksi & Proyek</h4>
               <p className="text-xs text-slate-500">
-                Pengelolaan proyek konstruksi dari perencanaan hingga penyelesaian dengan standar mutu tinggi
+                Pengelolaan proyek konstruksi dari perencanaan hingga penyelesaian
               </p>
             </div>
 
@@ -194,7 +166,7 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
               </div>
               <h4 className="font-bold text-slate-900 text-sm mb-2">Leveransier Material</h4>
               <p className="text-xs text-slate-500">
-                Penyediaan batuan, semen, besi baja, dan alat berat dengan ketersediaan terjamin
+                Penyediaan batuan, semen, besi baja, dan alat berat
               </p>
             </div>
 
@@ -205,7 +177,7 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
               </div>
               <h4 className="font-bold text-slate-900 text-sm mb-2">Sertifikasi BNSP</h4>
               <p className="text-xs text-slate-500">
-                Pengelolaan uji kompetensi dan penerbitan sertifikat resmi BNSP
+                Pengelolaan uji kompetensi dan sertifikat resmi BNSP
               </p>
             </div>
 
@@ -216,11 +188,21 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
               </div>
               <h4 className="font-bold text-slate-900 text-sm mb-2">K3 & Keamanan</h4>
               <p className="text-xs text-slate-500">
-                Pengelolaan keselamatan kerja dan kebersihan proyek secara ketat
+                Pengelolaan keselamatan kerja secara ketat
               </p>
             </div>
 
           </div>
+        </div>
+
+        {/* Call to Action */}
+        <div className="text-center pt-8">
+          <Button 
+            onClick={onOpenRegister}
+            className="bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs uppercase px-8 h-10 shadow-md shadow-sky-600/20"
+          >
+            Daftar Sertifikasi BNSP Sekarang
+          </Button>
         </div>
 
       </div>
