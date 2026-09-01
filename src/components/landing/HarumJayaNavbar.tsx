@@ -2,20 +2,29 @@
 
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { 
-  Home, 
-  Building2, 
-  FolderKanban, 
-  Wrench, 
-  Briefcase, 
-  Newspaper, 
+import {
+  Home,
+  Building2,
+  FolderKanban,
+  Wrench,
+  Briefcase,
+  Newspaper,
   Search,
   Menu,
   PanelLeft,
   ShieldCheck,
-  Globe
+  Globe,
+  ChevronDown
 } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuLabel
+} from "@/components/ui/dropdown-menu";
 
 interface NavbarProps {
   onOpenRegister: () => void;
@@ -34,7 +43,6 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
 
   const navItems = [
     { label: "HOME", href: "/", icon: Home },
-    { label: "PERUSAHAAN", href: "/#tentang", icon: Building2 },
     { label: "PROYEK", href: "/#proyek", icon: FolderKanban },
     { label: "PELAYANAN", href: "/#layanan", icon: Wrench },
     { label: "KARIR", href: "/#karir", icon: Briefcase },
@@ -57,8 +65,80 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
             <span className="hidden sm:inline uppercase">SITE BAR</span>
           </button>
 
-          {/* Desktop Direct Menu: Home, Perusahaan, Proyek, Pelayanan, Karir, News */}
+          {/* Desktop Direct Menu: Home, Perusahaan (dropdown), Proyek, Pelayanan, Karir, News */}
           <div className="hidden lg:flex items-center space-x-1 text-[13px] font-semibold tracking-wide">
+            {/* Home */}
+            <a
+              href="/"
+              className="flex items-center gap-1.5 px-3 py-3 text-slate-200 hover:text-sky-400 transition-colors uppercase"
+            >
+              <Home className="w-3.5 h-3.5 text-sky-400" />
+              <span>HOME</span>
+            </a>
+
+            {/* PERUSAHAAN Dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button className="flex items-center gap-1.5 px-3 py-3 text-slate-200 hover:text-sky-400 transition-colors uppercase bg-transparent border-none cursor-pointer">
+                  <Building2 className="w-3.5 h-3.5 text-sky-400" />
+                  <span>PERUSAHAAN</span>
+                  <ChevronDown className="w-3.5 h-3.5 text-sky-400" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="bg-slate-900 border-slate-700 text-white min-w-[200px]">
+                <DropdownMenuLabel className="text-xs text-sky-400 font-bold uppercase tracking-wider px-2 py-1">
+                  Profil Perusahaan
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator className="border-slate-700" />
+                <DropdownMenuItem 
+                  asChild
+                  className="text-sm hover:bg-sky-600/20 focus:bg-sky-600/20"
+                >
+                  <a href="/#struktur" className="flex items-center gap-2 w-full">
+                    <span className="w-4 h-4 rounded bg-sky-600 flex items-center justify-center">
+                      <span className="text-[10px] font-bold">1</span>
+                    </span>
+                    Struktur
+                  </a>
+                </DropdownMenuItem>
+                <DropdownMenuItem 
+                  asChild
+                  className="text-sm hover:bg-sky-600/20 focus:bg-sky-600/20"
+                >
+                  <a href="/#nilai" className="flex items-center gap-2 w-full">
+                    <span className="w-4 h-4 rounded bg-emerald-600 flex items-center justify-center">
+                      <span className="text-[10px] font-bold">2</span>
+                    </span>
+                    Nilai
+                  </a>
+                </DropdownMenuItem>
+                <DropdownMenuItem 
+                  asChild
+                  className="text-sm hover:bg-sky-600/20 focus:bg-sky-600/20"
+                >
+                  <a href="/#visi-misi" className="flex items-center gap-2 w-full">
+                    <span className="w-4 h-4 rounded bg-amber-600 flex items-center justify-center">
+                      <span className="text-[10px] font-bold">3</span>
+                    </span>
+                    Visi & Misi
+                  </a>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator className="border-slate-700" />
+                <DropdownMenuItem 
+                  asChild
+                  className="text-sm hover:bg-sky-600/20 focus:bg-sky-600/20"
+                >
+                  <a href="/#penghargaan" className="flex items-center gap-2 w-full">
+                    <span className="w-4 h-4 rounded bg-purple-600 flex items-center justify-center">
+                      <span className="text-[10px] font-bold">4</span>
+                    </span>
+                    Penghargaan & Sertifikat
+                  </a>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            {/* Other menu items */}
             {navItems.map((item) => {
               const Icon = item.icon;
               return (
