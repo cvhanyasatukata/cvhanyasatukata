@@ -51,8 +51,9 @@ const Index: React.FC = () => {
       {/* 5. Main Sections */}
       <main className="flex-1">
         <HarumJayaHero onOpenRegister={handleOpenRegister} />
-        <HarumJayaAbout onOpenRegister={handleOpenRegister} />
-        <HarumJayaProjects />
+          <HarumJayaAbout onOpenRegister={handleOpenRegister} />
+          <HarumJayaStructureValues onOpenRegister={handleOpenRegister} />
+          <HarumJayaProjects />
         <HarumJayaServices onOpenRegister={handleOpenRegister} />
         <HarumJayaCareerNews onOpenRegister={handleOpenRegister} />
       </main>
