@@ -2,18 +2,18 @@
 
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { 
-  Home, 
-  Users, 
-  FolderKanban, 
-  Truck, 
-  GraduationCap, 
-  Newspaper, 
-  ChevronDown, 
+import {
+  Home,
+  Users,
+  FolderKanban,
+  Truck,
+  GraduationCap,
+  Newspaper,
+  ChevronDown,
   Search,
   Menu,
   X,
-  Sitemap,
+  Network,
   Trophy,
   Lightbulb,
   Eye,
@@ -87,7 +87,7 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
                 <p className="text-[10px] font-bold uppercase tracking-widest text-sky-400">Tentang Kami</p>
               </div>
               <Link to="/perusahaan#struktur" onClick={() => setPerusahaanOpen(false)} className="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
-                <Sitemap className="w-4 h-4 text-sky-400" />
+                <Network className="w-4 h-4 text-sky-400" />
                 <span>Struktur Organisasi</span>
               </Link>
               <Link to="/perusahaan#nilai" onClick={() => setPerusahaanOpen(false)} className="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
