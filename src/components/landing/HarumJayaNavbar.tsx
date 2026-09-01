@@ -13,7 +13,8 @@ import {
   Menu,
   PanelLeft,
   ShieldCheck,
-  Globe
+  Globe,
+  ChevronDown
 } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
 
@@ -24,6 +25,7 @@ interface NavbarProps {
 
 export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenSidebar }) => {
   const [searchTerm, setSearchTerm] = useState("");
+  const [isPerusahaanDropdownOpen, setIsPerusahaanDropdownOpen] = useState(false);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,11 +36,18 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
 
   const navItems = [
     { label: "HOME", href: "/", icon: Home },
-    { label: "PERUSAHAAN", href: "/#tentang", icon: Building2 },
+    { label: "PERUSAHAAN", href: "/#tentang", icon: Building2, hasDropdown: true },
     { label: "PROYEK", href: "/#proyek", icon: FolderKanban },
     { label: "PELAYANAN", href: "/#layanan", icon: Wrench },
     { label: "KARIR", href: "/#karir", icon: Briefcase },
     { label: "NEWS", href: "/#berita", icon: Newspaper },
+  ];
+
+  const perusahaanDropdownItems = [
+    { label: "Struktur", href: "/#tentang" },
+    { label: "Nilai", href: "/#tentang" },
+    { label: "Visi & Misi", href: "/#tentang" },
+    { label: "Penghargaan & Sertifikat", href: "/#tentang" },
   ];
 
   return (
@@ -62,14 +71,44 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
             {navItems.map((item) => {
               const Icon = item.icon;
               return (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="flex items-center gap-1.5 px-3 py-3 text-slate-200 hover:text-sky-400 transition-colors uppercase"
-                >
-                  <Icon className="w-3.5 h-3.5 text-sky-400" />
-                  <span>{item.label}</span>
-                </a>
+                <div key={item.label} className="relative group">
+                  {item.hasDropdown ? (
+                    <div className="relative">
+                      <button
+                        onClick={() => setIsPerusahaanDropdownOpen(!isPerusahaanDropdownOpen)}
+                        className="flex items-center gap-1.5 px-3 py-3 text-slate-200 hover:text-sky-400 transition-colors uppercase flex items-center"
+                      >
+                        <Icon className="w-3.5 h-3.5 text-sky-400" />
+                        <span>{item.label}</span>
+                        <ChevronDown className="w-3 h-3 ml-1" />
+                      </button>
+                      
+                      {/* Dropdown Menu */}
+                      <div className={`absolute top-full left-0 mt-1 w-48 bg-[#111827] border border-sky-500/20 rounded-lg shadow-xl z-50 transition-all duration-200 ${isPerusahaanDropdownOpen ? 'opacity-100 visible transform translate-y-0' : 'opacity-0 invisible transform -translate-y-2'}`}
+                      onMouseEnter={() => setIsPerusahaanDropdownOpen(true)}
+                      onMouseLeave={() => setIsPerusahaanDropdownOpen(false)}>
+                        {perusahaanDropdownItems.map((dropdownItem, index) => (
+                          <a
+                            key={dropdownItem.label}
+                            href={dropdownItem.href}
+                            className="block px-4 py-3 text-sm text-slate-200 hover:bg-sky-600 hover:text-white transition-colors border-b border-sky-500/10 last:border-b-0"
+                            onClick={() => setIsPerusahaanDropdownOpen(false)}
+                          >
+                            {dropdownItem.label}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <a
+                      href={item.href}
+                      className="flex items-center gap-1.5 px-3 py-3 text-slate-200 hover:text-sky-400 transition-colors uppercase"
+                    >
+                      <Icon className="w-3.5 h-3.5 text-sky-400" />
+                      <span>{item.label}</span>
+                    </a>
+                  )}
+                </div>
               );
             })}
           </div>
