@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { CheckCircle, Target, Briefcase, Heart, Building, Truck, Award, ShieldCheck } from "lucide-react";
+import { CheckCircle, Target, Briefcase, Heart, Building, Truck, Award, ShieldCheck, Trophy, Medal, Star, BadgeCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface AboutProps {
@@ -14,7 +14,7 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
       <div className="container mx-auto max-w-7xl px-4">
         
         {/* 1. Visi & Misi Section */}
-        <div className="mb-16">
+        <div id="visi-misi" className="mb-16 scroll-mt-24">
           <div className="text-center mb-10">
             <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
               VISI & MISI
@@ -74,7 +74,7 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
         </div>
 
         {/* 2. Nilai Section */}
-        <div className="mb-16">
+        <div id="nilai" className="mb-16 scroll-mt-24">
           <div className="text-center mb-10">
             <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
               NILAI KAMI
@@ -136,7 +136,7 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
         </div>
 
         {/* 3. Struktur Bisnis Section */}
-        <div className="mb-16">
+        <div id="struktur" className="mb-16 scroll-mt-24">
           <div className="text-center mb-10">
             <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
               STRUKTUR BISNIS
@@ -192,6 +192,99 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
               </p>
             </div>
 
+          </div>
+        </div>
+
+        {/* 4. Penghargaan & Sertifikat Section */}
+        <div id="penghargaan" className="mb-16 scroll-mt-24">
+          <div className="text-center mb-10">
+            <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
+              PENGHARGAAN & SERTIFIKAT
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 leading-snug mt-3">
+              Penghargaan & Sertifikat
+            </h2>
+            <p className="text-sm text-slate-500 mt-2 max-w-2xl mx-auto">
+              Pengakuan dan sertifikasi resmi yang diraih PT Hanya Satu Kata
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            {/* Sertifikat 1 */}
+            <div className="bg-gradient-to-br from-sky-50 to-blue-50 rounded-2xl border border-sky-200 shadow-sm p-6 text-center hover:shadow-md transition-shadow">
+              <div className="w-16 h-16 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center mx-auto mb-4">
+                <BadgeCheck className="w-8 h-8" />
+              </div>
+              <h4 className="font-bold text-slate-900 text-sm mb-2">Tempat Uji Kompetensi (TUK)</h4>
+              <p className="text-xs text-slate-500">
+                Lisensi resmi Tempat Uji Kompetensi dari BNSP untuk menerbitkan SKK
+              </p>
+              <div className="mt-3 pt-3 border-t border-sky-200">
+                <span className="text-[10px] font-bold text-sky-600 uppercase">BNSP</span>
+              </div>
+            </div>
+
+            {/* Sertifikat 2 */}
+            <div className="bg-gradient-to-br from-emerald-50 to-green-50 rounded-2xl border border-emerald-200 shadow-sm p-6 text-center hover:shadow-md transition-shadow">
+              <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+                <Trophy className="w-8 h-8" />
+              </div>
+              <h4 className="font-bold text-slate-900 text-sm mb-2">Kontraktor Terakreditasi</h4>
+              <p className="text-xs text-slate-500">
+                Akreditasi sebagai kontraktor umum yang terpercaya dan profesional
+              </p>
+              <div className="mt-3 pt-3 border-t border-emerald-200">
+                <span className="text-[10px] font-bold text-emerald-600 uppercase">LPJK</span>
+              </div>
+            </div>
+
+            {/* Sertifikat 3 */}
+            <div className="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-2xl border border-amber-200 shadow-sm p-6 text-center hover:shadow-md transition-shadow">
+              <div className="w-16 h-16 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-4">
+                <Medal className="w-8 h-8" />
+              </div>
+              <h4 className="font-bold text-slate-900 text-sm mb-2">Sertifikasi K3</h4>
+              <p className="text-xs text-slate-500">
+                Sertifikasi Keselamatan dan Kesehatan Kerja untuk proyek konstruksi
+              </p>
+              <div className="mt-3 pt-3 border-t border-amber-200">
+                <span className="text-[10px] font-bold text-amber-600 uppercase">KEMNAKER</span>
+              </div>
+            </div>
+
+            {/* Sertifikat 4 */}
+            <div className="bg-gradient-to-br from-purple-50 to-violet-50 rounded-2xl border border-purple-200 shadow-sm p-6 text-center hover:shadow-md transition-shadow">
+              <div className="w-16 h-16 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center mx-auto mb-4">
+                <Star className="w-8 h-8" />
+              </div>
+              <h4 className="font-bold text-slate-900 text-sm mb-2">ISO 9001:2015</h4>
+              <p className="text-xs text-slate-500">
+                Sistem Manajemen Mutu internasional untuk jaminan kualitas proyek
+              </p>
+              <div className="mt-3 pt-3 border-t border-purple-200">
+                <span className="text-[10px] font-bold text-purple-600 uppercase">ISO</span>
+              </div>
+            </div>
+
+          </div>
+
+          {/* Additional Certifications Banner */}
+          <div className="mt-10 bg-slate-900 rounded-2xl p-6 text-center">
+            <p className="text-white text-sm font-medium mb-3">
+              Terdaftar dan Diawasi oleh Lembaga Terkait
+            </p>
+            <div className="flex flex-wrap justify-center items-center gap-6 text-xs">
+              <span className="text-sky-400 font-bold">BNSP</span>
+              <span className="text-slate-500">•</span>
+              <span className="text-sky-400 font-bold">LPJK</span>
+              <span className="text-slate-500">•</span>
+              <span className="text-sky-400 font-bold">KEMNAKER</span>
+              <span className="text-slate-500">•</span>
+              <span className="text-sky-400 font-bold">PUPR</span>
+              <span className="text-slate-500">•</span>
+              <span className="text-sky-400 font-bold">NIB</span>
+            </div>
           </div>
         </div>
 
