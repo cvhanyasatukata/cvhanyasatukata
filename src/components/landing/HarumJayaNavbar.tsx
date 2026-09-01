@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { 
   Home, 
@@ -13,7 +13,12 @@ import {
   Menu,
   PanelLeft,
   ShieldCheck,
-  Globe
+  Globe,
+  ChevronDown,
+  Target,
+  Heart,
+  Award,
+  Users
 } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
 
@@ -24,6 +29,20 @@ interface NavbarProps {
 
 export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenSidebar }) => {
   const [searchTerm, setSearchTerm] = useState("");
+  const [perusahaanOpen, setPerusahaanOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setPerusahaanOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,13 +51,32 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
     setSearchTerm("");
   };
 
+  const handleDropdownClick = (e: React.MouseEvent<HTMLAnchorElement>, label: string) => {
+    e.preventDefault();
+    setPerusahaanOpen(false);
+    const targetId = label.toLowerCase().replace(/\s+/g, '-');
+    const targetElement = document.getElementById(targetId);
+    if (targetElement) {
+      targetElement.scrollIntoView({ behavior: "smooth", block: "start" });
+      showSuccess(`Menavigasi ke: ${label}`);
+    } else {
+      showSuccess(`Bagian ${label} akan segera tersedia`);
+    }
+  };
+
   const navItems = [
     { label: "HOME", href: "/", icon: Home },
-    { label: "PERUSAHAAN", href: "/#tentang", icon: Building2 },
     { label: "PROYEK", href: "/#proyek", icon: FolderKanban },
     { label: "PELAYANAN", href: "/#layanan", icon: Wrench },
     { label: "KARIR", href: "/#karir", icon: Briefcase },
     { label: "NEWS", href: "/#berita", icon: Newspaper },
+  ];
+
+  const perusahaanMenu = [
+    { label: "Struktur", icon: Users, id: "struktur" },
+    { label: "Nilai", icon: Heart, id: "nilai" },
+    { label: "Visi & Misi", icon: Target, id: "visi-misi" },
+    { label: "Penghargaan & Sertifikat", icon: Award, id: "penghargaan" },
   ];
 
   return (
@@ -57,9 +95,72 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
             <span className="hidden sm:inline uppercase">SITE BAR</span>
           </button>
 
-          {/* Desktop Direct Menu: Home, Perusahaan, Proyek, Pelayanan, Karir, News */}
+          {/* Desktop Direct Menu */}
           <div className="hidden lg:flex items-center space-x-1 text-[13px] font-semibold tracking-wide">
-            {navItems.map((item) => {
+            
+            {/* HOME */}
+            <a
+              href="/"
+              className="flex items-center gap-1.5 px-3 py-3 text-slate-200 hover:text-sky-400 transition-colors uppercase"
+            >
+              <Home className="w-3.5 h-3.5 text-sky-400" />
+              <span>HOME</span>
+            </a>
+
+            {/* PERUSAHAAN dengan Dropdown */}
+            <div 
+              className="relative" 
+              ref={dropdownRef}
+              onMouseEnter={() => setPerusahaanOpen(true)}
+              onMouseLeave={() => setPerusahaanOpen(false)}
+            >
+              <button
+                onClick={() => setPerusahaanOpen(!perusahaanOpen)}
+                className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
+                  perusahaanOpen ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
+                }`}
+              >
+                <Building2 className="w-3.5 h-3.5 text-sky-400" />
+                <span>PERUSAHAAN</span>
+                <ChevronDown 
+                  className={`w-3 h-3 text-sky-400 transition-transform duration-200 ${
+                    perusahaanOpen ? "rotate-180" : ""
+                  }`} 
+                />
+              </button>
+
+              {/* Dropdown Menu */}
+              {perusahaanOpen && (
+                <div className="absolute top-full left-0 pt-1 w-64 z-50">
+                  <div className="bg-[#1f2937] border border-sky-500/30 rounded-lg shadow-2xl overflow-hidden">
+                    <div className="py-2">
+                      {perusahaanMenu.map((item) => {
+                        const Icon = item.icon;
+                        return (
+                          <a
+                            key={item.label}
+                            href={`/#${item.id}`}
+                            onClick={(e) => handleDropdownClick(e, item.label)}
+                            className="flex items-center gap-3 px-4 py-2.5 text-slate-200 hover:bg-sky-600 hover:text-white transition-colors text-sm"
+                          >
+                            <Icon className="w-4 h-4 text-sky-400 group-hover:text-white" />
+                            <span className="font-medium">{item.label}</span>
+                          </a>
+                        );
+                      })}
+                    </div>
+                    <div className="bg-slate-900/50 px-4 py-2 border-t border-slate-700">
+                      <p className="text-[10px] text-slate-400 text-center">
+                        PT HANYA SATU KATA
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Menu lainnya */}
+            {navItems.slice(1).map((item) => {
               const Icon = item.icon;
               return (
                 <a
