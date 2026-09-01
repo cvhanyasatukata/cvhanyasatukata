@@ -57,7 +57,6 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
   ];
 
   const navItems = [
-    { label: "HOME", href: "/", icon: Home },
     { label: "PROYEK", href: "/#proyek", icon: FolderKanban },
     { label: "PELAYANAN", href: "/#layanan", icon: Wrench },
     { label: "KARIR", href: "/#karir", icon: Briefcase },
@@ -83,6 +82,15 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
           {/* Desktop Direct Menu: Home, Perusahaan, Proyek, Pelayanan, Karir, News */}
           <div className="hidden lg:flex items-center space-x-1 text-[13px] font-semibold tracking-wide">
             
+            {/* Home Link */}
+            <a
+              href="/"
+              className="flex items-center gap-1.5 px-3 py-3 text-slate-200 hover:text-sky-400 transition-colors uppercase"
+            >
+              <Home className="w-3.5 h-3.5 text-sky-400" />
+              <span>HOME</span>
+            </a>
+
             {/* Perusahaan Dropdown */}
             <div 
               ref={dropdownRef}
