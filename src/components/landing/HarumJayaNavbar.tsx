@@ -23,9 +23,10 @@ import { showSuccess } from "@/utils/toast";
 
 interface NavbarProps {
   onOpenRegister: () => void;
+  onOpenSidebar: () => void;
 }
 
-export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister }) => {
+export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenSidebar }) => {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
@@ -177,28 +178,37 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister }) => {
 
         </div>
 
-        {/* Right Search Input */}
-        <div className="hidden xl:block">
-          <form onSubmit={handleSearch} className="relative flex items-center">
-            <input
-              type="text"
-              placeholder="Cari layanan, material..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="bg-slate-900 text-slate-200 text-xs px-3 py-1.5 pr-8 rounded border border-slate-700 focus:outline-none focus:border-sky-500 w-48 transition-all placeholder:text-slate-500"
-            />
-            <button type="submit" className="absolute right-2 text-slate-400 hover:text-sky-400">
-              <Search className="w-3.5 h-3.5" />
-            </button>
-          </form>
-        </div>
+        {/* Right Side Controls */}
+        <div className="flex items-center gap-2">
+          {/* Search Input */}
+          <div className="hidden xl:block">
+            <form onSubmit={handleSearch} className="relative flex items-center">
+              <input
+                type="text"
+                placeholder="Cari layanan, material..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="bg-slate-900 text-slate-200 text-xs px-3 py-1.5 pr-8 rounded border border-slate-700 focus:outline-none focus:border-sky-500 w-44 transition-all placeholder:text-slate-500"
+              />
+              <button type="submit" className="absolute right-2 text-slate-400 hover:text-sky-400">
+                <Search className="w-3.5 h-3.5" />
+              </button>
+            </form>
+          </div>
 
-        {/* Mobile menu hamburger toggle */}
-        <div className="lg:hidden flex items-center justify-between w-full">
-          <span className="font-bold text-xs uppercase text-sky-400">MENU UTAMA</span>
-          <button 
+          {/* Site Bar Button - Opens Sidebar Drawer */}
+          <button
+            onClick={onOpenSidebar}
+            className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold uppercase tracking-wider shadow-md transition-colors"
+          >
+            <Menu className="w-4 h-4" />
+            <span>Site Bar</span>
+          </button>
+
+          {/* Mobile menu hamburger toggle */}
+          <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-1.5 text-slate-300 hover:text-white"
+            className="lg:hidden p-1.5 text-slate-300 hover:text-white"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>

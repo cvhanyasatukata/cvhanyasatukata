@@ -5,6 +5,7 @@ import Proyek from "./pages/Proyek";
 import Pelayanan from "./pages/Pelayanan";
 import Karir from "./pages/Karir";
 import News from "./pages/News";
+import NotFound from "./pages/NotFound";
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
         <Route path="/pelayanan" element={<Pelayanan />} />
         <Route path="/karir" element={<Karir />} />
         <Route path="/news" element={<News />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );
