@@ -3,7 +3,7 @@
 import React from "react";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
-import { Eye, Target, Trophy, ShieldCheck, Building2, Users, Award, Sitemap, Lightbulb, CheckCircle } from "lucide-react";
+import { Eye, Target, Trophy, ShieldCheck, Building2, Users, Award, Network, Lightbulb, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Perusahaan: React.FC = () => {
