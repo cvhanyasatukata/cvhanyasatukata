@@ -1,8 +1,7 @@
 "use client";
 
 import React from "react";
-import { Link } from "react-router-dom";
-import { Facebook, Instagram, Youtube, Linkedin, Mail, MapPin } from "lucide-react";
+import { Facebook, Instagram, Youtube, Linkedin } from "lucide-react";
 
 export const HarumJayaTopBar: React.FC = () => {
   return (
@@ -15,39 +14,39 @@ export const HarumJayaTopBar: React.FC = () => {
           </span>
           <span className="text-slate-500">|</span>
           <span className="text-sky-400 font-medium tracking-wide">
-            General Contractor & Leveransier Resmi
+            General Contractor &amp; Leveransier Berpengalaman
           </span>
         </div>
 
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
-            <MapPin className="w-3 h-3 text-sky-400" />
-            <span>Banda Aceh (23236)</span>
-          </div>
-
-          <div className="flex items-center divide-x divide-slate-800">
-            <a
-              href="#"
-              className="px-2.5 py-1 text-slate-400 hover:text-sky-400 transition-colors"
-              title="Facebook"
-            >
-              <Facebook className="w-3.5 h-3.5" />
-            </a>
-            <a
-              href="#"
-              className="px-2.5 py-1 text-slate-400 hover:text-sky-400 transition-colors"
-              title="Instagram"
-            >
-              <Instagram className="w-3.5 h-3.5" />
-            </a>
-            <a
-              href="#"
-              className="px-2.5 py-1 text-slate-400 hover:text-sky-400 transition-colors"
-              title="LinkedIn"
-            >
-              <Linkedin className="w-3.5 h-3.5" />
-            </a>
-          </div>
+        <div className="flex items-center divide-x divide-slate-800">
+          <a
+            href="#"
+            className="px-3 py-1.5 text-slate-400 hover:text-sky-400 hover:bg-slate-800/80 transition-colors flex items-center gap-1 text-[11px]"
+            title="Facebook"
+          >
+            <Facebook className="w-3.5 h-3.5" />
+          </a>
+          <a
+            href="#"
+            className="px-3 py-1.5 text-slate-400 hover:text-sky-400 hover:bg-slate-800/80 transition-colors flex items-center gap-1 text-[11px]"
+            title="Instagram"
+          >
+            <Instagram className="w-3.5 h-3.5" />
+          </a>
+          <a
+            href="#"
+            className="px-3 py-1.5 text-slate-400 hover:text-sky-400 hover:bg-slate-800/80 transition-colors flex items-center gap-1 text-[11px]"
+            title="LinkedIn"
+          >
+            <Linkedin className="w-3.5 h-3.5" />
+          </a>
+          <a
+            href="#"
+            className="px-3 py-1.5 text-slate-400 hover:text-sky-400 hover:bg-slate-800/80 transition-colors flex items-center gap-1 text-[11px]"
+            title="YouTube"
+          >
+            <Youtube className="w-3.5 h-3.5" />
+          </a>
         </div>
       </div>
     </div>

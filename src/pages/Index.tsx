@@ -12,7 +12,6 @@ import { HarumJayaProjects } from "@/components/landing/HarumJayaProjects";
 import { HarumJayaCareerNews } from "@/components/landing/HarumJayaCareerNews";
 import { HarumJayaRegistrationModal } from "@/components/landing/HarumJayaRegistrationModal";
 import { HarumJayaFooter } from "@/components/landing/HarumJayaFooter";
-import { QuickNavSwitcher } from "@/components/common/QuickNavSwitcher";
 import { MadeWithDyad } from "@/components/made-with-dyad";
 
 const Index: React.FC = () => {
@@ -35,13 +34,13 @@ const Index: React.FC = () => {
       {/* 2. Main Company Header with HSK Logo & Contacts */}
       <HarumJayaHeader />
 
-      {/* 3. Navigation Bar with Site Bar & Direct Admin Button */}
+      {/* 3. Navigation Bar with Site Bar button */}
       <HarumJayaNavbar 
         onOpenRegister={handleOpenRegister} 
         onOpenSidebar={handleOpenSidebar}
       />
 
-      {/* 4. Slide-in Site Bar */}
+      {/* 4. Slide-in Site Bar (Sidebar Drawer with Home, Perusahaan, Proyek, Pelayanan, Karir, News) */}
       <HskSidebar 
         open={sidebarOpen} 
         onOpenChange={setSidebarOpen} 
@@ -65,9 +64,6 @@ const Index: React.FC = () => {
 
       {/* 7. Footer */}
       <HarumJayaFooter />
-
-      {/* 8. Quick Floating Switcher (One-Click to Admin Panel / Public Portal) */}
-      <QuickNavSwitcher />
       <MadeWithDyad />
     </div>
   );
