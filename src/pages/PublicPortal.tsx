@@ -92,7 +92,7 @@ export const PublicPortal: React.FC = () => {
       />
 
       {/* 2. Public Portal Banner */}
-      <section className="bg-[#0f172a] text-white py-12 border-b-4 border-sky-500">
+      <section className="bg-white text-slate-900 py-12 border-b-4 border-sky-500">
         <div className="container mx-auto max-w-7xl px-4 text-center max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/20 text-sky-400 border border-sky-500/30 text-xs font-bold uppercase tracking-wider">
             <ShieldCheck className="w-4 h-4" /> Portal Layanan Publik Mandiri
