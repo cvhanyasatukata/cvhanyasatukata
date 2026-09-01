@@ -1,19 +1,20 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { 
-  Home, 
-  Building2, 
-  FolderKanban, 
-  Wrench, 
-  Briefcase, 
-  Newspaper, 
+import {
+  Home,
+  Building2,
+  FolderKanban,
+  Wrench,
+  Briefcase,
+  Newspaper,
   Search,
   Menu,
   PanelLeft,
   ShieldCheck,
-  Globe
+  ChevronDown,
+  ChevronUp
 } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
 
@@ -24,6 +25,19 @@ interface NavbarProps {
 
 export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenSidebar }) => {
   const [searchTerm, setSearchTerm] = useState("");
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,11 +48,17 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
 
   const navItems = [
     { label: "HOME", href: "/", icon: Home },
-    { label: "PERUSAHAAN", href: "/#tentang", icon: Building2 },
     { label: "PROYEK", href: "/#proyek", icon: FolderKanban },
     { label: "PELAYANAN", href: "/#layanan", icon: Wrench },
     { label: "KARIR", href: "/#karir", icon: Briefcase },
     { label: "NEWS", href: "/#berita", icon: Newspaper },
+  ];
+
+  const dropdownItems = [
+    { label: "Struktur", href: "/#struktur-bisnis" },
+    { label: "Nilai", href: "/#nilai-kami" },
+    { label: "Visi & Misi", href: "/#visi-misi" },
+    { label: "Penghargaan & Sertifikat", href: "/#penghargaan" },
   ];
 
   return (
@@ -57,8 +77,46 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
             <span className="hidden sm:inline uppercase">SITE BAR</span>
           </button>
 
-          {/* Desktop Direct Menu: Home, Perusahaan, Proyek, Pelayanan, Karir, News */}
+          {/* Desktop Direct Menu: Home, Perusahaan (dropdown), Proyek, Pelayanan, Karir, News */}
           <div className="hidden lg:flex items-center space-x-1 text-[13px] font-semibold tracking-wide">
+            <a
+              href="/"
+              className="flex items-center gap-1.5 px-3 py-3 text-slate-200 hover:text-sky-400 transition-colors uppercase"
+            >
+              <Home className="w-3.5 h-3.5 text-sky-400" />
+              <span>HOME</span>
+            </a>
+
+            {/* PERUSAHAAN Dropdown */}
+            <div className="relative" ref={dropdownRef}>
+              <button
+                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                className="flex items-center gap-1.5 px-3 py-3 text-slate-200 hover:text-sky-400 transition-colors uppercase"
+              >
+                <Building2 className="w-3.5 h-3.5 text-sky-400" />
+                <span>PERUSAHAAN</span>
+                {isDropdownOpen ? (
+                  <ChevronUp className="w-3.5 h-3.5 text-sky-400" />
+                ) : (
+                  <ChevronDown className="w-3.5 h-3.5 text-sky-400" />
+                )}
+              </button>
+
+              {isDropdownOpen && (
+                <div className="absolute left-0 top-full mt-1 w-56 bg-slate-900 border border-slate-700 rounded-lg shadow-xl py-2 z-50 animate-in fade-in-0 zoom-in-95 duration-200">
+                  {dropdownItems.map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      className="block px-4 py-2.5 text-xs text-slate-200 hover:bg-sky-600 hover:text-white transition-colors uppercase"
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+
             {navItems.map((item) => {
               const Icon = item.icon;
               return (
@@ -102,7 +160,7 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
           </form>
 
           {/* Mobile hamburger to trigger Sidebar directly */}
-          <button 
+          <button
             onClick={onOpenSidebar}
             aria-label="Open Site Bar"
             className="lg:hidden p-1.5 text-slate-300 hover:text-white rounded hover:bg-slate-800 flex items-center gap-1.5 text-xs font-semibold"

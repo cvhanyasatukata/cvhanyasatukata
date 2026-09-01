@@ -14,17 +14,17 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
       <div className="container mx-auto max-w-7xl px-4">
         
         {/* 1. Visi & Misi Section */}
-        <div className="mb-16">
-          <div className="text-center mb-10">
-            <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
-              VISI & MISI
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 leading-snug mt-3">
-              Visi & Misi Perusahaan
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div id="visi-misi" className="mb-16">
+                  <div className="text-center mb-10">
+                    <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
+                      VISI & MISI
+                    </span>
+                    <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 leading-snug mt-3">
+                      Visi & Misi Perusahaan
+                    </h2>
+                  </div>
+        
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             
             {/* Visi Section */}
             <div className="lg:col-span-4">
@@ -74,7 +74,7 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
         </div>
 
         {/* 2. Nilai Section */}
-        <div className="mb-16">
+                <div id="nilai-kami" className="mb-16">
           <div className="text-center mb-10">
             <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
               NILAI KAMI
@@ -136,7 +136,7 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
         </div>
 
         {/* 3. Struktur Bisnis Section */}
-        <div className="mb-16">
+                <div id="struktur-bisnis" className="mb-16">
           <div className="text-center mb-10">
             <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
               STRUKTUR BISNIS
