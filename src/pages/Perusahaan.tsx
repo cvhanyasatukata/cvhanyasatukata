@@ -140,7 +140,7 @@ const Perusahaan: React.FC = () => {
             </div>
             <div className="p-4 sm:p-6 overflow-x-auto">
               <img
-                src="/images/struktur-organisasi.svg"
+                src="/images/struktur-organisasi.png"
                 alt="Struktur Organisasi PT Hanya Satu Kata"
                 className="w-full max-w-5xl mx-auto h-auto"
               />
