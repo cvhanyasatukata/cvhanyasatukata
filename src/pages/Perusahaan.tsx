@@ -222,8 +222,38 @@ const Perusahaan: React.FC = () => {
         </div>
       </section>
 
-      {/* Google Review - Nilai Inti */}
-      <section id="google-reviews" className="py-16 sm:py-20 bg-white">
+      {/* Nilai Inti */}
+      <section id="nilai" className="py-16 sm:py-20 bg-white">
+        <div className="container mx-auto max-w-7xl px-4">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">BUILDING EXCELLENCE</span>
+            <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">Nilai Inti yang Kami Pegang Teguh</h2>
+            <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              { icon: ShieldCheck, title: "Integritas", desc: "Jujur dan transparan dalam setiap proses bisnis dan hubungan kerja." },
+              { icon: BookOpen, title: "Konsistensi", desc: "Satunya kata dengan perbuatan — komitmen mutlak tanpa kompromi." },
+              { icon: Lightbulb, title: "Inovasi", desc: "Terus beradaptasi dengan teknologi dan metode konstruksi terkini." },
+              { icon: Building2, title: "Mutu Utama", desc: "Kualitas hasil kerja adalah prioritas utama di atas segalanya." },
+            ].map((item, i) => {
+              const Icon = item.icon;
+              return (
+                <div key={i} className="bg-slate-50 p-6 rounded-xl border border-slate-200 hover:border-sky-500 hover:shadow-lg transition-all text-center group">
+                  <div className="w-12 h-12 mx-auto rounded-xl bg-slate-900 text-sky-400 flex items-center justify-center mb-4 group-hover:bg-sky-600 group-hover:text-white transition-colors">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h4 className="font-bold text-slate-900 mb-1.5">{item.title}</h4>
+                  <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Google Reviews */}
+      <section id="google-reviews" className="py-16 sm:py-20 bg-white border-t border-slate-200">
         <div className="container mx-auto max-w-7xl px-4">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full flex items-center gap-2 mx-auto w-fit">

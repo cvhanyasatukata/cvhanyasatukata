@@ -14,6 +14,7 @@ import {
   Menu,
   X,
   Network,
+  Trophy,
   Lightbulb,
   Eye,
   Award,
@@ -100,10 +101,10 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
                 <span>Struktur Organisasi</span>
               </button>
               
-              {/* Nilai Inti - Google Review */}
-              <button onClick={() => handleDropdownNav('#google-reviews')} className="flex items-center gap-3 w-full text-left px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
-                <Star className="w-4 h-4 text-yellow-400" />
-                <span>Google Review</span>
+              {/* Nilai Inti */}
+              <button onClick={() => handleDropdownNav('#nilai')} className="flex items-center gap-3 w-full text-left px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
+                <Trophy className="w-4 h-4 text-sky-400" />
+                <span>Nilai Inti Perusahaan</span>
               </button>
               
               {/* Strategi */}
@@ -214,7 +215,7 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
             </button>
             <div className={`pl-4 mt-2 space-y-1 border-l-2 border-sky-500 ${perusahaanOpen ? "block" : "hidden"}`}>
               <button onClick={() => { handleDropdownNav('#struktur'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Struktur Organisasi</button>
-              <button onClick={() => { handleDropdownNav('#google-reviews'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Google Review</button>
+              <button onClick={() => { handleDropdownNav('#nilai'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Nilai Inti</button>
               <button onClick={() => { handleDropdownNav('#strategi'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Strategi Bisnis</button>
               <button onClick={() => { handleDropdownNav('#visi-misi'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Visi & Misi</button>
             </div>
