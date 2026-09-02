@@ -230,24 +230,21 @@ const Perusahaan: React.FC = () => {
             <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">Nilai Inti yang Kami Pegang Teguh</h2>
             <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {[
-              { icon: ShieldCheck, title: "Integritas", desc: "Jujur dan transparan dalam setiap proses bisnis dan hubungan kerja." },
-              { icon: BookOpen, title: "Konsistensi", desc: "Satunya kata dengan perbuatan — komitmen mutlak tanpa kompromi." },
-              { icon: Lightbulb, title: "Inovasi", desc: "Terus beradaptasi dengan teknologi dan metode konstruksi terkini." },
-              { icon: Building2, title: "Mutu Utama", desc: "Kualitas hasil kerja adalah prioritas utama di atas segalanya." },
-            ].map((item, i) => {
-              const Icon = item.icon;
-              return (
-                <div key={i} className="bg-slate-50 p-6 rounded-xl border border-slate-200 hover:border-sky-500 hover:shadow-lg transition-all text-center group">
-                  <div className="w-12 h-12 mx-auto rounded-xl bg-slate-900 text-sky-400 flex items-center justify-center mb-4 group-hover:bg-sky-600 group-hover:text-white transition-colors">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h4 className="font-bold text-slate-900 mb-1.5">{item.title}</h4>
-                  <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
-                </div>
-              );
-            })}
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
+            <div className="bg-gradient-to-r from-sky-600 to-blue-700 px-6 py-4 flex items-center justify-between">
+              <h3 className="text-white font-bold text-sm sm:text-base">NILAI INTI PERUSAHAAN PT HANYA SATU KATA</h3>
+              <span className="text-sky-200 text-xs">Tahun 2025</span>
+            </div>
+            <div className="p-4 sm:p-6 overflow-x-auto">
+              <img
+                src="/images/nilai-inti.png"
+                alt="Nilai Inti PT Hanya Satu Kata"
+                className="w-full max-w-5xl mx-auto h-auto"
+              />
+            </div>
+            <div className="bg-slate-50 px-6 py-3 border-t border-slate-200 text-center">
+              <p className="text-xs text-slate-500">Empat pilar utama yang menjadi fondasi budaya kerja PT Hanya Satu Kata</p>
+            </div>
           </div>
         </div>
       </section>
