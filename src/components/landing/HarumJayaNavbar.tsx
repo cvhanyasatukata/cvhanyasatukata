@@ -118,13 +118,7 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
                 <span>Visi & Misi</span>
               </button>
               
-              {/* Penghargaan */}
-              <div className="border-t border-slate-800 mt-1 pt-1">
-                <button onClick={() => handleDropdownNav('#penghargaan')} className="flex items-center gap-3 w-full text-left px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
-                  <Award className="w-4 h-4 text-sky-400" />
-                  <span>Penghargaan & Sertifikat</span>
-                </button>
-              </div>
+              {/* Penghargaan removed */}
             </div>
           </div>
 
@@ -223,7 +217,6 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
               <button onClick={() => { handleDropdownNav('#nilai'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Nilai Inti</button>
               <button onClick={() => { handleDropdownNav('#strategi'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Strategi Bisnis</button>
               <button onClick={() => { handleDropdownNav('#visi-misi'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Visi & Misi</button>
-              <button onClick={() => { handleDropdownNav('#penghargaan'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Penghargaan & Sertifikat</button>
             </div>
           </div>
 
