@@ -19,7 +19,7 @@ export const HarumJayaHero: React.FC<HeroProps> = ({ onOpenRegister }) => {
   };
 
   return (
-    <section className="relative min-h-[520px] sm:min-h-[580px] md:min-h-[620px] flex items-center justify-center bg-slate-950 overflow-hidden">
+    <section className="relative min-h-[520px] sm:min-h-[580px] md:min-h-[620px] flex items-center justify-center bg-sky-50 overflow-hidden">
       
       {/* Background Image: Construction & industrial project */}
       <div
@@ -28,8 +28,8 @@ export const HarumJayaHero: React.FC<HeroProps> = ({ onOpenRegister }) => {
           backgroundImage: `url('/images/hero-background.png')`,
         }}
       >
-        {/* Modern dark gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/75 to-slate-900/80" />
+        {/* Light gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-sky-50/60 via-white/30 to-sky-50/40" />
       </div>
 
       {/* Hero Content - Just background image, no overlay box */}
