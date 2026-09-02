@@ -128,12 +128,12 @@ const Perusahaan: React.FC = () => {
               <span className="text-sky-200 text-xs">Tahun 2025</span>
             </div>
             <div className="p-4 sm:p-6 overflow-x-auto">
-                          <img
-                            src="dyad-media://media/mighty-alpaca-sniff/.dyad/media/2c2c0661a7ccbf3f2baaedefa573e020c76183b8b8810d3b30300c6f9ce7a1cb.png"
-                            alt="Struktur Organisasi PT Hanya Satu Kata"
-                            className="w-full max-w-5xl mx-auto h-auto"
-                          />
-                        </div>
+              <img
+                src="/images/struktur-organisasi.svg"
+                alt="Struktur Organisasi PT Hanya Satu Kata"
+                className="w-full max-w-5xl mx-auto h-auto"
+              />
+            </div>
             <div className="bg-slate-50 px-6 py-3 border-t border-slate-200 text-center">
               <p className="text-xs text-slate-500">Struktur organisasi ini telah disahkan oleh Direksi dan berlaku sejak Januari 2025</p>
             </div>
