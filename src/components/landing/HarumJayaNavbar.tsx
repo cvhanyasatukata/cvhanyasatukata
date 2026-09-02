@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { 
   Home, 
   Users, 
@@ -31,6 +31,22 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [perusahaanOpen, setPerusahaanOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const handleNavClick = (path: string, hash: string = "") => {
+    setPerusahaanOpen(false);
+    setMobileMenuOpen(false);
+    if (hash) {
+      navigate(path + hash);
+      // Scroll ke section setelah navigasi
+      setTimeout(() => {
+        const el = document.querySelector(hash);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    } else {
+      navigate(path);
+    }
+  };
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
