@@ -17,7 +17,8 @@ import {
   Trophy,
   Lightbulb,
   Eye,
-  Award
+  Award,
+  Star
 } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
 
@@ -117,6 +118,14 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
                 <Eye className="w-4 h-4 text-sky-400" />
                 <span>Visi & Misi</span>
               </button>
+
+              {/* Google Reviews */}
+              <div className="border-t border-slate-800 mt-1 pt-1">
+                <button onClick={() => handleDropdownNav('#google-reviews')} className="flex items-center gap-3 w-full text-left px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
+                  <Star className="w-4 h-4 text-yellow-400" />
+                  <span>Google Review</span>
+                </button>
+              </div>
               
               {/* Penghargaan removed */}
             </div>
@@ -217,6 +226,7 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
               <button onClick={() => { handleDropdownNav('#nilai'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Nilai Inti</button>
               <button onClick={() => { handleDropdownNav('#strategi'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Strategi Bisnis</button>
               <button onClick={() => { handleDropdownNav('#visi-misi'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Visi & Misi</button>
+              <button onClick={() => { handleDropdownNav('#google-reviews'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Google Review</button>
             </div>
           </div>
 

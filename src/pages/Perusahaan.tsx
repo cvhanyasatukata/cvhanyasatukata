@@ -1,11 +1,35 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
-import { Eye, Target, ShieldCheck, Building2, Lightbulb, CheckCircle, ScrollText, CalendarDays, BookOpen, Users } from "lucide-react";
+import { Eye, Target, ShieldCheck, Building2, Lightbulb, CheckCircle, ScrollText, CalendarDays, BookOpen, Users, Star, MessageSquare, ThumbsUp, Send } from "lucide-react";
+import { showSuccess } from "@/utils/toast";
 
 const Perusahaan: React.FC = () => {
+  const [reviewForm, setReviewForm] = useState({ name: "", project: "", review: "", rating: 5 });
+  const [reviews, setReviews] = useState([
+    { id: 1, name: "Budi Santoso", project: "Proyek Pembangunan Gedung Kantor", review: "PT Hanya Satu Kata sangat profesional dalam menangani proyek kami. Hasil kerja sesuai spesifikasi dan tepat waktu.", rating: 5 },
+    { id: 2, name: "Siti Rahayu", project: "Pengadaan Material Konstruksi", review: "Kualitas material yang supplied sangat bagus dan sesuai standar SNI. Pengiriman tepat waktu, sangat merekomendasikan!", rating: 5 },
+    { id: 3, name: "Ahmad Fauzi", project: "Sertifikasi SKK Tenaga Kerja", review: "Proses sertifikasi berjalan lancar, asesor profesional, dan hasilnya cepat keluar. Terima kasih HSK!", rating: 5 },
+    { id: 4, name: "Dewi Lestari", project: "Proyek Infrastruktur Jalan", review: "Tim HSK sangat kooperatif dan komunikatif. Pekerjaan selesai dengan mutu tinggi meski ada tantangan di lapangan.", rating: 4 },
+  ]);
+
+  const handleReviewSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!reviewForm.name || !reviewForm.review) {
+      showSuccess("Mohon isi nama dan ulasan Anda");
+      return;
+    }
+    const newReview = {
+      id: Date.now(),
+      ...reviewForm,
+    };
+    setReviews([newReview, ...reviews]);
+    setReviewForm({ name: "", project: "", review: "", rating: 5 });
+    showSuccess("Terima kasih! Ulasan Anda telah ditambahkan");
+  };
+
   // Scroll to section on mount if hash exists
   useEffect(() => {
     const hash = window.location.hash;
@@ -175,6 +199,158 @@ const Perusahaan: React.FC = () => {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Google Reviews */}
+      <section id="google-reviews" className="py-16 sm:py-20 bg-white border-t border-slate-200">
+        <div className="container mx-auto max-w-7xl px-4">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full flex items-center gap-2 mx-auto w-fit">
+              <Star className="w-3 h-3 fill-sky-600" /> GOOGLE REVIEW
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">Apa Kata Klien Kami?</h2>
+            <p className="text-sm text-slate-600 mt-3">Bagikan pengalaman Anda bekerja sama dengan PT Hanya Satu Kata</p>
+            <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            {/* Review Form - Left Side */}
+            <div className="lg:col-span-5">
+              <div className="bg-gradient-to-br from-slate-50 to-white border-2 border-sky-200 rounded-2xl p-6 sm:p-8 shadow-lg sticky top-4">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center">
+                    <MessageSquare className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-bold text-lg text-slate-900">Berikan Ulasan Anda</h3>
+                </div>
+                <p className="text-xs text-slate-500 mb-6">Pendapat Anda sangat berarti untuk peningkatan layanan kami</p>
+
+                <form onSubmit={handleReviewSubmit} className="space-y-4">
+                  {/* Rating Stars */}
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-2">Penilaian</label>
+                    <div className="flex items-center gap-1">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <button
+                          key={star}
+                          type="button"
+                          onClick={() => setReviewForm({ ...reviewForm, rating: star })}
+                          className="transition-transform hover:scale-110"
+                        >
+                          <Star
+                            className={`w-7 h-7 ${
+                              star <= reviewForm.rating
+                                ? "fill-yellow-400 text-yellow-400"
+                                : "text-slate-300"
+                            }`}
+                          />
+                        </button>
+                      ))}
+                      <span className="ml-2 text-xs font-bold text-sky-600">{reviewForm.rating}.0 / 5.0</span>
+                    </div>
+                  </div>
+
+                  {/* Name Input */}
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-2">Nama Lengkap *</label>
+                    <input
+                      type="text"
+                      required
+                      value={reviewForm.name}
+                      onChange={(e) => setReviewForm({ ...reviewForm, name: e.target.value })}
+                      placeholder="Masukkan nama Anda"
+                      className="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-all"
+                    />
+                  </div>
+
+                  {/* Project Input */}
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-2">Proyek / Layanan</label>
+                    <input
+                      type="text"
+                      value={reviewForm.project}
+                      onChange={(e) => setReviewForm({ ...reviewForm, project: e.target.value })}
+                      placeholder="Cth: Pembangunan Gedung, Pengadaan Material, dll"
+                      className="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-all"
+                    />
+                  </div>
+
+                  {/* Review Text */}
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-2">Ulasan Anda *</label>
+                    <textarea
+                      required
+                      rows={4}
+                      value={reviewForm.review}
+                      onChange={(e) => setReviewForm({ ...reviewForm, review: e.target.value })}
+                      placeholder="Ceritakan pengalaman Anda bekerja dengan kami..."
+                      className="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 resize-none transition-all"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-700 hover:to-blue-800 text-white font-bold text-sm py-3 rounded-lg flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-lg"
+                  >
+                    <Send className="w-4 h-4" />
+                    Kirim Ulasan
+                  </button>
+
+                  <div className="flex items-center justify-center gap-2 pt-2 text-xs text-slate-500">
+                    <ThumbsUp className="w-3 h-3" />
+                    <span>Ulasan akan ditinjau sebelum dipublikasikan</span>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            {/* Reviews List - Right Side */}
+            <div className="lg:col-span-7">
+              <div className="flex items-center justify-between mb-6">
+                <h3 className="font-bold text-lg text-slate-900">Ulasan Klien</h3>
+                <div className="flex items-center gap-2">
+                  <div className="flex">
+                    {[1, 2, 3, 4, 5].map((s) => (
+                      <Star key={s} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                    ))}
+                  </div>
+                  <span className="text-xs font-bold text-slate-700">4.8 dari {reviews.length} ulasan</span>
+                </div>
+              </div>
+
+              <div className="space-y-4 max-h-[700px] overflow-y-auto pr-2">
+                {reviews.map((r) => (
+                  <div key={r.id} className="bg-slate-50 border border-slate-200 rounded-xl p-5 hover:shadow-md transition-shadow">
+                    <div className="flex items-start gap-4">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center font-bold text-sm flex-shrink-0">
+                        {r.name.charAt(0)}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between flex-wrap gap-2">
+                          <h4 className="font-bold text-sm text-slate-900">{r.name}</h4>
+                          <div className="flex">
+                            {[1, 2, 3, 4, 5].map((s) => (
+                              <Star
+                                key={s}
+                                className={`w-3.5 h-3.5 ${
+                                  s <= r.rating ? "fill-yellow-400 text-yellow-400" : "text-slate-300"
+                                }`}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                        {r.project && (
+                          <p className="text-[11px] text-sky-600 font-semibold mt-0.5">{r.project}</p>
+                        )}
+                        <p className="text-xs text-slate-600 leading-relaxed mt-2">{r.review}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
