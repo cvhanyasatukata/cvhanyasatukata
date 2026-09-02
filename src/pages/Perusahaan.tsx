@@ -3,8 +3,7 @@
 import React, { useEffect } from "react";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
-import { Eye, Target, Trophy, ShieldCheck, Building2, Users, Award, Network, Lightbulb, CheckCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Eye, Target, ShieldCheck, Building2, Lightbulb, CheckCircle, ScrollText, CalendarDays, BookOpen, Users } from "lucide-react";
 
 const Perusahaan: React.FC = () => {
   // Scroll to section on mount if hash exists
@@ -29,7 +28,7 @@ const Perusahaan: React.FC = () => {
       {/* Sejarah Perusahaan */}
       <section className="py-16 sm:py-20 bg-white">
         <div className="container mx-auto max-w-7xl px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-6">
               <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">SEJARAH KAMI</span>
               <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3 leading-snug">
@@ -47,13 +46,49 @@ const Perusahaan: React.FC = () => {
                 ))}
               </div>
             </div>
-            <div className="lg:col-span-6 relative">
-              <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
-                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=80" className="w-full h-80 sm:h-96 object-cover" alt="Tim PT Hanya Satu Kata" />
+
+            {/* Legalitas & Info Card */}
+            <div className="lg:col-span-6 space-y-4">
+              {/* Legalitas */}
+              <div className="bg-gradient-to-br from-sky-600 to-blue-700 rounded-2xl p-6 text-white shadow-lg">
+                <div className="flex items-center gap-2 mb-4">
+                  <ScrollText className="w-5 h-5 text-sky-200" />
+                  <h3 className="font-bold text-sm uppercase tracking-wider text-sky-200">Legalitas Perusahaan</h3>
+                </div>
+                <div className="space-y-3">
+                  <div className="flex items-start gap-3">
+                    <div className="w-1.5 h-1.5 rounded-full bg-sky-300 mt-1.5 flex-shrink-0" />
+                    <p className="text-xs text-sky-100 leading-relaxed">
+                      <strong className="text-white">Akta Pendirian:</strong> No. 05 pada <strong className="text-white">07 Januari 2019</strong> — tekad bulat di awal tahun untuk memulai langkah usaha yang terarah.
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-1.5 h-1.5 rounded-full bg-sky-300 mt-1.5 flex-shrink-0" />
+                    <p className="text-xs text-sky-100 leading-relaxed">
+                      <strong className="text-white">Perubahan Terbaru:</strong> No. 08 pada <strong className="text-white">08 Juli 2026</strong> — kematangan operasional dan regenerasi kepemimpinan.
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-1.5 h-1.5 rounded-full bg-sky-300 mt-1.5 flex-shrink-0" />
+                    <p className="text-xs text-sky-100 leading-relaxed">
+                      <strong className="text-white">Fokus Layanan:</strong> Pelaksanaan konstruksi, pengadaan barang/jasa, dan kemitraan teknis dengan menjunjung tinggi ketepatan komitmen dan konsistensi operasional.
+                    </p>
+                  </div>
+                </div>
               </div>
-              <div className="absolute -bottom-4 -left-2 sm:left-6 bg-sky-600 text-white p-5 rounded-xl shadow-xl max-w-[230px]">
-                <p className="text-3xl font-black text-white">15+</p>
-                <p className="text-xs text-sky-100 font-medium mt-0.5">Tahun Pengalaman di Industri Konstruksi & Sertifikasi</p>
+
+              {/* Filosofi Nama */}
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                <div className="flex items-center gap-2 mb-3">
+                  <Lightbulb className="w-5 h-5 text-sky-600" />
+                  <h3 className="font-bold text-sm text-slate-900 uppercase tracking-wider">Filosofi Nama</h3>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-1.5 h-1.5 rounded-full bg-sky-500 mt-1.5 flex-shrink-0" />
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    <strong className="text-slate-800">Hanya Satu Kata</strong> — mengakar pada prinsip integritas <em>"satunya kata dengan perbuatan"</em> (konsistensi) serta komitmen mutlak (<em>single commitment</em>). Sekali janji kualitas dan batas waktu disepakati, seluruh sumber daya dikerahkan untuk mewujudkannya tanpa kompromi.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -68,26 +103,47 @@ const Perusahaan: React.FC = () => {
             <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">Fondasi yang Membawa Arah</h2>
             <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-shadow">
-              <div className="w-14 h-14 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-5">
+
+          {/* Visi */}
+          <div className="max-w-4xl mx-auto mb-8">
+            <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-shadow text-center">
+              <div className="w-14 h-14 mx-auto rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-5">
                 <Eye className="w-7 h-7" />
               </div>
-              <h3 className="font-sans font-bold text-xl text-slate-900 mb-3">Visi Perusahaan</h3>
+              <h3 className="font-sans font-bold text-lg text-slate-900 mb-3">Visi</h3>
               <p className="text-slate-600 text-sm leading-relaxed italic">
-                "Menjadi perusahaan General Contractor & Leveransier terkemuka di Asia Tenggara yang dikenal atas integritas tak tergoyahkan, kualitas tanpa cela, dan kontribusi nyata bagi pembangunan infrastruktur dan SDM konstruksi nasional."
+                "Menjadi penyedia jasa konstruksi dan pengadaan yang paling kredibel dengan reputasi komitmen, ketepatan, dan keandalan eksekusi tanpa kompromi."
               </p>
             </div>
-            <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-shadow">
-              <div className="w-14 h-14 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-5">
-                <Target className="w-7 h-7" />
-              </div>
-              <h3 className="font-sans font-bold text-xl text-slate-900 mb-3">Misi Utama</h3>
-              <ul className="text-slate-600 text-sm space-y-2.5">
-                <li className="flex gap-2 leading-relaxed"><CheckCircle className="w-4 h-4 text-sky-600 flex-shrink-0 mt-0.5" /> Menyelesaikan setiap proyek tepat waktu, tepat mutu, dan tepat biaya.</li>
-                <li className="flex gap-2 leading-relaxed"><CheckCircle className="w-4 h-4 text-sky-600 flex-shrink-0 mt-0.5" /> Menerapkan standar K3 yang ketat di seluruh area operasional.</li>
-                <li className="flex gap-2 leading-relaxed"><CheckCircle className="w-4 h-4 text-sky-600 flex-shrink-0 mt-0.5" /> Mengembangkan SDM konstruksi yang kompeten dan bersertifikasi resmi BNSP.</li>
-              </ul>
+          </div>
+
+          {/* Misi */}
+          <div className="max-w-4xl mx-auto">
+            <h3 className="font-sans font-bold text-base text-slate-700 text-center mb-6 uppercase tracking-wider">Misi Kami</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {[
+                {
+                  num: "01",
+                  title: "Konsistensi Janji Teknis",
+                  desc: "Menjaga keselarasan antara janji teknis, spesifikasi kerja, dan realizeasi hasil di lapangan secara konsisten.",
+                },
+                {
+                  num: "02",
+                  title: "Tepat Mutu, Volume & Waktu",
+                  desc: "Menyelesaikan setiap proyek secara tepat mutu, tepat volume, dan tepat waktu tanpa kompromi kualitas.",
+                },
+                {
+                  num: "03",
+                  title: "Kultur Tim Disiplin",
+                  desc: "Mengembangkan kultur kerja tim yang disiplin, responsif, dan memegang teguh etika profesi di setiap aspek.",
+                },
+              ].map((m, i) => (
+                <div key={i} className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                  <div className="text-4xl font-black text-sky-600/20 mb-3">{m.num}</div>
+                  <h4 className="font-bold text-slate-900 mb-2 text-sm">{m.title}</h4>
+                  <p className="text-xs text-slate-600 leading-relaxed">{m.desc}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -104,7 +160,7 @@ const Perusahaan: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               { icon: ShieldCheck, title: "Integritas", desc: "Jujur dan transparan dalam setiap proses bisnis dan hubungan kerja." },
-              { icon: Trophy, title: "Profesionalisme", desc: "Mengedepankan keahlian, disiplin, dan standar industri tertinggi." },
+              { icon: BookOpen, title: "Konsistensi", desc: "Satunya kata dengan perbuatan — komitmen mutlak tanpa kompromi." },
               { icon: Lightbulb, title: "Inovasi", desc: "Terus beradaptasi dengan teknologi dan metode konstruksi terkini." },
               { icon: Building2, title: "Mutu Utama", desc: "Kualitas hasil kerja adalah prioritas utama di atas segalanya." },
             ].map((item, i) => {
@@ -150,6 +206,26 @@ const Perusahaan: React.FC = () => {
             </div>
           </div>
 
+          {/* Susunan Pengurus */}
+          <div className="mt-12">
+            <h3 className="text-lg font-bold text-slate-900 mb-6 text-center">Susunan Pengurus</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
+              {[
+                { name: "Mustafa Hamid", role: "Direktur", color: "bg-sky-600" },
+                { name: "Mansur, S", role: "Wakil Direktur I", color: "bg-blue-600" },
+                { name: "Rieja Alfath Ramadhan", role: "Wakil Direktur II", color: "bg-blue-500" },
+                { name: "Maulana Fajri", role: "Komanditer", color: "bg-slate-700" },
+              ].map((p, i) => (
+                <div key={i} className="bg-white border border-slate-200 rounded-xl p-5 text-center hover:shadow-md transition-shadow">
+                  <div className={`w-10 h-10 mx-auto rounded-full ${p.color} text-white flex items-center justify-center mb-3 text-sm font-bold`}>
+                    {p.name.charAt(0)}
+                  </div>
+                  <h4 className="font-bold text-slate-900 text-sm">{p.name}</h4>
+                  <p className="text-xs text-sky-600 mt-1 font-medium">{p.role}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
