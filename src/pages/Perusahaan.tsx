@@ -10,6 +10,32 @@ const Perusahaan: React.FC = () => {
   const [reviewForm, setReviewForm] = useState({ name: "", project: "", review: "", rating: 5 });
   const [photos, setPhotos] = useState<File[]>([]);
   const [photoPreviews, setPhotoPreviews] = useState<string[]>([]);
+  const [reviews, setReviews] = useState<{ id: number; name: string; project: string; review: string; rating: number; photos: string[] }[]>([
+    {
+      id: 1,
+      name: "Budi Santoso",
+      project: "Proyek Pembangunan Gedung Kantor",
+      review: "PT Hanya Satu Kata sangat profesional dalam menangani proyek kami. Hasil kerja sesuai spesifikasi dan tepat waktu.",
+      rating: 5,
+      photos: [],
+    },
+    {
+      id: 2,
+      name: "Siti Rahayu",
+      project: "Pengadaan Material Konstruksi",
+      review: "Kualitas material yang supplied sangat bagus dan sesuai standar SNI. Pengiriman tepat waktu, sangat merekomendasikan!",
+      rating: 5,
+      photos: [],
+    },
+    {
+      id: 3,
+      name: "Ahmad Fauzi",
+      project: "Sertifikasi SKK Tenaga Kerja",
+      review: "Proses sertifikasi berjalan lancar, asesor profesional, dan hasilnya cepat keluar. Terima kasih HSK!",
+      rating: 4,
+      photos: [],
+    },
+  ]);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -38,10 +64,19 @@ const Perusahaan: React.FC = () => {
       showSuccess("Mohon isi nama dan ulasan Anda");
       return;
     }
+    const newReview = {
+      id: Date.now(),
+      name: reviewForm.name,
+      project: reviewForm.project,
+      review: reviewForm.review,
+      rating: reviewForm.rating,
+      photos: photoPreviews,
+    };
+    setReviews([newReview, ...reviews]);
     setReviewForm({ name: "", project: "", review: "", rating: 5 });
     setPhotos([]);
     setPhotoPreviews([]);
-    showSuccess("Terima kasih! Ulasan dan foto Anda telah dikirim dan sedang dalam peninjauan");
+    showSuccess("Terima kasih! Ulasan Anda telah berhasil ditampilkan");
   };
 
   // Scroll to section on mount if hash exists
@@ -384,6 +419,53 @@ const Perusahaan: React.FC = () => {
               </div>
             </div>
           </div>
+
+          {/* Reviews List */}
+          {reviews.length > 0 && (
+            <div className="mt-12 max-w-2xl mx-auto">
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-bold text-base text-slate-900 flex items-center gap-2">
+                    <MessageSquare className="w-4 h-4 text-sky-600" />
+                    Ulasan Terbaru
+                  </h3>
+                  <span className="text-xs text-slate-500">{reviews.length} ulasan</span>
+                </div>
+                <div className="space-y-3 max-h-[400px] overflow-y-auto">
+                  {reviews.map((r) => (
+                    <div key={r.id} className="bg-white border border-slate-200 rounded-xl p-4 hover:shadow-md transition-shadow">
+                      <div className="flex items-start gap-3">
+                        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
+                          {r.name.charAt(0)}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between flex-wrap gap-2">
+                            <h4 className="font-bold text-sm text-slate-900">{r.name}</h4>
+                            <div className="flex gap-0.5">
+                              {[1, 2, 3, 4, 5].map((s) => (
+                                <Star key={s} className={`w-3.5 h-3.5 ${s <= r.rating ? "fill-yellow-400 text-yellow-400" : "text-slate-300"}`} />
+                              ))}
+                            </div>
+                          </div>
+                          {r.project && (
+                            <p className="text-[11px] text-sky-600 font-semibold mt-0.5">{r.project}</p>
+                          )}
+                          <p className="text-xs text-slate-600 leading-relaxed mt-2">{r.review}</p>
+                          {r.photos && r.photos.length > 0 && (
+                            <div className="flex gap-2 mt-3 overflow-x-auto">
+                              {r.photos.map((photo, idx) => (
+                                <img key={idx} src={photo} alt={`Foto ${idx + 1}`} className="w-16 h-16 object-cover rounded-lg border border-slate-200 flex-shrink-0" />
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
