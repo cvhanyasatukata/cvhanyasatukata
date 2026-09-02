@@ -19,20 +19,63 @@ export const HarumJayaHero: React.FC<HeroProps> = ({ onOpenRegister }) => {
   };
 
   return (
-    <section className="relative min-h-[520px] sm:min-h-[580px] md:min-h-[620px] flex items-center justify-center bg-sky-50 overflow-hidden">
+    <section className="relative min-h-[520px] sm:min-h-[580px] md:min-h-[620px] flex items-center justify-center overflow-hidden">
       
-      {/* Background Image: Construction & industrial project */}
+      {/* Background Image: Full cover, no overlay */}
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-1000 scale-105"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
           backgroundImage: `url('/images/hero-background.png')`,
         }}
-      >
-        {/* Light gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-sky-50/60 via-white/30 to-sky-50/40" />
-      </div>
+      />
 
-      {/* Hero Content - Just background image, no overlay box */}
+      {/* Hero Content Box */}
+      <div className="relative z-10 container mx-auto px-4 max-w-4xl py-12">
+        <div className="bg-white/95 backdrop-blur-md border-2 border-sky-500/40 rounded-2xl shadow-2xl p-6 sm:p-10 md:p-12 text-center mx-auto max-w-2xl transform transition-all">
+          
+          {/* Badge Top */}
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-700 border border-sky-300 text-xs font-semibold uppercase tracking-wider mb-4">
+            <Award className="w-3.5 h-3.5 text-sky-600" />
+            General Contractor &amp; Leveransier Resmi
+          </div>
+
+          {/* Main Title */}
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-sans font-black tracking-tight text-slate-900 uppercase leading-tight">
+            DAFTAR SERTIFIKAT KOMPETENSI KERJA
+          </h2>
+
+          {/* Highlight Cyan Box */}
+          <div className="my-5 sm:my-6 py-3 px-5 bg-gradient-to-r from-sky-600 to-blue-700 border border-sky-400/50 rounded-xl inline-block w-full max-w-lg shadow-lg shadow-sky-600/20">
+            <p className="text-xl sm:text-2xl md:text-3xl font-serif font-bold text-white tracking-normal drop-shadow">
+              Lisensi oleh BNSP
+            </p>
+          </div>
+
+          <p className="text-slate-600 text-xs sm:text-sm max-w-md mx-auto mb-6 leading-relaxed">
+            Mitra terpercaya untuk pengadaan material konstruksi, pengerjaan proyek sipil gedung, dan sertifikasi keahlian tenaga kerja resmi.
+          </p>
+
+          {/* Action Button: KLIK UNTUK DAFTAR */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button
+              onClick={handleRegisterClick}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold uppercase text-xs sm:text-sm px-8 py-3.5 rounded-full shadow-lg shadow-sky-500/30 hover:scale-105 transition-all duration-300"
+            >
+              <span>KLIK UNTUK DAFTAR SKK</span>
+              <ChevronRight className="w-4 h-4 stroke-[3]" />
+            </button>
+
+            <a
+              href="#layanan"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs sm:text-sm px-6 py-3.5 rounded-full border border-slate-700 transition-colors"
+            >
+              <Truck className="w-4 h-4 text-sky-400" />
+              <span>Layanan Leveransier</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
 
     </section>
   );
