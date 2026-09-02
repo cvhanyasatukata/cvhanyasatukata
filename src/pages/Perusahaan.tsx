@@ -8,12 +8,6 @@ import { showSuccess } from "@/utils/toast";
 
 const Perusahaan: React.FC = () => {
   const [reviewForm, setReviewForm] = useState({ name: "", project: "", review: "", rating: 5 });
-  const [reviews, setReviews] = useState([
-    { id: 1, name: "Budi Santoso", project: "Proyek Pembangunan Gedung Kantor", review: "PT Hanya Satu Kata sangat profesional dalam menangani proyek kami. Hasil kerja sesuai spesifikasi dan tepat waktu.", rating: 5 },
-    { id: 2, name: "Siti Rahayu", project: "Pengadaan Material Konstruksi", review: "Kualitas material yang supplied sangat bagus dan sesuai standar SNI. Pengiriman tepat waktu, sangat merekomendasikan!", rating: 5 },
-    { id: 3, name: "Ahmad Fauzi", project: "Sertifikasi SKK Tenaga Kerja", review: "Proses sertifikasi berjalan lancar, asesor profesional, dan hasilnya cepat keluar. Terima kasih HSK!", rating: 5 },
-    { id: 4, name: "Dewi Lestari", project: "Proyek Infrastruktur Jalan", review: "Tim HSK sangat kooperatif dan komunikatif. Pekerjaan selesai dengan mutu tinggi meski ada tantangan di lapangan.", rating: 4 },
-  ]);
 
   const handleReviewSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -21,13 +15,8 @@ const Perusahaan: React.FC = () => {
       showSuccess("Mohon isi nama dan ulasan Anda");
       return;
     }
-    const newReview = {
-      id: Date.now(),
-      ...reviewForm,
-    };
-    setReviews([newReview, ...reviews]);
     setReviewForm({ name: "", project: "", review: "", rating: 5 });
-    showSuccess("Terima kasih! Ulasan Anda telah ditambahkan");
+    showSuccess("Terima kasih! Ulasan Anda telah dikirim dan sedang dalam peninjauan");
   };
 
   // Scroll to section on mount if hash exists
@@ -215,10 +204,10 @@ const Perusahaan: React.FC = () => {
             <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            {/* Review Form - Left Side */}
-            <div className="lg:col-span-5">
-              <div className="bg-gradient-to-br from-slate-50 to-white border-2 border-sky-200 rounded-2xl p-6 sm:p-8 shadow-lg sticky top-4">
+          <div className="max-w-2xl mx-auto">
+            {/* Review Form - Centered */}
+            <div>
+              <div className="bg-gradient-to-br from-slate-50 to-white border-2 border-sky-200 rounded-2xl p-6 sm:p-8 shadow-lg">
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center">
                     <MessageSquare className="w-5 h-5" />
@@ -303,52 +292,6 @@ const Perusahaan: React.FC = () => {
                     <span>Ulasan akan ditinjau sebelum dipublikasikan</span>
                   </div>
                 </form>
-              </div>
-            </div>
-
-            {/* Reviews List - Right Side */}
-            <div className="lg:col-span-7">
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="font-bold text-lg text-slate-900">Ulasan Klien</h3>
-                <div className="flex items-center gap-2">
-                  <div className="flex">
-                    {[1, 2, 3, 4, 5].map((s) => (
-                      <Star key={s} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                    ))}
-                  </div>
-                  <span className="text-xs font-bold text-slate-700">4.8 dari {reviews.length} ulasan</span>
-                </div>
-              </div>
-
-              <div className="space-y-4 max-h-[700px] overflow-y-auto pr-2">
-                {reviews.map((r) => (
-                  <div key={r.id} className="bg-slate-50 border border-slate-200 rounded-xl p-5 hover:shadow-md transition-shadow">
-                    <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center font-bold text-sm flex-shrink-0">
-                        {r.name.charAt(0)}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between flex-wrap gap-2">
-                          <h4 className="font-bold text-sm text-slate-900">{r.name}</h4>
-                          <div className="flex">
-                            {[1, 2, 3, 4, 5].map((s) => (
-                              <Star
-                                key={s}
-                                className={`w-3.5 h-3.5 ${
-                                  s <= r.rating ? "fill-yellow-400 text-yellow-400" : "text-slate-300"
-                                }`}
-                              />
-                            ))}
-                          </div>
-                        </div>
-                        {r.project && (
-                          <p className="text-[11px] text-sky-600 font-semibold mt-0.5">{r.project}</p>
-                        )}
-                        <p className="text-xs text-slate-600 leading-relaxed mt-2">{r.review}</p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
               </div>
             </div>
           </div>
