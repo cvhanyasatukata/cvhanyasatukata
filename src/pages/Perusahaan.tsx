@@ -1,12 +1,23 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
 import { Eye, Target, Trophy, ShieldCheck, Building2, Users, Award, Network, Lightbulb, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Perusahaan: React.FC = () => {
+  // Scroll to section on mount if hash exists
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash) {
+      const element = document.querySelector(hash);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  }, []);
+
   return (
     <PageLayout>
       <PageHeader 

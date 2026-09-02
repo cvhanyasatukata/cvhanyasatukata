@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import React, { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { 
   Home, 
   Users, 
@@ -23,7 +23,7 @@ import { showSuccess } from "@/utils/toast";
 
 interface NavbarProps {
   onOpenRegister: () => void;
-  onOpenSidebar: () => void;
+  onOpenSidebar?: () => void;
 }
 
 export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenSidebar }) => {
@@ -31,28 +31,19 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [perusahaanOpen, setPerusahaanOpen] = useState(false);
-  const navigate = useNavigate();
-
-  const handleNavClick = (path: string, hash: string = "") => {
-    setPerusahaanOpen(false);
-    setMobileMenuOpen(false);
-    if (hash) {
-      navigate(path + hash);
-      // Scroll ke section setelah navigasi
-      setTimeout(() => {
-        const el = document.querySelector(hash);
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-      }, 100);
-    } else {
-      navigate(path);
-    }
-  };
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (!searchTerm.trim()) return;
     showSuccess(`Mencari informasi: "${searchTerm}"`);
     setSearchTerm("");
+  };
+
+  const handleDropdownNav = (hash: string) => {
+    setPerusahaanOpen(false);
+    setMobileMenuOpen(false);
+    // Navigate to perusahaan page with hash
+    window.location.href = `/perusahaan${hash}`;
   };
 
   const isActive = (path: string) => location.pathname === path;
@@ -102,49 +93,49 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
               <div className="px-3 py-2 mb-1 border-b border-slate-800">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-sky-400">Tentang Kami</p>
               </div>
-              <Link to="/perusahaan#struktur" onClick={() => setPerusahaanOpen(false)} className="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
+              
+              {/* Struktur Organisasi */}
+              <button onClick={() => handleDropdownNav('#struktur')} className="flex items-center gap-3 w-full text-left px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
                 <Network className="w-4 h-4 text-sky-400" />
                 <span>Struktur Organisasi</span>
-              </Link>
-              <Link to="/perusahaan#nilai" onClick={() => setPerusahaanOpen(false)} className="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
+              </button>
+              
+              {/* Nilai Inti */}
+              <button onClick={() => handleDropdownNav('#nilai')} className="flex items-center gap-3 w-full text-left px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
                 <Trophy className="w-4 h-4 text-sky-400" />
                 <span>Nilai Inti Perusahaan</span>
-              </Link>
-              <Link to="/perusahaan#strategi" onClick={() => setPerusahaanOpen(false)} className="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
+              </button>
+              
+              {/* Strategi */}
+              <button onClick={() => handleDropdownNav('#strategi')} className="flex items-center gap-3 w-full text-left px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
                 <Lightbulb className="w-4 h-4 text-sky-400" />
                 <span>Strategi Bisnis</span>
-              </Link>
-              <Link to="/perusahaan#visi-misi" onClick={() => setPerusahaanOpen(false)} className="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
+              </button>
+              
+              {/* Visi Misi */}
+              <button onClick={() => handleDropdownNav('#visi-misi')} className="flex items-center gap-3 w-full text-left px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
                 <Eye className="w-4 h-4 text-sky-400" />
                 <span>Visi & Misi</span>
-              </Link>
+              </button>
+              
+              {/* Penghargaan */}
               <div className="border-t border-slate-800 mt-1 pt-1">
-                <Link to="/perusahaan#penghargaan" onClick={() => setPerusahaanOpen(false)} className="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
+                <button onClick={() => handleDropdownNav('#penghargaan')} className="flex items-center gap-3 w-full text-left px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
                   <Award className="w-4 h-4 text-sky-400" />
                   <span>Penghargaan & Sertifikat</span>
-                </Link>
+                </button>
               </div>
             </div>
           </div>
 
           {/* PROYEK */}
-          <Link 
-            to="/proyek" 
-            className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
-              isActive("/proyek") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
-            }`}
-          >
+          <Link to="/proyek" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/proyek") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`}>
             <span>PROYEK</span>
             <FolderKanban className="w-3.5 h-3.5 text-sky-400" />
           </Link>
 
           {/* LEVERANSIER & JASA */}
-          <Link 
-            to="/pelayanan" 
-            className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
-              isActive("/pelayanan") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
-            }`}
-          >
+          <Link to="/pelayanan" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/pelayanan") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`}>
             <span>LEVERANSIER &amp; JASA</span>
             <Truck className="w-3.5 h-3.5 text-sky-400" />
           </Link>
@@ -164,67 +155,48 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
           </div>
 
           {/* KARIR */}
-          <Link 
-            to="/karir" 
-            className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
-              isActive("/karir") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
-            }`}
-          >
+          <Link to="/karir" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/karir") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`}>
             <span>KARIR</span>
             <Users className="w-3.5 h-3.5 text-sky-400" />
           </Link>
 
           {/* NEWS */}
           <div className="relative group">
-            <Link 
-              to="/news" 
-              className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
-                isActive("/news") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
-              }`}
-            >
+            <Link to="/news" className="flex items-center gap-1.5 px-3 py-3 text-slate-200 hover:text-sky-400 transition-colors uppercase">
               <span>NEWS</span>
               <Newspaper className="w-3.5 h-3.5 text-sky-400" />
               <ChevronDown className="w-3 h-3 text-slate-400 group-hover:rotate-180 transition-transform" />
             </Link>
             <div className="absolute left-0 top-full hidden group-hover:block bg-[#0f172a] text-slate-200 w-44 shadow-2xl py-2 border-t-2 border-sky-500 rounded-b">
               <Link to="/news" className="block px-4 py-2 hover:bg-slate-800 hover:text-sky-400 text-xs">Berita &amp; Update</Link>
-              <Link to="/news" className="block px-4 py-2 hover:bg-slate-800 hover:text-sky-400 text-xs">Aktivitas Lapangan</Link>
+              <Link to="/news" className="block px-4 py-2 hover:bg-slate-800 hover:text-sky-400 text-xs">Agenda &amp; Event</Link>
             </div>
           </div>
 
         </div>
 
-        {/* Right Side Controls */}
-        <div className="flex items-center gap-2">
-          {/* Search Input */}
-          <div className="hidden xl:block">
-            <form onSubmit={handleSearch} className="relative flex items-center">
-              <input
-                type="text"
-                placeholder="Cari layanan, material..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="bg-slate-900 text-slate-200 text-xs px-3 py-1.5 pr-8 rounded border border-slate-700 focus:outline-none focus:border-sky-500 w-44 transition-all placeholder:text-slate-500"
-              />
-              <button type="submit" className="absolute right-2 text-slate-400 hover:text-sky-400">
-                <Search className="w-3.5 h-3.5" />
-              </button>
-            </form>
-          </div>
+        {/* Right Search Input */}
+        <div className="hidden xl:block">
+          <form onSubmit={handleSearch} className="relative flex items-center">
+            <input
+              type="text"
+              placeholder="Cari layanan, material..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="bg-slate-900 text-slate-200 text-xs px-3 py-1.5 pr-8 rounded border border-slate-700 focus:outline-none focus:border-sky-500 w-48 transition-all placeholder:text-slate-500"
+            />
+            <button type="submit" className="absolute right-2 text-slate-400 hover:text-sky-400">
+              <Search className="w-3.5 h-3.5" />
+            </button>
+          </form>
+        </div>
 
-          {/* Site Bar Button - Opens Sidebar Drawer */}
-          <button
-            onClick={onOpenSidebar}
-            className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold uppercase tracking-wider shadow-md transition-colors"
-          >
-            <Menu className="w-4 h-4" />
-            <span>Site Bar</span>
-          </button>
-
-          {/* Mobile menu hamburger toggle */}
-          <button
+        {/* Mobile menu hamburger toggle */}
+        <div className="lg:hidden flex items-center justify-between w-full">
+          <span className="font-bold text-xs uppercase text-sky-400">MENU UTAMA</span>
+          <button 
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-1.5 text-slate-300 hover:text-white"
+            className="p-1.5 text-slate-300 hover:text-white"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -247,24 +219,18 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
               <ChevronDown className={`w-4 h-4 transition-transform ${perusahaanOpen ? "rotate-180" : ""}`} />
             </button>
             <div className={`pl-4 mt-2 space-y-1 border-l-2 border-sky-500 ${perusahaanOpen ? "block" : "hidden"}`}>
-              <Link to="/perusahaan" onClick={() => setMobileMenuOpen(false)} className="block py-1 text-xs text-slate-300 hover:text-sky-400">Profil Lengkap</Link>
-              <Link to="/perusahaan#struktur" onClick={() => setMobileMenuOpen(false)} className="block py-1 text-xs text-slate-300 hover:text-sky-400">Struktur Organisasi</Link>
-              <Link to="/perusahaan#nilai" onClick={() => setMobileMenuOpen(false)} className="block py-1 text-xs text-slate-300 hover:text-sky-400">Nilai Inti</Link>
-              <Link to="/perusahaan#strategi" onClick={() => setMobileMenuOpen(false)} className="block py-1 text-xs text-slate-300 hover:text-sky-400">Strategi Bisnis</Link>
-              <Link to="/perusahaan#visi-misi" onClick={() => setMobileMenuOpen(false)} className="block py-1 text-xs text-slate-300 hover:text-sky-400">Visi & Misi</Link>
-              <Link to="/perusahaan#penghargaan" onClick={() => setMobileMenuOpen(false)} className="block py-1 text-xs text-slate-300 hover:text-sky-400">Penghargaan & Sertifikat</Link>
+              <button onClick={() => { handleDropdownNav('#struktur'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Struktur Organisasi</button>
+              <button onClick={() => { handleDropdownNav('#nilai'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Nilai Inti</button>
+              <button onClick={() => { handleDropdownNav('#strategi'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Strategi Bisnis</button>
+              <button onClick={() => { handleDropdownNav('#visi-misi'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Visi & Misi</button>
+              <button onClick={() => { handleDropdownNav('#penghargaan'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Penghargaan & Sertifikat</button>
             </div>
           </div>
 
           <Link to="/proyek" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">PROYEK</Link>
           <Link to="/pelayanan" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">LEVERANSIER &amp; JASA</Link>
           <Link to="/karir" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">KARIR</Link>
-          <button 
-            onClick={() => { setMobileMenuOpen(false); onOpenRegister(); }} 
-            className="block text-left w-full py-1.5 text-sky-400 font-semibold"
-          >
-            SERTIFIKASI BNSP
-          </button>
+          <button onClick={() => { setMobileMenuOpen(false); onOpenRegister(); }} className="block text-left w-full py-1.5 text-sky-400 font-semibold">SERTIFIKASI BNSP</button>
           <Link to="/news" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">NEWS</Link>
           
           <form onSubmit={handleSearch} className="relative pt-2 border-t border-slate-800 mt-2">
