@@ -22,10 +22,10 @@ export const HarumJayaHero: React.FC<HeroProps> = ({ onOpenRegister }) => {
     <section className="relative min-h-[520px] sm:min-h-[580px] md:min-h-[620px] flex items-center justify-center bg-slate-950 overflow-hidden">
       
       {/* Background Image: Construction & industrial project */}
-      <div 
+      <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-1000 scale-105"
         style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1541888946425-d0fbb18086f6?auto=format&fit=crop&w=2000&q=80')`,
+          backgroundImage: `url('/images/hero-construction.png')`,
         }}
       >
         {/* Modern dark gradient overlay */}
