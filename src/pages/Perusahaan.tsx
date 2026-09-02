@@ -1,13 +1,36 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
-import { Eye, Target, ShieldCheck, Building2, Lightbulb, CheckCircle, ScrollText, CalendarDays, BookOpen, Users, Star, MessageSquare, ThumbsUp, Send } from "lucide-react";
+import { Eye, Target, ShieldCheck, Building2, Lightbulb, CheckCircle, ScrollText, CalendarDays, BookOpen, Users, Star, MessageSquare, ThumbsUp, Send, Camera, X, Image as ImageIcon } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
 
 const Perusahaan: React.FC = () => {
   const [reviewForm, setReviewForm] = useState({ name: "", project: "", review: "", rating: 5 });
+  const [photos, setPhotos] = useState<File[]>([]);
+  const [photoPreviews, setPhotoPreviews] = useState<string[]>([]);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      const newFiles = Array.from(e.target.files);
+      if (photos.length + newFiles.length > 5) {
+        showSuccess("Maksimal 5 foto saja");
+        return;
+      }
+      const newPreviews = newFiles.map((file) => URL.createObjectURL(file));
+      setPhotos((prev) => [...prev, ...newFiles]);
+      setPhotoPreviews((prev) => [...prev, ...newPreviews]);
+    }
+  };
+
+  const removePhoto = (index: number) => {
+    const newPhotos = photos.filter((_, i) => i !== index);
+    const newPreviews = photoPreviews.filter((_, i) => i !== index);
+    setPhotos(newPhotos);
+    setPhotoPreviews(newPreviews);
+  };
 
   const handleReviewSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -16,7 +39,9 @@ const Perusahaan: React.FC = () => {
       return;
     }
     setReviewForm({ name: "", project: "", review: "", rating: 5 });
-    showSuccess("Terima kasih! Ulasan Anda telah dikirim dan sedang dalam peninjauan");
+    setPhotos([]);
+    setPhotoPreviews([]);
+    showSuccess("Terima kasih! Ulasan dan foto Anda telah dikirim dan sedang dalam peninjauan");
   };
 
   // Scroll to section on mount if hash exists
@@ -279,17 +304,81 @@ const Perusahaan: React.FC = () => {
                     />
                   </div>
 
+                  {/* Photo Upload */}
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-2">
+                      Lampirkan Foto <span className="text-slate-400 font-normal">(Maks. 5 foto)</span>
+                    </label>
+                    
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      onChange={handlePhotoChange}
+                      className="hidden"
+                    />
+
+                    {/* Photo Previews */}
+                    {photoPreviews.length > 0 && (
+                      <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 mb-3">
+                        {photoPreviews.map((src, i) => (
+                          <div key={i} className="relative group aspect-square rounded-lg overflow-hidden border-2 border-sky-200 bg-slate-100">
+                            <img
+                              src={src}
+                              alt={`Preview ${i + 1}`}
+                              className="w-full h-full object-cover"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => removePhoto(i)}
+                              className="absolute top-1 right-1 bg-red-500 hover:bg-red-600 text-white rounded-full p-1 opacity-90 group-hover:opacity-100 transition-opacity shadow-md"
+                            >
+                              <X className="w-3 h-3" />
+                            </button>
+                            <div className="absolute bottom-1 left-1 bg-black/60 text-white text-[9px] px-1.5 py-0.5 rounded">
+                              {i + 1}/{photoPreviews.length}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Upload Button */}
+                    {photoPreviews.length < 5 && (
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        className="w-full border-2 border-dashed border-sky-300 hover:border-sky-500 bg-sky-50/50 hover:bg-sky-50 rounded-lg p-4 flex flex-col items-center justify-center gap-2 transition-colors group"
+                      >
+                        <div className="w-10 h-10 rounded-full bg-sky-100 group-hover:bg-sky-200 text-sky-600 flex items-center justify-center transition-colors">
+                          <Camera className="w-5 h-5" />
+                        </div>
+                        <div className="text-center">
+                          <p className="text-xs font-bold text-sky-700">Klik untuk upload foto</p>
+                          <p className="text-[10px] text-slate-500 mt-0.5">JPG, PNG (Maks. 5 foto)</p>
+                        </div>
+                      </button>
+                    )}
+
+                    {photoPreviews.length >= 5 && (
+                      <p className="text-[11px] text-amber-600 font-medium mt-2 text-center">
+                        ✓ Batas maksimal 5 foto tercapai
+                      </p>
+                    )}
+                  </div>
+
                   <button
                     type="submit"
                     className="w-full bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-700 hover:to-blue-800 text-white font-bold text-sm py-3 rounded-lg flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-lg"
                   >
                     <Send className="w-4 h-4" />
-                    Kirim Ulasan
+                    Kirim Ulasan {photoPreviews.length > 0 && `(${photoPreviews.length} foto)`}
                   </button>
 
                   <div className="flex items-center justify-center gap-2 pt-2 text-xs text-slate-500">
                     <ThumbsUp className="w-3 h-3" />
-                    <span>Ulasan akan ditinjau sebelum dipublikasikan</span>
+                    <span>Ulasan dan foto akan ditinjau sebelum dipublikasikan</span>
                   </div>
                 </form>
               </div>
