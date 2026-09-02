@@ -149,6 +149,30 @@ const Perusahaan: React.FC = () => {
               <p className="text-xs text-slate-500">Struktur organisasi ini telah disahkan oleh Direksi dan berlaku sejak Januari 2025</p>
             </div>
           </div>
+
+          {/* Management Team Cards */}
+          <div className="mt-12">
+            <h3 className="text-lg font-bold text-slate-900 mb-6 text-center">Tim Manajemen Inti</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[
+                { name: "Dr. Ir. H. FADLI AMRAN, M.M.", role: "Direktur Utama", img: "https://i.pravatar.cc/300?img=12", dept: "Direksi" },
+                { name: "Ir. ZULKIFLI, M.T.", role: "Direktur Operasional", img: "https://i.pravatar.cc/300?img=33", dept: "Operasi" },
+                { name: "HJ. NURHAYATI, S.E., M.M.", role: "Direktur Keuangan", img: "https://i.pravatar.cc/300?img=45", dept: "Keuangan" },
+                { name: "H. RIZAL FAHMI, S.T., M.B.A.", role: "Direktur Pemasaran", img: "https://i.pravatar.cc/300?img=68", dept: "Pemasaran" },
+              ].map((p, i) => (
+                <div key={i} className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group">
+                  <div className="h-48 overflow-hidden bg-slate-100">
+                    <img src={p.img} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt={p.name} />
+                  </div>
+                  <div className="p-4 text-center">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-sky-600 bg-sky-50 px-2 py-0.5 rounded">{p.dept}</span>
+                    <h4 className="font-sans font-bold text-slate-900 mt-2 text-sm leading-tight">{p.name}</h4>
+                    <p className="text-xs text-slate-500 mt-1">{p.role}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
