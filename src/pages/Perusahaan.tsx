@@ -223,7 +223,7 @@ const Perusahaan: React.FC = () => {
       </section>
 
       {/* Google Review - Nilai Inti */}
-      <section id="google-reviews" className="py-16 sm:py-20 bg-white">
+      <section id="nilai" className="py-16 sm:py-20 bg-white">
         <div className="container mx-auto max-w-7xl px-4">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full flex items-center gap-2 mx-auto w-fit">
