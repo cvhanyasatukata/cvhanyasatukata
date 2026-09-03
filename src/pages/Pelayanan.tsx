@@ -3,7 +3,7 @@
 import React from "react";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
-import { Truck, HardHat, Building2, Award, ShieldCheck, Wrench, ArrowRight, PackageCheck, Users, CheckCircle } from "lucide-react";
+import { Truck, HardHat, Building2, ShieldCheck, Wrench, ArrowRight, PackageCheck, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Pelayanan: React.FC = () => {
@@ -30,9 +30,9 @@ const Pelayanan: React.FC = () => {
                 features: ["Material Agregat, Baja, Semen SNI", "Sewa Alat Berat + Operator Bersertifikat", "Logistik Pengiriman Tepat Waktu"]
               },
               {
-                icon: Award, title: "Sertifikasi & Uji Kompetensi BNSP", 
-                desc: "Lembaga Sertifikasi Profesi (LSP) terlisensi resmi untuk mencetak SDM konstruksi yang kompeten, berstandar nasional, dan diakui industri.",
-                features: ["Uji SKK Muda / Madya / Utama", "Pelatihan Ahli K3 Konstruksi BNSP", "Bimtek Teknik Sipil & Arsitektur"]
+                icon: PackageCheck, title: "Suplai Material Konstruksi",
+                desc: "Penyediaan material konstruksi berkualitas SNI dengan harga kompetitif dan pengiriman tepat waktu untuk kelancaran proyek Anda.",
+                features: ["Semen, Baja, Agregat Bersertifikat SNI", "Material Finishing & Interior", "Pemesanan Grosir & Eceran"]
               },
               {
                 icon: HardHat, title: "Arsitektur & Konsultasi Desain", 

@@ -123,12 +123,18 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
           </div>
 
           {/* PROYEK */}
-          <Link to="/proyek" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/proyek") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`}>
-            <span>PROYEK</span>
-            <FolderKanban className="w-3.5 h-3.5 text-sky-400" />
-          </Link>
-
-          {/* KARIR */}
+                    <Link to="/proyek" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/proyek") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`}>
+                      <span>PROYEK</span>
+                      <FolderKanban className="w-3.5 h-3.5 text-sky-400" />
+                    </Link>
+          
+                    {/* PELAYANAN */}
+                    <Link to="/pelayanan" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/pelayanan") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`}>
+                      <span>PELAYANAN</span>
+                      <Truck className="w-3.5 h-3.5 text-sky-400" />
+                    </Link>
+          
+                    {/* KARIR */}
           <Link to="/karir" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/karir") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`}>
             <span>KARIR</span>
             <Users className="w-3.5 h-3.5 text-sky-400" />
@@ -201,7 +207,8 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
           </div>
 
           <Link to="/proyek" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">PROYEK</Link>
-          <Link to="/karir" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">KARIR</Link>
+                    <Link to="/pelayanan" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">PELAYANAN</Link>
+                    <Link to="/karir" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">KARIR</Link>
           <Link to="/news" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">NEWS</Link>
           
           <form onSubmit={handleSearch} className="relative pt-2 border-t border-slate-800 mt-2">
