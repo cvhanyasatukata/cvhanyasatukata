@@ -4,7 +4,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
-import { Eye, ShieldCheck, Lightbulb, ScrollText, Users, Star, MessageSquare, ThumbsUp, Send, Camera, X, Network, Briefcase, Home as HomeIcon, ChevronRight, Building2, HardHat, Handshake } from "lucide-react";
+import { Eye, ShieldCheck, Lightbulb, ScrollText, Users, Star, MessageSquare, ThumbsUp, Send, Camera, X, Network, Briefcase } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
 
 type SectionView = "all" | "profil" | "struktur" | "visi-misi" | "strategi" | "penghargaan";
@@ -351,130 +351,13 @@ const Perusahaan: React.FC = () => {
       {/* STRUKTUR ORGANISASI - OUR TEAM */}
       {isShowing("struktur") && (
         <section id="struktur" className="bg-white">
-          {/* Top Header Bar with Logo */}
-          <div className="bg-white border-b border-slate-200">
-            <div className="container mx-auto max-w-7xl px-4 py-5 flex items-center justify-between flex-wrap gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-lg border-2 border-blue-900 flex items-center justify-center relative">
-                  <span className="text-blue-900 font-black text-sm">HK</span>
-                </div>
-                <div>
-                  <h3 className="text-blue-900 font-black text-lg sm:text-xl leading-tight">CV HANYA SATU KATA</h3>
-                  <p className="text-slate-500 text-[10px] sm:text-xs tracking-widest font-semibold">SOLUSI KONSTRUKSI TERPERCAYA</p>
-                </div>
-              </div>
-              <div className="text-right">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-blue-900 tracking-tight">OUR TEAM</h1>
-                <div className="flex items-center justify-end gap-2 mt-1 text-xs sm:text-sm">
-                  <span className="text-slate-600">Home</span>
-                  <ChevronRight className="w-3 h-3 text-slate-400" />
-                  <span className="text-blue-700 font-semibold">Our Team</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Hero Image Section */}
-          <div
-            className="relative w-full bg-cover bg-center"
-            style={{
-              backgroundImage: `url('/images/our-team-header.jpeg')`,
-              height: '420px',
-            }}
-          />
-
           <div className="container mx-auto max-w-7xl px-4 py-12 sm:py-16">
-            {/* Susunan Pengurus Header */}
-            <div className="flex items-center justify-center gap-4 mb-10">
-              <div className="flex-1 h-px bg-slate-300 max-w-[200px]" />
-              <div className="bg-blue-900 text-white px-6 py-2 rounded font-bold text-sm sm:text-base tracking-wider">
-                SUSUNAN PENGURUS:
-              </div>
-              <div className="flex-1 h-px bg-slate-300 max-w-[200px]" />
-            </div>
-
-            {/* Team Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto mb-10">
-              {[
-                { name: "Mustafa Hamid", role: "Direktur", icon: "user-tie" },
-                { name: "Mansur, S", role: "Wakil Direktur I", icon: "user" },
-                { name: "Rieja Alfath Ramadhan", role: "Wakil Direktur II", icon: "user" },
-                { name: "Maulana Fajri", role: "Komanditer", icon: "user" },
-              ].map((p, i) => (
-                <div key={i} className="text-center group">
-                  <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center group-hover:border-blue-900 transition-colors">
-                    {p.icon === "user-tie" ? (
-                      <svg className="w-12 h-12 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                        <circle cx="12" cy="7" r="3" />
-                        <path d="M12 14c-4 0-6 2-6 5v1h12v-1c0-3-2-5-6-5z" />
-                        <path d="M9 14l3 3 3-3" strokeLinecap="round" />
-                        <circle cx="12" cy="11" r="0.5" fill="currentColor" />
-                      </svg>
-                    ) : (
-                      <svg className="w-12 h-12 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                        <circle cx="12" cy="8" r="4" />
-                        <path d="M4 21v-1c0-3 3-5 8-5s8 2 8 5v1" strokeLinecap="round" />
-                      </svg>
-                    )}
-                  </div>
-                  <p className="text-slate-600 text-sm mb-1">{p.role}</p>
-                  <h4 className="text-blue-900 font-bold text-lg mb-2">{p.name}</h4>
-                  <div className="w-16 h-0.5 bg-blue-900 mx-auto" />
-                </div>
-              ))}
-            </div>
-            <div className="mt-12">
-              {/* Header Section with Background Image */}
-              <div className="relative overflow-hidden rounded-2xl mb-12">
-                <div
-                  className="absolute inset-0 bg-cover bg-center"
-                  style={{
-                    backgroundImage: `url('/images/susunan-pengurus-bg.png')`,
-                  }}
-                />
-                <div className="absolute inset-0 bg-white/40" />
-                <div className="relative z-10 py-16 sm:py-20 px-4 text-center">
-                  <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-black text-slate-900 mb-4 tracking-tight">
-                    SUSUNAN PENGURUS
-                  </h2>
-                  <div className="flex items-center justify-center gap-2 text-sm">
-                    <HomeIcon className="w-4 h-4 text-slate-700" />
-                    <span className="text-slate-700 font-medium">Home</span>
-                    <ChevronRight className="w-4 h-4 text-amber-500" />
-                    <span className="text-amber-500 font-semibold">Susunan Pengurus</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Cards Section */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
-                {[
-                  { name: "Mustafa Hamid", role: "DIREKTUR", icon: Building2, color: "text-amber-500" },
-                  { name: "Mansur, S", role: "WAKIL DIREKTUR I", icon: Users, color: "text-amber-500" },
-                  { name: "Rieja Alfath Ramadhan", role: "WAKIL DIREKTUR II", icon: HardHat, color: "text-amber-500" },
-                  { name: "Maulana Fajri", role: "KOMANDITER", icon: Handshake, color: "text-amber-500" },
-                ].map((p, i) => {
-                  const Icon = p.icon;
-                  return (
-                    <div key={i} className="text-center group">
-                      {/* Icon */}
-                      <div className="w-24 h-24 mx-auto mb-6 flex items-center justify-center">
-                        <Icon className="w-20 h-20 stroke-[1.5] text-slate-800 group-hover:text-amber-500 transition-colors" />
-                      </div>
-                      {/* Role */}
-                      <h4 className="font-serif font-bold text-base text-slate-900 uppercase tracking-wider mb-2">
-                        {p.role}
-                      </h4>
-                      {/* Name */}
-                      <p className="font-bold text-lg text-slate-800 mb-3">
-                        ({p.name})
-                      </p>
-                      {/* Divider */}
-                      <div className="w-16 h-0.5 bg-amber-500 mx-auto" />
-                    </div>
-                  );
-                })}
-              </div>
+            <div className="relative overflow-hidden rounded-2xl">
+              <img
+                src="/images/susunan-pengurus-bg.png"
+                alt="Susunan Pengurus PT Hanya Satu Kata"
+                className="w-full h-auto block"
+              />
             </div>
           </div>
         </section>
