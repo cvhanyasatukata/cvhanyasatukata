@@ -24,7 +24,7 @@ export const HarumJayaFooter: React.FC = () => {
               Menu Utama
             </h4>
             <ul className="space-y-1.5 text-slate-300">
-              <li><a href="#tentang" className="hover:text-sky-400 flex items-center gap-1"><ChevronRight className="w-3 h-3 text-sky-500" /> Profil Perusahaan</a></li>
+              <li><a href="/perusahaan?view=profil" className="hover:text-sky-400 flex items-center gap-1"><ChevronRight className="w-3 h-3 text-sky-500" /> Profil Perusahaan</a></li>
               <li><a href="#proyek" className="hover:text-sky-400 flex items-center gap-1"><ChevronRight className="w-3 h-3 text-sky-500" /> Portofolio Kontraktor</a></li>
               <li><a href="#layanan" className="hover:text-sky-400 flex items-center gap-1"><ChevronRight className="w-3 h-3 text-sky-500" /> Pasokan Leveransier</a></li>
               <li><a href="/pelayanan" className="hover:text-sky-400 flex items-center gap-1"><ChevronRight className="w-3 h-3 text-sky-500" /> Layanan &amp; Pelayanan</a></li>
