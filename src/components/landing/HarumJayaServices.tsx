@@ -1,22 +1,11 @@
 "use client";
 
 import React from "react";
-import { Building2, Award, HardHat, Truck, Wrench, ShieldCheck, Layers, PackageCheck } from "lucide-react";
+import { Building2, HardHat, Truck, Wrench, ShieldCheck, Layers, PackageCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-interface ServicesProps {
-  onOpenRegister: () => void;
-}
-
-export const HarumJayaServices: React.FC<ServicesProps> = ({ onOpenRegister }) => {
+export const HarumJayaServices: React.FC = () => {
   const services = [
-    {
-      icon: Award,
-      title: "Sertifikasi Kompetensi Kerja (SKK)",
-      desc: "Uji kompetensi terlisensi BNSP & LPJK untuk Tenaga Ahli & Terampil bidang Konstruksi, Arsitektur, dan Sipil.",
-      badge: "Lisensi BNSP",
-      action: "Daftar Sertifikasi",
-    },
     {
       icon: Truck,
       title: "Jasa Leveransier & Pengadaan",
@@ -63,7 +52,7 @@ export const HarumJayaServices: React.FC<ServicesProps> = ({ onOpenRegister }) =
             BIDANG USAHA &amp; LAYANAN UTAMA
           </span>
           <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">
-            Solusi Terpadu Contractor, Leveransier &amp; Sertifikasi
+            Solusi Terpadu Contractor &amp; Leveransier
           </h2>
           <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
         </div>
@@ -72,7 +61,7 @@ export const HarumJayaServices: React.FC<ServicesProps> = ({ onOpenRegister }) =
           {services.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <div 
+              <div
                 key={idx}
                 className="bg-white rounded-xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-sky-500 transition-all flex flex-col justify-between group"
               >
@@ -94,14 +83,15 @@ export const HarumJayaServices: React.FC<ServicesProps> = ({ onOpenRegister }) =
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-slate-100">
-                  <Button 
-                    variant="outline" 
-                    size="sm"
-                    onClick={onOpenRegister}
-                    className="w-full text-xs font-bold border-slate-300 group-hover:bg-slate-900 group-hover:text-sky-400 group-hover:border-slate-900 transition-colors"
-                  >
-                    {item.action} &rarr;
-                  </Button>
+                  <a href="#layanan">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="w-full text-xs font-bold border-slate-300 group-hover:bg-slate-900 group-hover:text-sky-400 group-hover:border-slate-900 transition-colors"
+                    >
+                      {item.action} &rarr;
+                    </Button>
+                  </a>
                 </div>
               </div>
             );

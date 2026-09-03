@@ -7,14 +7,12 @@ import {
   SheetContent,
   SheetHeader,
   SheetTitle,
-  SheetTrigger,
 } from "@/components/ui/sheet";
 import {
   Home,
   Users,
   FolderKanban,
   Truck,
-  GraduationCap,
   Newspaper,
   X,
   Award,
@@ -26,13 +24,11 @@ import {
 interface SidebarProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onOpenRegister: () => void;
 }
 
 export const HskSidebar: React.FC<SidebarProps> = ({
   open,
   onOpenChange,
-  onOpenRegister,
 }) => {
   const location = useLocation();
 
@@ -42,8 +38,7 @@ export const HskSidebar: React.FC<SidebarProps> = ({
     { path: "/", label: "HOME", icon: Home, color: "text-sky-400" },
     { path: "/perusahaan", label: "PERUSAHAAN", icon: Users, color: "text-sky-400" },
     { path: "/proyek", label: "PROYEK", icon: FolderKanban, color: "text-sky-400" },
-    { path: "/pelayanan", label: "LEVERANSIER & JASA", icon: Truck, color: "text-sky-400" },
-    { path: "/karir", label: "KARIR", icon: GraduationCap, color: "text-sky-400" },
+    { path: "/karir", label: "KARIR", icon: Users, color: "text-sky-400" },
     { path: "/news", label: "NEWS", icon: Newspaper, color: "text-sky-400" },
   ];
 
@@ -95,18 +90,6 @@ export const HskSidebar: React.FC<SidebarProps> = ({
               );
             })}
           </nav>
-
-          <p className="text-[10px] font-bold uppercase tracking-widest text-sky-400 mt-6 mb-3 px-2">Sertifikasi</p>
-          <button
-            onClick={() => {
-              onOpenChange(false);
-              onOpenRegister();
-            }}
-            className="w-full text-left flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-semibold text-slate-300 hover:bg-slate-800 hover:text-sky-400 transition-all"
-          >
-            <GraduationCap className="w-4 h-4 text-sky-400" />
-            <span className="tracking-wider">DAFTAR SKK BNSP</span>
-          </button>
         </div>
 
         {/* Footer Contact Info */}
