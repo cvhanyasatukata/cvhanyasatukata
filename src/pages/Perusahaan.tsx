@@ -227,7 +227,7 @@ const Perusahaan: React.FC = () => {
       )}
 
       {/* GOOGLE REVIEWS */}
-      {isShowing("visi-misi") && (
+      {isShowing("nilai-inti") && (
         <section id="google-reviews" className="py-16 sm:py-20 bg-white border-t border-slate-200">
           <div className="container mx-auto max-w-7xl px-4">
             <div className="text-center max-w-3xl mx-auto mb-12">
