@@ -2,14 +2,13 @@
 
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { 
-  Home, 
-  Users, 
-  FolderKanban, 
-  Truck, 
-  GraduationCap, 
-  Newspaper, 
-  ChevronDown, 
+import {
+  Home,
+  Users,
+  FolderKanban,
+  Truck,
+  Newspaper,
+  ChevronDown,
   Search,
   Menu,
   X,
@@ -129,26 +128,6 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
             <FolderKanban className="w-3.5 h-3.5 text-sky-400" />
           </Link>
 
-          {/* LEVERANSIER & JASA */}
-          <Link to="/pelayanan" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/pelayanan") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`}>
-            <span>LEVERANSIER &amp; JASA</span>
-            <Truck className="w-3.5 h-3.5 text-sky-400" />
-          </Link>
-
-          {/* SERTIFIKASI BNSP */}
-          <div className="relative group">
-            <button onClick={onOpenRegister} className="flex items-center gap-1.5 px-3 py-3 text-slate-200 hover:text-sky-400 transition-colors uppercase">
-              <span>SERTIFIKASI BNSP</span>
-              <GraduationCap className="w-3.5 h-3.5 text-sky-400" />
-              <ChevronDown className="w-3 h-3 text-slate-400 group-hover:rotate-180 transition-transform" />
-            </button>
-            <div className="absolute left-0 top-full hidden group-hover:block bg-[#0f172a] text-slate-200 w-60 shadow-2xl py-2 border-t-2 border-sky-500 rounded-b">
-              <button onClick={onOpenRegister} className="text-left w-full block px-4 py-2 hover:bg-slate-800 hover:text-sky-400 text-xs">Sertifikasi Kompetensi Kerja (SKK)</button>
-              <button onClick={onOpenRegister} className="text-left w-full block px-4 py-2 hover:bg-slate-800 hover:text-sky-400 text-xs">Pelatihan Ahli K3 Konstruksi</button>
-              <button onClick={onOpenRegister} className="text-left w-full block px-4 py-2 hover:bg-slate-800 hover:text-sky-400 text-xs">Bimtek Sipil &amp; Leveransier</button>
-            </div>
-          </div>
-
           {/* KARIR */}
           <Link to="/karir" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/karir") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`}>
             <span>KARIR</span>
@@ -222,9 +201,7 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
           </div>
 
           <Link to="/proyek" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">PROYEK</Link>
-          <Link to="/pelayanan" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">LEVERANSIER &amp; JASA</Link>
           <Link to="/karir" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">KARIR</Link>
-          <button onClick={() => { setMobileMenuOpen(false); onOpenRegister(); }} className="block text-left w-full py-1.5 text-sky-400 font-semibold">SERTIFIKASI BNSP</button>
           <Link to="/news" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">NEWS</Link>
           
           <form onSubmit={handleSearch} className="relative pt-2 border-t border-slate-800 mt-2">
