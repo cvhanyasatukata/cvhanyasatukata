@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Mail, MapPin, Globe, ChevronRight, Clock } from "lucide-react";
+import { Mail, MapPin, ChevronRight, Clock } from "lucide-react";
 import { HskLogo } from "./HskLogo";
 
 export const HarumJayaFooter: React.FC = () => {
@@ -67,10 +67,6 @@ export const HarumJayaFooter: React.FC = () => {
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-sky-400 flex-shrink-0" />
                 <span>Senin - Sabtu: 08.00 - 17.30</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Globe className="w-4 h-4 text-sky-400 flex-shrink-0" />
-                <span>www.hanyasatukata.co.id</span>
               </div>
             </div>
           </div>
