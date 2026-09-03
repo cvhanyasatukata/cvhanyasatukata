@@ -22,10 +22,11 @@ import {
 import { showSuccess } from "@/utils/toast";
 
 interface NavbarProps {
+  onOpenRegister: () => void;
   onOpenSidebar?: () => void;
 }
 
-export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenSidebar }) => {
+export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenSidebar }) => {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");

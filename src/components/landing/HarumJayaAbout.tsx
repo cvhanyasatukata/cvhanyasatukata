@@ -4,7 +4,11 @@ import React from "react";
 import { CheckCircle, Award, ShieldCheck, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export const HarumJayaAbout: React.FC = () => {
+interface AboutProps {
+  onOpenRegister: () => void;
+}
+
+export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
   return (
     <section id="tentang" className="py-16 sm:py-20 bg-white border-b border-slate-200">
       <div className="container mx-auto max-w-7xl px-4">
@@ -54,22 +58,22 @@ export const HarumJayaAbout: React.FC = () => {
             </div>
 
             <div className="pt-4 flex flex-wrap gap-3">
-              <a href="#layanan">
-                <Button
-                  className="bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs uppercase px-6 h-10 shadow-md shadow-sky-600/20"
-                >
-                  Lihat Layanan
-                </Button>
-              </a>
-              <a href="#proyek">
-                <Button
-                  variant="outline"
-                  className="border-slate-300 text-slate-800 hover:bg-slate-100 font-bold text-xs uppercase px-6 h-10"
-                >
-                  Lihat Proyek
-                </Button>
-              </a>
-            </div>
+                          <a href="#layanan">
+                            <Button
+                              className="bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs uppercase px-6 h-10 shadow-md shadow-sky-600/20"
+                            >
+                              Lihat Layanan
+                            </Button>
+                          </a>
+                          <a href="#proyek">
+                            <Button
+                              variant="outline"
+                              className="border-slate-300 text-slate-800 hover:bg-slate-100 font-bold text-xs uppercase px-6 h-10"
+                            >
+                              Lihat Proyek
+                            </Button>
+                          </a>
+                        </div>
 
           </div>
 
