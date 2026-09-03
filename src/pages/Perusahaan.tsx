@@ -15,7 +15,15 @@ const Perusahaan: React.FC = () => {
   const [photos, setPhotos] = useState<File[]>([]);
   const [photoPreviews, setPhotoPreviews] = useState<string[]>([]);
   const [activeView, setActiveView] = useState<SectionView>("all");
-  const [submittedReview, setSubmittedReview] = useState<{ name: string; project: string; review: string; rating: number; photos: string[] } | null>(null);
+  const [submittedReview, setSubmittedReview] = useState<{ name: string; project: string; review: string; rating: number; photos: string[] } | null>(() => {
+    if (typeof window === "undefined") return null;
+    try {
+      const saved = localStorage.getItem("hsk_review");
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Sync to localStorage whenever submittedReview changes
