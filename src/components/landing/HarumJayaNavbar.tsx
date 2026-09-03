@@ -16,7 +16,6 @@ import {
   Trophy,
   Lightbulb,
   Eye,
-  Award,
   Star
 } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
@@ -124,12 +123,6 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
                 <Eye className="w-4 h-4 text-sky-400" />
                 <span>Visi & Misi</span>
               </button>
-
-              {/* Penghargaan */}
-              <button onClick={() => handleDropdownNav('#penghargaan', 'penghargaan')} className="flex items-center gap-3 w-full text-left px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
-                <Award className="w-4 h-4 text-sky-400" />
-                <span>Penghargaan</span>
-              </button>
             </div>
           </div>
 
@@ -215,7 +208,6 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
               <button onClick={() => { handleDropdownNav('#nilai', 'visi-misi'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Nilai Inti</button>
               <button onClick={() => { handleDropdownNav('#strategi', 'strategi'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Strategi Bisnis</button>
               <button onClick={() => { handleDropdownNav('#visi-misi', 'visi-misi'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Visi & Misi</button>
-              <button onClick={() => { handleDropdownNav('#penghargaan', 'penghargaan'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Penghargaan</button>
             </div>
           </div>
 
