@@ -93,7 +93,13 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
               <div className="px-3 py-2 mb-1 border-b border-slate-800">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-sky-400">Tentang Kami</p>
               </div>
-              
+
+              {/* Profil Perusahaan */}
+              <button onClick={() => handleDropdownNav('#profil')} className="flex items-center gap-3 w-full text-left px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
+                <Users className="w-4 h-4 text-sky-400" />
+                <span>Profil Perusahaan</span>
+              </button>
+
               {/* Struktur Organisasi */}
               <button onClick={() => handleDropdownNav('#struktur')} className="flex items-center gap-3 w-full text-left px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
                 <Network className="w-4 h-4 text-sky-400" />
@@ -199,6 +205,7 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
               <ChevronDown className={`w-4 h-4 transition-transform ${perusahaanOpen ? "rotate-180" : ""}`} />
             </button>
             <div className={`pl-4 mt-2 space-y-1 border-l-2 border-sky-500 ${perusahaanOpen ? "block" : "hidden"}`}>
+              <button onClick={() => { handleDropdownNav('#profil'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Profil Perusahaan</button>
               <button onClick={() => { handleDropdownNav('#struktur'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Struktur Organisasi</button>
               <button onClick={() => { handleDropdownNav('#nilai'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Nilai Inti</button>
               <button onClick={() => { handleDropdownNav('#strategi'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Strategi Bisnis</button>

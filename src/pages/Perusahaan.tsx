@@ -92,11 +92,13 @@ const Perusahaan: React.FC = () => {
 
   return (
     <PageLayout>
-      <PageHeader 
-        title="Profil Perusahaan" 
-        subtitle="Mengenal lebih dekat sejarah, visi misi, struktur organisasi, dan pencapaian PT Hanya Satu Kata sebagai kontraktor dan leveransier terpercaya."
-        breadcrumb="PERUSAHAAN"
-      />
+      <section id="profil">
+        <PageHeader
+          title="Profil Perusahaan"
+          subtitle="Mengenal lebih dekat sejarah, visi misi, struktur organisasi, dan pencapaian PT Hanya Satu Kata sebagai kontraktor dan leveransier terpercaya."
+          breadcrumb="PERUSAHAAN"
+        />
+      </section>
 
       {/* Sejarah Perusahaan */}
       <section className="py-16 sm:py-20 bg-white">
