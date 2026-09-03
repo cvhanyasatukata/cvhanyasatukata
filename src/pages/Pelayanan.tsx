@@ -71,48 +71,6 @@ const Pelayanan: React.FC = () => {
         </div>
       </section>
 
-      {/* Alur Kerja Sama */}
-      <section className="py-16 sm:py-20 bg-slate-50 border-t border-slate-200">
-        <div className="container mx-auto max-w-7xl px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden">
-            <div className="relative h-72 lg:h-96 w-full bg-gradient-to-br from-sky-600 to-blue-800 flex items-center justify-center">
-              <div className="text-center text-white">
-                <Building2 className="w-16 h-16 mx-auto mb-4 opacity-50" />
-                <p className="text-white/60 text-sm font-medium">Mitra Konstruksi & Leveransier</p>
-              </div>
-              <div className="absolute top-5 left-5 bg-sky-600 text-white px-3 py-1 rounded-md text-xs font-bold shadow-md">
-                Mitra Konstruksi & Leveransier
-              </div>
-            </div>
-            <div className="p-6 sm:p-10 lg:p-12">
-              <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">ALUR KERJA SAMA</span>
-              <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3 leading-snug">
-                Dari Konsultasi Awal Hingga Proyek Selesai Tepat Waktu
-              </h2>
-              <p className="text-slate-600 text-sm leading-relaxed mt-3">
-                Setiap tahapan kerja sama berjalan transparan, terukur, dan profesional demi kepuasan serta hasil terbaik untuk investasi Anda.
-              </p>
-              <ol className="space-y-4 mt-6">
-                {[
-                  { step: "1", title: "Konsultasi & Survei Lokasi", desc: "Diskusi kebutuhan mendetail dan asesmen langsung di lokasi proyek." },
-                  { step: "2", title: "Desain & Penawaran Resmi", desc: "Penyusunan gambar kerja, RAB terperinci, dan surat penawaran sah." },
-                  { step: "3", title: "Pelaksanaan & Quality Control", desc: "Pengerjaan sesuai time schedule dengan monitoring mutu berkala." },
-                  { step: "4", title: "Serah Terima & Garansi", desc: "Penyerahan hasil akhir beserta garansi pemeliharaan pascaproyek." },
-                ].map((s, i) => (
-                  <li key={i} className="flex gap-4">
-                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-slate-900 text-sky-400 font-bold flex items-center justify-center text-sm">{s.step}</div>
-                    <div>
-                      <h4 className="font-bold text-sm text-slate-900">{s.title}</h4>
-                      <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">{s.desc}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </div>
-      </section>
-
     </PageLayout>
   );
 };
