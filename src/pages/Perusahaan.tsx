@@ -264,15 +264,6 @@ const Perusahaan: React.FC = () => {
                       <ThumbsUp className="w-3.5 h-3.5 text-sky-600" />
                       <span>Ulasan Anda telah dipublikasikan</span>
                     </div>
-                    <button
-                      onClick={() => {
-                        setSubmittedReview(null);
-                        try { localStorage.removeItem("hsk_review"); } catch {}
-                      }}
-                      className="text-xs font-bold text-sky-600 hover:text-sky-700 underline"
-                    >
-                      Edit Ulasan
-                    </button>
                   </div>
                 </div>
               ) : (
