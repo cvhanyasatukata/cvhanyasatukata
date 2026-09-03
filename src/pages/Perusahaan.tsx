@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
 import { Eye, ShieldCheck, Lightbulb, ScrollText, Users, Star, MessageSquare, ThumbsUp, Send, Camera, X, Network, Trophy, Target, Handshake, Award } from "lucide-react";
@@ -11,17 +11,22 @@ type SectionView = "all" | "profil" | "struktur" | "visi-misi" | "strategi" | "n
 
 const Perusahaan: React.FC = () => {
   const location = useLocation();
-  const navigate = useNavigate();
   const [reviewForm, setReviewForm] = useState({ name: "", project: "", review: "", rating: 5 });
   const [photos, setPhotos] = useState<File[]>([]);
   const [photoPreviews, setPhotoPreviews] = useState<string[]>([]);
   const [activeView, setActiveView] = useState<SectionView>("all");
-  const [reviews, setReviews] = useState<{ id: number; name: string; project: string; review: string; rating: number; photos: string[] }[]>([
-    { id: 1, name: "Budi Santoso", project: "Proyek Pembangunan Gedung Kantor", review: "PT Hanya Satu Kata sangat profesional dalam menangani proyek kami. Hasil kerja sesuai spesifikasi dan tepat waktu.", rating: 5, photos: [] },
-    { id: 2, name: "Siti Rahayu", project: "Pengadaan Material Konstruksi", review: "Kualitas material yang supplied sangat bagus dan sesuai standar SNI. Pengiriman tepat waktu, sangat merekomendasikan!", rating: 5, photos: [] },
-    { id: 3, name: "Ahmad Fauzi", project: "Sertifikasi SKK Tenaga Kerja", review: "Proses sertifikasi berjalan lancar, asesor profesional, dan hasilnya cepat keluar. Terima kasih HSK!", rating: 4, photos: [] },
-  ]);
+  const [submittedReview, setSubmittedReview] = useState<{ name: string; project: string; review: string; rating: number; photos: string[] } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Load from localStorage on mount
+  useEffect(() => {
+    const saved = localStorage.getItem("hsk_review");
+    if (saved) {
+      try {
+        setSubmittedReview(JSON.parse(saved));
+      } catch {}
+    }
+  }, []);
 
   // Read view from URL on mount
   useEffect(() => {
@@ -40,15 +45,6 @@ const Perusahaan: React.FC = () => {
     }
   }, [location.search]);
 
-  const handleViewChange = (view: SectionView) => {
-    setActiveView(view);
-    if (view === "all") {
-      navigate("/perusahaan", { replace: true });
-    } else {
-      navigate(`/perusahaan?view=${view}`, { replace: true });
-    }
-  };
-
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files) return;
     const newFiles = Array.from(e.target.files);
@@ -66,14 +62,15 @@ const Perusahaan: React.FC = () => {
   const handleReviewSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!reviewForm.name || !reviewForm.review) { showSuccess("Mohon isi nama dan ulasan Anda"); return; }
-    setReviews([{ id: Date.now(), ...reviewForm, photos: photoPreviews }, ...reviews]);
+    const newReview = { ...reviewForm, photos: photoPreviews };
+    setSubmittedReview(newReview);
+    localStorage.setItem("hsk_review", JSON.stringify(newReview));
     setReviewForm({ name: "", project: "", review: "", rating: 5 });
     setPhotos([]); setPhotoPreviews([]);
     showSuccess("Terima kasih! Ulasan Anda telah berhasil ditampilkan");
   };
 
   const isShowing = (section: SectionView) => activeView === "all" || activeView === section;
-  const isProfileView = activeView === "profil" || activeView === "all";
 
   return (
     <PageLayout>
@@ -239,6 +236,53 @@ const Perusahaan: React.FC = () => {
               <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
             </div>
             <div className="max-w-2xl mx-auto">
+              {submittedReview ? (
+                /* TAMPILKAN REVIEW YANG SUDAH DI-INPUT */
+                <div className="bg-white border-2 border-sky-200 rounded-2xl p-6 sm:p-8 shadow-lg">
+                  <div className="flex items-center justify-between mb-4 pb-4 border-b border-slate-200">
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center font-bold flex-shrink-0">
+                        {submittedReview.name.charAt(0).toUpperCase()}
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-base text-slate-900">{submittedReview.name}</h3>
+                        {submittedReview.project && (
+                          <p className="text-xs text-sky-600 font-semibold">{submittedReview.project}</p>
+                        )}
+                      </div>
+                    </div>
+                    <div className="flex gap-0.5">
+                      {[1, 2, 3, 4, 5].map((s) => (
+                        <Star key={s} className={`w-4 h-4 ${s <= submittedReview.rating ? "fill-yellow-400 text-yellow-400" : "text-slate-300"}`} />
+                      ))}
+                    </div>
+                  </div>
+                  <p className="text-sm text-slate-700 leading-relaxed">{submittedReview.review}</p>
+                  {submittedReview.photos.length > 0 && (
+                    <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 mt-4">
+                      {submittedReview.photos.map((photo, idx) => (
+                        <img key={idx} src={photo} alt={`Foto ${idx + 1}`} className="w-full aspect-square object-cover rounded-lg border border-slate-200" />
+                      ))}
+                    </div>
+                  )}
+                  <div className="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-xs text-slate-500">
+                      <ThumbsUp className="w-3.5 h-3.5 text-sky-600" />
+                      <span>Ulasan Anda telah dipublikasikan</span>
+                    </div>
+                    <button
+                      onClick={() => {
+                        setSubmittedReview(null);
+                        localStorage.removeItem("hsk_review");
+                      }}
+                      className="text-xs font-bold text-sky-600 hover:text-sky-700 underline"
+                    >
+                      Edit Ulasan
+                    </button>
+                  </div>
+                </div>
+              ) : (
+              /* TAMPILKAN FORM JIKA BELUM ADA REVIEW */
               <div className="bg-gradient-to-br from-slate-50 to-white border-2 border-sky-200 rounded-2xl p-6 sm:p-8 shadow-lg">
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center">
@@ -308,47 +352,8 @@ const Perusahaan: React.FC = () => {
                   </div>
                 </form>
               </div>
+              )}
             </div>
-            {reviews.length > 0 && (
-              <div className="mt-12 max-w-2xl mx-auto">
-                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-bold text-base text-slate-900 flex items-center gap-2">
-                      <MessageSquare className="w-4 h-4 text-sky-600" /> Ulasan Terbaru
-                    </h3>
-                    <span className="text-xs text-slate-500">{reviews.length} ulasan</span>
-                  </div>
-                  <div className="space-y-3 max-h-[400px] overflow-y-auto">
-                    {reviews.map((r) => (
-                      <div key={r.id} className="bg-white border border-slate-200 rounded-xl p-4 hover:shadow-md transition-shadow">
-                        <div className="flex items-start gap-3">
-                          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">{r.name.charAt(0)}</div>
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center justify-between flex-wrap gap-2">
-                              <h4 className="font-bold text-sm text-slate-900">{r.name}</h4>
-                              <div className="flex gap-0.5">
-                                {[1, 2, 3, 4, 5].map((s) => (
-                                  <Star key={s} className={`w-3.5 h-3.5 ${s <= r.rating ? "fill-yellow-400 text-yellow-400" : "text-slate-300"}`} />
-                                ))}
-                              </div>
-                            </div>
-                            {r.project && <p className="text-[11px] text-sky-600 font-semibold mt-0.5">{r.project}</p>}
-                            <p className="text-xs text-slate-600 leading-relaxed mt-2">{r.review}</p>
-                            {r.photos && r.photos.length > 0 && (
-                              <div className="flex gap-2 mt-3 overflow-x-auto">
-                                {r.photos.map((photo, idx) => (
-                                  <img key={idx} src={photo} alt={`Foto ${idx + 1}`} className="w-16 h-16 object-cover rounded-lg border border-slate-200 flex-shrink-0" />
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
           </div>
         </section>
       )}
