@@ -222,33 +222,6 @@ const Perusahaan: React.FC = () => {
         </div>
       </section>
 
-      {/* Nilai Inti */}
-      <section id="nilai" className="py-16 sm:py-20 bg-white">
-        <div className="container mx-auto max-w-7xl px-4">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">BUILDING EXCELLENCE</span>
-            <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">Nilai Inti yang Kami Pegang Teguh</h2>
-            <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
-          </div>
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
-            <div className="bg-gradient-to-r from-sky-600 to-blue-700 px-6 py-4 flex items-center justify-between">
-              <h3 className="text-white font-bold text-sm sm:text-base">NILAI INTI PERUSAHAAN PT HANYA SATU KATA</h3>
-              <span className="text-sky-200 text-xs">Tahun 2025</span>
-            </div>
-            <div className="p-4 sm:p-6 overflow-x-auto">
-              <img
-                src="/images/nilai-inti.png"
-                alt="Nilai Inti PT Hanya Satu Kata"
-                className="w-full max-w-5xl mx-auto h-auto"
-              />
-            </div>
-            <div className="bg-slate-50 px-6 py-3 border-t border-slate-200 text-center">
-              <p className="text-xs text-slate-500">Empat pilar utama yang menjadi fondasi budaya kerja PT Hanya Satu Kata</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Google Reviews */}
       <section id="google-reviews" className="py-16 sm:py-20 bg-white border-t border-slate-200">
         <div className="container mx-auto max-w-7xl px-4">
