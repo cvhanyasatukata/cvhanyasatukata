@@ -1,15 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
-import { HarumJayaRegistrationModal } from "@/components/landing/HarumJayaRegistrationModal";
-import { Truck, HardHat, Building2, ShieldCheck, Wrench, ArrowRight, PackageCheck, CheckCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Truck, HardHat, Building2, ShieldCheck, Wrench, PackageCheck, CheckCircle } from "lucide-react";
 
 const Pelayanan: React.FC = () => {
-  const [registerModalOpen, setRegisterModalOpen] = useState(false);
-
   return (
     <PageLayout>
       <PageHeader 
@@ -61,20 +57,13 @@ const Pelayanan: React.FC = () => {
                   </div>
                   <h3 className="font-sans font-bold text-lg text-slate-900 mb-3 group-hover:text-sky-600 transition-colors">{service.title}</h3>
                   <p className="text-slate-600 text-sm leading-relaxed mb-4">{service.desc}</p>
-                  <ul className="space-y-2 mb-6 flex-1">
+                  <ul className="space-y-2 flex-1">
                     {service.features.map((f, j) => (
                       <li key={j} className="text-xs text-slate-700 font-medium flex items-start gap-2">
                         <CheckCircle className="w-3.5 h-3.5 text-sky-600 flex-shrink-0 mt-0.5" /> {f}
                       </li>
                     ))}
                   </ul>
-                  <Button
-                    onClick={() => setRegisterModalOpen(true)}
-                    variant="outline"
-                    className="w-full border-sky-500 text-sky-600 hover:bg-sky-500 hover:text-white font-bold text-xs uppercase h-10"
-                  >
-                    Daftar Sekarang <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
-                  </Button>
                 </div>
               );
             })}
@@ -116,20 +105,11 @@ const Pelayanan: React.FC = () => {
                   </li>
                 ))}
               </ol>
-              <div className="mt-8">
-                <Button onClick={() => setRegisterModalOpen(true)} className="bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs uppercase px-6 h-11">
-                  Ajukan Penawaran Sekarang <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <HarumJayaRegistrationModal
-        open={registerModalOpen}
-        onOpenChange={setRegisterModalOpen}
-      />
     </PageLayout>
   );
 };
