@@ -80,23 +80,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({ title, subtitle, breadcr
             {subtitle}
           </p>
 
-          {/* Stats Bar */}
-          <div className="flex flex-wrap gap-6 mt-8 pt-6 border-t border-slate-700/50">
-            {[
-              { value: "2019", label: "Tahun Berdiri" },
-              { value: "50+", label: "Proyek Selesai" },
-              { value: "100%", label: "Komitmen Mutu" },
-            ].map((stat, i) => (
-              <div key={i} className="flex items-center gap-3">
-                <div className="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-blue-400">
-                  {stat.value}
-                </div>
-                <div className="text-xs text-slate-400 font-medium leading-tight">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
+          {/* Stats Bar removed */}
         </div>
       </div>
 
