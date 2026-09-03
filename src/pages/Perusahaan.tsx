@@ -4,7 +4,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
-import { Eye, ShieldCheck, Lightbulb, ScrollText, Users, Star, MessageSquare, ThumbsUp, Send, Camera, X, Network, Briefcase } from "lucide-react";
+import { Eye, ShieldCheck, Lightbulb, ScrollText, Users, Star, MessageSquare, ThumbsUp, Send, Camera, X, Network, Briefcase, Home as HomeIcon, ChevronRight, Building2, HardHat, Handshake } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
 
 type SectionView = "all" | "profil" | "struktur" | "visi-misi" | "strategi" | "penghargaan";
@@ -370,20 +370,56 @@ const Perusahaan: React.FC = () => {
               </div>
             </div>
             <div className="mt-12">
-              <h3 className="text-lg font-bold text-slate-900 mb-6 text-center">Susunan Pengurus</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
-                {[
-                  { name: "Mustafa Hamid", role: "Direktur", color: "bg-sky-600" },
-                  { name: "Mansur, S", role: "Wakil Direktur I", color: "bg-blue-600" },
-                  { name: "Rieja Alfath Ramadhan", role: "Wakil Direktur II", color: "bg-blue-500" },
-                  { name: "Maulana Fajri", role: "Komanditer", color: "bg-slate-700" },
-                ].map((p, i) => (
-                  <div key={i} className="bg-white border border-slate-200 rounded-xl p-5 text-center hover:shadow-md transition-shadow">
-                    <div className={`w-10 h-10 mx-auto rounded-full ${p.color} text-white flex items-center justify-center mb-3 text-sm font-bold`}>{p.name.charAt(0)}</div>
-                    <h4 className="font-bold text-slate-900 text-sm">{p.name}</h4>
-                    <p className="text-xs text-sky-600 mt-1 font-medium">{p.role}</p>
+              {/* Header Section with Background Image */}
+              <div className="relative overflow-hidden rounded-2xl mb-12">
+                <div
+                  className="absolute inset-0 bg-cover bg-center"
+                  style={{
+                    backgroundImage: `url('/images/susunan-pengurus-bg.png')`,
+                  }}
+                />
+                <div className="absolute inset-0 bg-white/40" />
+                <div className="relative z-10 py-16 sm:py-20 px-4 text-center">
+                  <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-black text-slate-900 mb-4 tracking-tight">
+                    SUSUNAN PENGURUS
+                  </h2>
+                  <div className="flex items-center justify-center gap-2 text-sm">
+                    <HomeIcon className="w-4 h-4 text-slate-700" />
+                    <span className="text-slate-700 font-medium">Home</span>
+                    <ChevronRight className="w-4 h-4 text-amber-500" />
+                    <span className="text-amber-500 font-semibold">Susunan Pengurus</span>
                   </div>
-                ))}
+                </div>
+              </div>
+
+              {/* Cards Section */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                {[
+                  { name: "Mustafa Hamid", role: "DIREKTUR", icon: Building2, color: "text-amber-500" },
+                  { name: "Mansur, S", role: "WAKIL DIREKTUR I", icon: Users, color: "text-amber-500" },
+                  { name: "Rieja Alfath Ramadhan", role: "WAKIL DIREKTUR II", icon: HardHat, color: "text-amber-500" },
+                  { name: "Maulana Fajri", role: "KOMANDITER", icon: Handshake, color: "text-amber-500" },
+                ].map((p, i) => {
+                  const Icon = p.icon;
+                  return (
+                    <div key={i} className="text-center group">
+                      {/* Icon */}
+                      <div className="w-24 h-24 mx-auto mb-6 flex items-center justify-center">
+                        <Icon className="w-20 h-20 stroke-[1.5] text-slate-800 group-hover:text-amber-500 transition-colors" />
+                      </div>
+                      {/* Role */}
+                      <h4 className="font-serif font-bold text-base text-slate-900 uppercase tracking-wider mb-2">
+                        {p.role}
+                      </h4>
+                      {/* Name */}
+                      <p className="font-bold text-lg text-slate-800 mb-3">
+                        ({p.name})
+                      </p>
+                      {/* Divider */}
+                      <div className="w-16 h-0.5 bg-amber-500 mx-auto" />
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
