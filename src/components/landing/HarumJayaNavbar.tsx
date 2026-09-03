@@ -159,17 +159,24 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
 
         </div>
 
-        {/* Right Search Input */}
-        <div className="hidden xl:block">
-          <form onSubmit={handleSearch} className="relative flex items-center">
+        {/* Right Search Input - selalu di paling kanan */}
+        <div className="flex items-center gap-1 ml-auto">
+          <form
+            onSubmit={handleSearch}
+            className="relative flex items-center"
+          >
             <input
               type="text"
               placeholder="Cari layanan, material..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="bg-slate-900 text-slate-200 text-xs px-3 py-1.5 pr-8 rounded border border-slate-700 focus:outline-none focus:border-sky-500 w-48 transition-all placeholder:text-slate-500"
+              className="bg-slate-900 text-slate-200 text-xs px-3 py-1.5 pr-8 rounded border border-slate-700 focus:outline-none focus:border-sky-500 w-40 md:w-48 lg:w-56 transition-all placeholder:text-slate-500"
             />
-            <button type="submit" className="absolute right-2 text-slate-400 hover:text-sky-400">
+            <button
+              type="submit"
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-sky-400"
+              aria-label="Cari"
+            >
               <Search className="w-3.5 h-3.5" />
             </button>
           </form>
