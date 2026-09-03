@@ -75,8 +75,11 @@ const Pelayanan: React.FC = () => {
       <section className="py-16 sm:py-20 bg-slate-50 border-t border-slate-200">
         <div className="container mx-auto max-w-7xl px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden">
-            <div className="relative h-72 lg:h-96 w-full">
-              <img src="https://images.unsplash.com/photo-1541888946425-d0fbb18086f6?auto=format&fit=crop&w=1000&q=80" className="w-full h-full object-cover" alt="Tim Konstruksi" />
+            <div className="relative h-72 lg:h-96 w-full bg-gradient-to-br from-sky-600 to-blue-800 flex items-center justify-center">
+              <div className="text-center text-white">
+                <Building2 className="w-16 h-16 mx-auto mb-4 opacity-50" />
+                <p className="text-white/60 text-sm font-medium">Mitra Konstruksi & Leveransier</p>
+              </div>
               <div className="absolute top-5 left-5 bg-sky-600 text-white px-3 py-1 rounded-md text-xs font-bold shadow-md">
                 Mitra Konstruksi & Leveransier
               </div>
