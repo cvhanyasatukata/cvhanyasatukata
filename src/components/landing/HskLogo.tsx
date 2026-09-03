@@ -13,45 +13,20 @@ export const HskLogo: React.FC<HskLogoProps> = ({
   size = "md",
   lightMode = false,
 }) => {
-  const iconSize = size === "sm" ? 36 : size === "lg" ? 56 : 46;
+  const heightMap = {
+    sm: "h-8",
+    md: "h-10",
+    lg: "h-12 sm:h-14",
+  };
 
   return (
-    <div className={`flex items-center gap-3 select-none ${className}`}>
-      {/* Hexagon Geometric HK/HSK Icon matching the logo */}
-      <svg
-        width={iconSize}
-        height={iconSize}
-        viewBox="0 0 100 100"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="flex-shrink-0 transition-transform duration-300 hover:scale-105"
-      >
-        {/* Outer Hexagon Border */}
-        <path
-          d="M50 4L90 26.5V73.5L50 96L10 73.5V26.5L50 4Z"
-          stroke={lightMode ? "#ffffff" : "#1e293b"}
-          strokeWidth="7"
-          strokeLinejoin="round"
-        />
-
-        {/* Cyan/Blue Left 'H' Structure */}
-        <path
-          d="M26 31V69M26 50H46M46 31V69"
-          stroke="#0088ff"
-          strokeWidth="8"
-          strokeLinecap="square"
-          strokeLinejoin="miter"
-        />
-
-        {/* Charcoal Right 'K' Structure */}
-        <path
-          d="M54 31V69M74 34L54 50L75 66"
-          stroke={lightMode ? "#94a3b8" : "#475569"}
-          strokeWidth="8"
-          strokeLinecap="square"
-          strokeLinejoin="miter"
-        />
-      </svg>
+    <div className={`flex items-center gap-2.5 select-none ${className}`}>
+      {/* Logo Gambar */}
+      <img
+        src="/images/logo-hsk.png"
+        alt="Logo HSK - Hanya Satu Kata"
+        className={`${heightMap[size]} w-auto flex-shrink-0 transition-transform duration-300 hover:scale-105`}
+      />
 
       {/* Brand Typography */}
       <div className="flex flex-col">
