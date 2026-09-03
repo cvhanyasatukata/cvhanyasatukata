@@ -15,18 +15,25 @@ const Perusahaan: React.FC = () => {
   const [photos, setPhotos] = useState<File[]>([]);
   const [photoPreviews, setPhotoPreviews] = useState<string[]>([]);
   const [activeView, setActiveView] = useState<SectionView>("all");
-  const [submittedReview, setSubmittedReview] = useState<{ name: string; project: string; review: string; rating: number; photos: string[] } | null>(null);
+  const [submittedReview, setSubmittedReview] = useState<{ name: string; project: string; review: string; rating: number; photos: string[] } | null>(() => {
+    if (typeof window === "undefined") return null;
+    try {
+      const saved = localStorage.getItem("hsk_review");
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Load from localStorage on mount
+  // Sync to localStorage whenever submittedReview changes
   useEffect(() => {
-    const saved = localStorage.getItem("hsk_review");
-    if (saved) {
+    if (submittedReview) {
       try {
-        setSubmittedReview(JSON.parse(saved));
+        localStorage.setItem("hsk_review", JSON.stringify(submittedReview));
       } catch {}
     }
-  }, []);
+  }, [submittedReview]);
 
   // Read view from URL on mount
   useEffect(() => {
@@ -64,7 +71,6 @@ const Perusahaan: React.FC = () => {
     if (!reviewForm.name || !reviewForm.review) { showSuccess("Mohon isi nama dan ulasan Anda"); return; }
     const newReview = { ...reviewForm, photos: photoPreviews };
     setSubmittedReview(newReview);
-    localStorage.setItem("hsk_review", JSON.stringify(newReview));
     setReviewForm({ name: "", project: "", review: "", rating: 5 });
     setPhotos([]); setPhotoPreviews([]);
     showSuccess("Terima kasih! Ulasan Anda telah berhasil ditampilkan");
@@ -219,19 +225,14 @@ const Perusahaan: React.FC = () => {
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-      )}
 
-      {/* GOOGLE REVIEWS */}
-      {isShowing("nilai-inti") && (
-        <section id="google-reviews" className="py-16 sm:py-20 bg-white border-t border-slate-200">
-          <div className="container mx-auto max-w-7xl px-4">
-            <div className="text-center max-w-3xl mx-auto mb-12">
-              <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full flex items-center gap-2 mx-auto w-fit">
-                <Star className="w-3 h-3 fill-sky-600" /> GOOGLE REVIEW
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">Apa Kata Klien Kami?</h2>
+            {/* GOOGLE REVIEWS - di dalam section Nilai Inti */}
+            <div id="google-reviews" className="mt-20">
+              <div className="text-center max-w-3xl mx-auto mb-12">
+                <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full flex items-center gap-2 mx-auto w-fit">
+                  <Star className="w-3 h-3 fill-sky-600" /> GOOGLE REVIEW
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">Apa Kata Klien Kami?</h2>
               <p className="text-sm text-slate-600 mt-3">Bagikan pengalaman Anda bekerja sama dengan CV Hanya Satu Kata</p>
               <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
             </div>
@@ -273,7 +274,7 @@ const Perusahaan: React.FC = () => {
                     <button
                       onClick={() => {
                         setSubmittedReview(null);
-                        localStorage.removeItem("hsk_review");
+                        try { localStorage.removeItem("hsk_review"); } catch {}
                       }}
                       className="text-xs font-bold text-sky-600 hover:text-sky-700 underline"
                     >
