@@ -20,7 +20,7 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
             <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
               <img 
                 src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=80" 
-                alt="Proyek PT Hanya Satu Kata"
+                alt="Proyek CV Hanya Satu Kata"
                 className="w-full h-80 sm:h-96 object-cover"
               />
             </div>
@@ -36,10 +36,10 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
               PROFIL PERUSAHAAN
             </span>
             <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 leading-snug">
-              PT HANYA SATU KATA: Solusi Terintegrasi Contractor &amp; Leveransier
+              CV HANYA SATU KATA: Solusi Terintegrasi Contractor &amp; Leveransier
             </h2>
             <p className="text-slate-600 text-sm leading-relaxed">
-              <strong>PT HANYA SATU KATA</strong> beroperasi sebagai kontraktor umum (*general contractor*) dan leveransier terkemuka yang menyediakan jasa konstruksi terpadu dan penyediaan pasokan material proyek secara tepat waktu.
+              <strong>CV HANYA SATU KATA</strong> beroperasi sebagai kontraktor umum (*general contractor*) dan leveransier terkemuka yang menyediakan jasa konstruksi terpadu dan penyediaan pasokan material proyek secara tepat waktu.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">

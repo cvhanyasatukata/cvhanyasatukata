@@ -24,7 +24,7 @@ export const HskLogo: React.FC<HskLogoProps> = ({
       {/* Logo Gambar */}
       <img
         src="/images/logo-hsk.png"
-        alt="Logo HSK - Hanya Satu Kata"
+        alt="Logo HSK - CV Hanya Satu Kata"
         className={`${heightMap[size]} w-auto flex-shrink-0 transition-transform duration-300 hover:scale-105`}
       />
 
@@ -39,7 +39,7 @@ export const HskLogo: React.FC<HskLogoProps> = ({
               : "text-xl sm:text-2xl"
           } ${lightMode ? "text-white" : "text-[#111827]"}`}
         >
-          HANYA SATU KATA
+          CV HANYA SATU KATA
         </span>
         <span
           className={`font-serif font-bold tracking-[0.18em] uppercase mt-0.5 ${

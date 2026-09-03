@@ -60,7 +60,7 @@ export const HskSidebar: React.FC<SidebarProps> = ({
               <Award className="w-4 h-4 text-white" />
             </div>
             <div>
-              <span className="font-black tracking-tight text-white block text-sm">HANYA SATU KATA</span>
+              <span className="font-black tracking-tight text-white block text-sm">CV HANYA SATU KATA</span>
               <span className="text-[9px] text-sky-400 font-bold tracking-widest block">CONTRACTOR & LEVERANSIER</span>
             </div>
           </SheetTitle>

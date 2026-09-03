@@ -9,7 +9,7 @@ export const HarumJayaTopBar: React.FC = () => {
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-[#0088ff] animate-pulse" />
           <span className="font-semibold text-slate-200">
-            PT HANYA SATU KATA
+            CV HANYA SATU KATA
           </span>
           <span className="text-slate-500">|</span>
           <span className="text-sky-400 font-medium tracking-wide">

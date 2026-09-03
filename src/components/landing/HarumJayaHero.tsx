@@ -34,7 +34,7 @@ export const HarumJayaHero: React.FC = () => {
           <h1 className="font-sans font-black text-slate-900 leading-[0.95] tracking-tight">
             <span className="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl">KUALITAS.</span>
             <span className="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-sky-600">INTEGRITAS.</span>
-            <span className="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl">HANYA SATU KATA.</span>
+            <span className="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl">CV HANYA SATU KATA.</span>
           </h1>
 
           {/* Divider */}

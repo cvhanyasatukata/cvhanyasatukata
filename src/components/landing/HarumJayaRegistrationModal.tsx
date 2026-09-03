@@ -63,7 +63,7 @@ export const HarumJayaRegistrationModal: React.FC<RegistrationModalProps> = ({
                     Formulir Uji Kompetensi &amp; Sertifikat (BNSP)
                   </DialogTitle>
                   <DialogDescription className="text-xs text-slate-500">
-                    PT HANYA SATU KATA - Tempat Uji Kompetensi Terlisensi Resmi BNSP
+                    CV HANYA SATU KATA - Tempat Uji Kompetensi Terlisensi Resmi BNSP
                   </DialogDescription>
                 </div>
               </div>
@@ -148,7 +148,7 @@ export const HarumJayaRegistrationModal: React.FC<RegistrationModalProps> = ({
                   KIRIM PENDAFTARAN SEKARANG
                 </Button>
                 <p className="text-[10px] text-center text-slate-500 mt-2">
-                  Petugas PT Hanya Satu Kata akan segera menghubungi nomor WhatsApp Anda untuk konfirmasi jadwal uji kompetensi.
+                  Petugas CV Hanya Satu Kata akan segera menghubungi nomor WhatsApp Anda untuk konfirmasi jadwal uji kompetensi.
                 </p>
               </div>
             </form>
@@ -162,7 +162,7 @@ export const HarumJayaRegistrationModal: React.FC<RegistrationModalProps> = ({
               Pendaftaran Berhasil Dikirim!
             </DialogTitle>
             <p className="text-xs text-slate-600 max-w-sm mx-auto">
-              Terima kasih, berkas pendaftaran Anda telah tercatat pada sistem registrasi Uji Kompetensi PT Hanya Satu Kata. Tim kami akan segera melakukan verifikasi berkas.
+              Terima kasih, berkas pendaftaran Anda telah tercatat pada sistem registrasi Uji Kompetensi CV Hanya Satu Kata. Tim kami akan segera melakukan verifikasi berkas.
             </p>
             <div className="pt-2">
               <Button onClick={handleClose} className="bg-slate-900 text-sky-400 text-xs px-6 font-bold uppercase hover:bg-slate-800">

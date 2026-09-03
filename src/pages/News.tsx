@@ -10,12 +10,12 @@ const News: React.FC = () => {
   const [search, setSearch] = useState("");
 
   const featuredNews = {
-    title: "PT Hanya Satu Kata Resmi Lolos Verifikasi BNSP untuk 12 Skema Uji Kompetensi Baru",
+    title: "CV Hanya Satu Kata Resmi Lolos Verifikasi BNSP untuk 12 Skema Uji Kompetensi Baru",
     date: "12 Agustus 2026",
     author: "Admin HSK",
     category: "Sertifikasi",
     image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
-    excerpt: "Kabar gembira! PT Hanya Satu Kata kini mendapatkan perluasan lisensi dari BNSP untuk menyelenggarakan uji kompetensi pada 12 skema tambahan di bidang konstruksi dan bangunan gedung. Hal ini semakin memantapkan posisi kami sebagai salah satu LSP terpercaya di Indonesia."
+    excerpt: "Kabar gembira! CV Hanya Satu Kata kini mendapatkan perluasan lisensi dari BNSP untuk menyelenggarakan uji kompetensi pada 12 skema tambahan di bidang konstruksi dan bangunan gedung. Hal ini semakin memantapkan posisi kami sebagai salah satu LSP terpercaya di Indonesia."
   };
 
   const newsList = [
@@ -36,7 +36,7 @@ const News: React.FC = () => {
     <PageLayout>
       <PageHeader 
         title="Berita & Update Terkini" 
-        subtitle="Informasi terbaru seputar aktivitas, proyek, dan pencapaian PT Hanya Satu Kata dalam industri konstruksi & leveransier."
+        subtitle="Informasi terbaru seputar aktivitas, proyek, dan pencapaian CV Hanya Satu Kata dalam industri konstruksi & leveransier."
         breadcrumb="NEWS"
       />
 

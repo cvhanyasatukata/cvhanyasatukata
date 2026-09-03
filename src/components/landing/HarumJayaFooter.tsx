@@ -74,7 +74,7 @@ export const HarumJayaFooter: React.FC = () => {
         </div>
 
         <div className="mt-10 pt-6 border-t border-slate-800 text-center text-slate-500 text-[11px] flex flex-col sm:flex-row justify-between items-center gap-2">
-          <p>© {new Date().getFullYear()} PT HANYA SATU KATA (Contractor &amp; Leveransier). All Rights Reserved.</p>
+          <p>© {new Date().getFullYear()} CV HANYA SATU KATA (Contractor &amp; Leveransier). All Rights Reserved.</p>
           <p className="text-sky-400 font-medium">Banda Aceh, Aceh - Kode Pos 23236</p>
         </div>
       </div>

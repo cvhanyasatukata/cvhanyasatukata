@@ -77,7 +77,7 @@ const Perusahaan: React.FC = () => {
       <section id="profil">
         <PageHeader
           title="Profil Perusahaan"
-          subtitle="Mengenal lebih dekat sejarah, visi misi, struktur organisasi, dan pencapaian PT Hanya Satu Kata sebagai kontraktor dan leveransier terpercaya."
+          subtitle="Mengenal lebih dekat sejarah, visi misi, struktur organisasi, dan pencapaian CV Hanya Satu Kata sebagai kontraktor dan leveransier terpercaya."
           breadcrumb="PERUSAHAAN"
         />
       </section>
@@ -93,7 +93,7 @@ const Perusahaan: React.FC = () => {
                   Membangun Legacy Kualitas & Kepercayaan Sejak Awal Berdiri
                 </h2>
                 <p className="text-slate-600 text-sm leading-relaxed mt-4">
-                  <strong>PT HANYA SATU KATA</strong> didirikan dengan tekad sederhana namun besar: memberikan layanan terbaik tanpa kompromi di industri konstruksi, leveransier, dan pengembangan SDM konstruksi nasional. Bermula dari tim kecil yang berdedikasi tinggi di Banda Aceh, kini kami telah melayani berbagai proyek infrastruktur strategis di wilayah Indonesia.
+                  <strong>CV HANYA SATU KATA</strong> didirikan dengan tekad sederhana namun besar: memberikan layanan terbaik tanpa kompromi di industri konstruksi, leveransier, dan pengembangan SDM konstruksi nasional. Bermula dari tim kecil yang berdedikasi tinggi di Banda Aceh, kini kami telah melayani berbagai proyek infrastruktur strategis di wilayah Indonesia.
                 </p>
                 <p className="text-slate-600 text-sm leading-relaxed mt-3">
                   Setiap proyek bukan sekadar struktur fisik, melainkan juga tentang dampak sosial dan ekonomi bagi masyarakat sekitar. Karena itu, kami menerapkan standar mutu K3 tertinggi, menggunakan material bersertifikat SNI, dan memberdayakan sumber daya manusia lokal di setiap pekerjaan.
@@ -139,7 +139,7 @@ const Perusahaan: React.FC = () => {
                   <div className="flex items-start gap-3">
                     <div className="w-1.5 h-1.5 rounded-full bg-sky-500 mt-1.5 flex-shrink-0" />
                     <p className="text-xs text-slate-600 leading-relaxed">
-                      <strong className="text-slate-800">Hanya Satu Kata</strong> — mengakar pada prinsip integritas <em>"satunya kata dengan perbuatan"</em> (konsistensi) serta komitmen mutlak (<em>single commitment</em>). Sekali janji kualitas dan batas waktu disepakati, seluruh sumber daya dikerahkan untuk mewujudkannya tanpa kompromi.
+                      <strong className="text-slate-800">CV Hanya Satu Kata</strong> — mengakar pada prinsip integritas <em>"satunya kata dengan perbuatan"</em> (konsistensi) serta komitmen mutlak (<em>single commitment</em>). Sekali janji kualitas dan batas waktu disepakati, seluruh sumber daya dikerahkan untuk mewujudkannya tanpa kompromi.
                     </p>
                   </div>
                 </div>
@@ -198,7 +198,7 @@ const Perusahaan: React.FC = () => {
                 <Trophy className="w-3 h-3" /> NILAI INTI
               </span>
               <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">Fondasi Karakter & Komitmen Kami</h2>
-              <p className="text-sm text-slate-600 mt-3">Lima prinsip utama yang menjadi landasan setiap keputusan dan tindakan PT Hanya Satu Kata.</p>
+              <p className="text-sm text-slate-600 mt-3">Lima prinsip utama yang menjadi landasan setiap keputusan dan tindakan CV Hanya Satu Kata.</p>
               <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
@@ -232,7 +232,7 @@ const Perusahaan: React.FC = () => {
                 <Star className="w-3 h-3 fill-sky-600" /> GOOGLE REVIEW
               </span>
               <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">Apa Kata Klien Kami?</h2>
-              <p className="text-sm text-slate-600 mt-3">Bagikan pengalaman Anda bekerja sama dengan PT Hanya Satu Kata</p>
+              <p className="text-sm text-slate-600 mt-3">Bagikan pengalaman Anda bekerja sama dengan CV Hanya Satu Kata</p>
               <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
             </div>
             <div className="max-w-2xl mx-auto">
@@ -365,7 +365,7 @@ const Perusahaan: React.FC = () => {
             <div className="relative overflow-hidden rounded-2xl">
               <img
                 src="/images/susunan-pengurus-bg.png"
-                alt="Susunan Pengurus PT Hanya Satu Kata"
+                alt="Susunan Pengurus CV Hanya Satu Kata"
                 className="w-full h-auto block"
               />
             </div>
