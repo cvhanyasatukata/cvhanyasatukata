@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { Facebook, Instagram, Youtube, Linkedin } from "lucide-react";
 
 export const HarumJayaTopBar: React.FC = () => {
   return (
@@ -16,37 +15,6 @@ export const HarumJayaTopBar: React.FC = () => {
           <span className="text-sky-400 font-medium tracking-wide">
             General Contractor &amp; Leveransier Berpengalaman
           </span>
-        </div>
-
-        <div className="flex items-center divide-x divide-slate-800">
-          <a
-            href="#"
-            className="px-3 py-1.5 text-slate-400 hover:text-sky-400 hover:bg-slate-800/80 transition-colors flex items-center gap-1 text-[11px]"
-            title="Facebook"
-          >
-            <Facebook className="w-3.5 h-3.5" />
-          </a>
-          <a
-            href="#"
-            className="px-3 py-1.5 text-slate-400 hover:text-sky-400 hover:bg-slate-800/80 transition-colors flex items-center gap-1 text-[11px]"
-            title="Instagram"
-          >
-            <Instagram className="w-3.5 h-3.5" />
-          </a>
-          <a
-            href="#"
-            className="px-3 py-1.5 text-slate-400 hover:text-sky-400 hover:bg-slate-800/80 transition-colors flex items-center gap-1 text-[11px]"
-            title="LinkedIn"
-          >
-            <Linkedin className="w-3.5 h-3.5" />
-          </a>
-          <a
-            href="#"
-            className="px-3 py-1.5 text-slate-400 hover:text-sky-400 hover:bg-slate-800/80 transition-colors flex items-center gap-1 text-[11px]"
-            title="YouTube"
-          >
-            <Youtube className="w-3.5 h-3.5" />
-          </a>
         </div>
       </div>
     </div>
