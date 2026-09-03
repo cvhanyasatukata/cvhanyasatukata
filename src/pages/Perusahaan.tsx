@@ -4,10 +4,10 @@ import React, { useEffect, useState, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
-import { Eye, ShieldCheck, Lightbulb, ScrollText, Users, Star, MessageSquare, ThumbsUp, Send, Camera, X, Network } from "lucide-react";
+import { Eye, ShieldCheck, Lightbulb, ScrollText, Users, Star, MessageSquare, ThumbsUp, Send, Camera, X, Network, Trophy, Target, Handshake, Award } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
 
-type SectionView = "all" | "profil" | "struktur" | "visi-misi" | "strategi";
+type SectionView = "all" | "profil" | "struktur" | "visi-misi" | "strategi" | "nilai-inti";
 
 const Perusahaan: React.FC = () => {
   const location = useLocation();
@@ -192,8 +192,42 @@ const Perusahaan: React.FC = () => {
         </section>
       )}
 
+      {/* NILAI INTI */}
+      {isShowing("nilai-inti") && (
+        <section id="nilai-inti" className="py-16 sm:py-20 bg-white">
+          <div className="container mx-auto max-w-7xl px-4">
+            <div className="text-center max-w-3xl mx-auto mb-12">
+              <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full flex items-center gap-2 mx-auto w-fit">
+                <Trophy className="w-3 h-3" /> NILAI INTI
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">Fondasi Karakter & Komitmen Kami</h2>
+              <p className="text-sm text-slate-600 mt-3">Lima prinsip utama yang menjadi landasan setiap keputusan dan tindakan PT Hanya Satu Kata.</p>
+              <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+              {[
+                { icon: Award, title: "Integritas Mutlak", desc: "Satu kata dengan perbuatan. Komitmen yang diberikan langsung ditunaikan tanpa alasan dan tanpa kompromi.", color: "sky" },
+                { icon: ShieldCheck, title: "Mutu Tanpa Tawar", desc: "Standar kualitas tertinggi di setiap proses — dari perencanaan hingga serah terima proyek.", color: "blue" },
+                { icon: Target, title: "Tepat Waktu", desc: "Ketepatan waktu adalah kehormatan. Proyek selesai sesuai jadwal yang dijanjikan.", color: "sky" },
+                { icon: Handshake, title: "Kepercayaan", desc: "Membangun hubungan jangka panjang berbasis kepercayaan, transparansi, dan saling menghargai.", color: "blue" },
+                { icon: Lightbulb, title: "Inovasi Berkelanjutan", desc: "Terus belajar dan mengadopsi solusi terbaik untuk meningkatkan efisiensi dan hasil kerja.", color: "sky" },
+                { icon: Users, title: "Tim yang Solid", desc: "Setiap anggota tim saling mendukung, berbagi pengetahuan, dan bekerja dengan sepenuh hati.", color: "blue" },
+              ].map((nilai, i) => (
+                <div key={i} className="group p-6 rounded-2xl bg-white border border-slate-200 hover:border-sky-500 hover:shadow-lg transition-all duration-300">
+                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 ${nilai.color === "sky" ? "bg-sky-50 text-sky-600 group-hover:bg-sky-600 group-hover:text-white" : "bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white"} transition-all duration-300`}>
+                    <nilai.icon className="w-6 h-6" />
+                  </div>
+                  <h3 className="font-bold text-slate-900 mb-2">{nilai.title}</h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">{nilai.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* GOOGLE REVIEWS */}
-      {isShowing("visi-misi") && (
+      {(isShowing("visi-misi") || isShowing("nilai-inti")) && (
         <section id="google-reviews" className="py-16 sm:py-20 bg-white border-t border-slate-200">
           <div className="container mx-auto max-w-7xl px-4">
             <div className="text-center max-w-3xl mx-auto mb-12">
