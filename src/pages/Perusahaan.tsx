@@ -15,15 +15,7 @@ const Perusahaan: React.FC = () => {
   const [photos, setPhotos] = useState<File[]>([]);
   const [photoPreviews, setPhotoPreviews] = useState<string[]>([]);
   const [activeView, setActiveView] = useState<SectionView>("all");
-  const [submittedReview, setSubmittedReview] = useState<{ name: string; project: string; review: string; rating: number; photos: string[] } | null>(() => {
-    if (typeof window === "undefined") return null;
-    try {
-      const saved = localStorage.getItem("hsk_review");
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
+  const [submittedReview, setSubmittedReview] = useState<{ name: string; project: string; review: string; rating: number; photos: string[] } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Sync to localStorage whenever submittedReview changes
@@ -233,11 +225,12 @@ const Perusahaan: React.FC = () => {
                   <Star className="w-3 h-3 fill-sky-600" /> GOOGLE REVIEW
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">Apa Kata Klien Kami?</h2>
-              <p className="text-sm text-slate-600 mt-3">Bagikan pengalaman Anda bekerja sama dengan CV Hanya Satu Kata</p>
-              <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
+                <p className="text-sm text-slate-600 mt-3">Bagikan pengalaman Anda bekerja sama dengan CV Hanya Satu Kata</p>
+                <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
+              </div>
             </div>
             <div className="max-w-2xl mx-auto">
-              {submittedReview ? (
+                {submittedReview ? (
                 /* TAMPILKAN REVIEW YANG SUDAH DI-INPUT */
                 <div className="bg-white border-2 border-sky-200 rounded-2xl p-6 sm:p-8 shadow-lg">
                   <div className="flex items-center justify-between mb-4 pb-4 border-b border-slate-200">
