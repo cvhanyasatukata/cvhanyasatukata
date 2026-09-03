@@ -1,12 +1,15 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
+import { HarumJayaRegistrationModal } from "@/components/landing/HarumJayaRegistrationModal";
 import { Truck, HardHat, Building2, ShieldCheck, Wrench, ArrowRight, PackageCheck, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Pelayanan: React.FC = () => {
+  const [registerModalOpen, setRegisterModalOpen] = useState(false);
+
   return (
     <PageLayout>
       <PageHeader 
@@ -65,6 +68,13 @@ const Pelayanan: React.FC = () => {
                       </li>
                     ))}
                   </ul>
+                  <Button
+                    onClick={() => setRegisterModalOpen(true)}
+                    variant="outline"
+                    className="w-full border-sky-500 text-sky-600 hover:bg-sky-500 hover:text-white font-bold text-xs uppercase h-10"
+                  >
+                    Daftar Sekarang <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+                  </Button>
                 </div>
               );
             })}
@@ -107,7 +117,7 @@ const Pelayanan: React.FC = () => {
                 ))}
               </ol>
               <div className="mt-8">
-                <Button className="bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs uppercase px-6 h-11">
+                <Button onClick={() => setRegisterModalOpen(true)} className="bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs uppercase px-6 h-11">
                   Ajukan Penawaran Sekarang <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </div>
@@ -115,6 +125,11 @@ const Pelayanan: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <HarumJayaRegistrationModal
+        open={registerModalOpen}
+        onOpenChange={setRegisterModalOpen}
+      />
     </PageLayout>
   );
 };
