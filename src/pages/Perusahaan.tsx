@@ -74,6 +74,11 @@ const Perusahaan: React.FC = () => {
     setReviewForm({ name: "", project: "", review: "", rating: 5 });
     setPhotos([]); setPhotoPreviews([]);
     showSuccess("Terima kasih! Ulasan Anda telah berhasil ditampilkan");
+    // Scroll ke section review
+    setTimeout(() => {
+      const el = document.getElementById("google-reviews");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
   };
 
   const isShowing = (section: SectionView) => activeView === "all" || activeView === section;
