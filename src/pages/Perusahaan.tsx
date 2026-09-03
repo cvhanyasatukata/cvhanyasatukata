@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/landing/PageHeader";
 import { Eye, ShieldCheck, Lightbulb, ScrollText, Users, Star, MessageSquare, ThumbsUp, Send, Camera, X, Network, Briefcase } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
 
-type SectionView = "all" | "profil" | "struktur" | "visi-misi" | "strategi" | "penghargaan";
+type SectionView = "all" | "profil" | "struktur" | "visi-misi" | "strategi";
 
 const Perusahaan: React.FC = () => {
   const location = useLocation();
@@ -95,7 +95,6 @@ const Perusahaan: React.FC = () => {
               { id: "visi-misi" as SectionView, label: "Visi Misi", icon: Eye },
               { id: "struktur" as SectionView, label: "Struktur Organisasi", icon: Network },
               { id: "strategi" as SectionView, label: "Strategi Bisnis", icon: Lightbulb },
-              { id: "penghargaan" as SectionView, label: "Penghargaan", icon: Star },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -390,22 +389,7 @@ const Perusahaan: React.FC = () => {
       )}
 
       {/* PENGHARGAAN */}
-      {isShowing("penghargaan") && (
-        <section id="penghargaan" className="py-16 sm:py-20 bg-slate-50 border-t border-slate-200">
-          <div className="container mx-auto max-w-7xl px-4 text-center">
-            <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">ACHIEVEMENTS</span>
-            <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3 mb-10">Penghargaan & Legalitas Resmi</h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-              {["Akta Pendirian PT", "NIB Resmi OSS", "SBU Konstruksi LPJK", "Lisensi LSP BNSP", "Sertifikat K3 Srategis", "ISO 9001:2015", "PWU Anak Perusahaan", "Tanda Daftar Perusahaan"].map((cert, i) => (
-                <div key={i} className="bg-white p-5 border-2 border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center gap-2 hover:border-sky-500 transition-colors shadow-sm">
-                  <ShieldCheck className="w-7 h-7 text-sky-600" />
-                  <span className="text-xs font-bold text-slate-800 text-center leading-tight">{cert}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      {/* PENGHARGAAN removed */}
     </PageLayout>
   );
 };
