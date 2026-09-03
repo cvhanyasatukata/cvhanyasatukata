@@ -348,26 +348,80 @@ const Perusahaan: React.FC = () => {
         </section>
       )}
 
-      {/* STRUKTUR ORGANISASI */}
+      {/* STRUKTUR ORGANISASI - OUR TEAM */}
       {isShowing("struktur") && (
-        <section id="struktur" className="py-16 sm:py-20 bg-slate-50 border-y border-slate-200">
-          <div className="container mx-auto max-w-7xl px-4">
-            <div className="text-center max-w-3xl mx-auto mb-10">
-              <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">ORGANISASI</span>
-              <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">Struktur Manajemen Profesional</h2>
-              <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
+        <section id="struktur" className="bg-white">
+          {/* Top Header Bar with Logo */}
+          <div className="bg-white border-b border-slate-200">
+            <div className="container mx-auto max-w-7xl px-4 py-5 flex items-center justify-between flex-wrap gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-lg border-2 border-blue-900 flex items-center justify-center relative">
+                  <span className="text-blue-900 font-black text-sm">HK</span>
+                </div>
+                <div>
+                  <h3 className="text-blue-900 font-black text-lg sm:text-xl leading-tight">CV HANYA SATU KATA</h3>
+                  <p className="text-slate-500 text-[10px] sm:text-xs tracking-widest font-semibold">SOLUSI KONSTRUKSI TERPERCAYA</p>
+                </div>
+              </div>
+              <div className="text-right">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-blue-900 tracking-tight">OUR TEAM</h1>
+                <div className="flex items-center justify-end gap-2 mt-1 text-xs sm:text-sm">
+                  <span className="text-slate-600">Home</span>
+                  <ChevronRight className="w-3 h-3 text-slate-400" />
+                  <span className="text-blue-700 font-semibold">Our Team</span>
+                </div>
+              </div>
             </div>
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
-              <div className="bg-gradient-to-r from-sky-600 to-blue-700 px-6 py-4 flex items-center justify-between">
-                <h3 className="text-white font-bold text-sm sm:text-base">BAGAN STRUKTUR ORGANISASI PT HANYA SATU KATA</h3>
-                <span className="text-sky-200 text-xs">Tahun 2025</span>
+          </div>
+
+          {/* Hero Image Section */}
+          <div
+            className="relative w-full bg-cover bg-center"
+            style={{
+              backgroundImage: `url('/images/our-team-header.jpeg')`,
+              height: '420px',
+            }}
+          />
+
+          <div className="container mx-auto max-w-7xl px-4 py-12 sm:py-16">
+            {/* Susunan Pengurus Header */}
+            <div className="flex items-center justify-center gap-4 mb-10">
+              <div className="flex-1 h-px bg-slate-300 max-w-[200px]" />
+              <div className="bg-blue-900 text-white px-6 py-2 rounded font-bold text-sm sm:text-base tracking-wider">
+                SUSUNAN PENGURUS:
               </div>
-              <div className="p-4 sm:p-6 overflow-x-auto">
-                <img src="/images/struktur-organisasi.png" alt="Struktur Organisasi PT Hanya Satu Kata" className="w-full max-w-5xl mx-auto h-auto" />
-              </div>
-              <div className="bg-slate-50 px-6 py-3 border-t border-slate-200 text-center">
-                <p className="text-xs text-slate-500">Struktur organisasi ini telah disahkan oleh Direksi dan berlaku sejak Januari 2025</p>
-              </div>
+              <div className="flex-1 h-px bg-slate-300 max-w-[200px]" />
+            </div>
+
+            {/* Team Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto mb-10">
+              {[
+                { name: "Mustafa Hamid", role: "Direktur", icon: "user-tie" },
+                { name: "Mansur, S", role: "Wakil Direktur I", icon: "user" },
+                { name: "Rieja Alfath Ramadhan", role: "Wakil Direktur II", icon: "user" },
+                { name: "Maulana Fajri", role: "Komanditer", icon: "user" },
+              ].map((p, i) => (
+                <div key={i} className="text-center group">
+                  <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center group-hover:border-blue-900 transition-colors">
+                    {p.icon === "user-tie" ? (
+                      <svg className="w-12 h-12 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                        <circle cx="12" cy="7" r="3" />
+                        <path d="M12 14c-4 0-6 2-6 5v1h12v-1c0-3-2-5-6-5z" />
+                        <path d="M9 14l3 3 3-3" strokeLinecap="round" />
+                        <circle cx="12" cy="11" r="0.5" fill="currentColor" />
+                      </svg>
+                    ) : (
+                      <svg className="w-12 h-12 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 21v-1c0-3 3-5 8-5s8 2 8 5v1" strokeLinecap="round" />
+                      </svg>
+                    )}
+                  </div>
+                  <p className="text-slate-600 text-sm mb-1">{p.role}</p>
+                  <h4 className="text-blue-900 font-bold text-lg mb-2">{p.name}</h4>
+                  <div className="w-16 h-0.5 bg-blue-900 mx-auto" />
+                </div>
+              ))}
             </div>
             <div className="mt-12">
               {/* Header Section with Background Image */}
