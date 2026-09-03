@@ -4,7 +4,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
-import { Eye, ShieldCheck, Lightbulb, ScrollText, Users, Star, MessageSquare, ThumbsUp, Send, Camera, X, Network, Briefcase } from "lucide-react";
+import { Eye, ShieldCheck, Lightbulb, ScrollText, Users, Star, MessageSquare, ThumbsUp, Send, Camera, X, Network } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
 
 type SectionView = "all" | "profil" | "struktur" | "visi-misi" | "strategi";
@@ -84,34 +84,6 @@ const Perusahaan: React.FC = () => {
           breadcrumb="PERUSAHAAN"
         />
       </section>
-
-      {/* Quick Nav Tabs - Always visible */}
-      <div className="bg-white border-b border-slate-200 sticky top-12 z-30">
-        <div className="container mx-auto max-w-7xl px-4">
-          <div className="flex items-center gap-1 overflow-x-auto py-2 scrollbar-none">
-            {[
-              { id: "all" as SectionView, label: "Semua", icon: Briefcase },
-              { id: "profil" as SectionView, label: "Profil & Sejarah", icon: Users },
-              { id: "visi-misi" as SectionView, label: "Visi Misi", icon: Eye },
-              { id: "struktur" as SectionView, label: "Struktur Organisasi", icon: Network },
-              { id: "strategi" as SectionView, label: "Strategi Bisnis", icon: Lightbulb },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => handleViewChange(tab.id)}
-                className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
-                  activeView === tab.id
-                    ? "bg-sky-600 text-white shadow-md"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                }`}
-              >
-                <tab.icon className="w-3.5 h-3.5" />
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
 
       {/* SEJARAH & PROFIL */}
       {isShowing("profil") && (
