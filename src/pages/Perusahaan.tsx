@@ -361,11 +361,105 @@ const Perusahaan: React.FC = () => {
         <section id="struktur" className="bg-white">
           <div className="container mx-auto max-w-7xl px-4 py-12 sm:py-16">
             <div className="relative overflow-hidden rounded-2xl">
-              <img
-                src="/images/susunan-pengurus-bg.png"
-                alt="Susunan Pengurus CV Hanya Satu Kata"
-                className="w-full h-auto block"
-              />
+              <div className="relative w-full">
+                {/* Background banner image simulating construction site */}
+                <div className="relative h-64 sm:h-80 md:h-96 bg-gradient-to-r from-slate-200 via-sky-50 to-amber-50 overflow-hidden">
+                  <div className="absolute inset-0 opacity-30">
+                    <svg viewBox="0 0 1200 400" className="w-full h-full" preserveAspectRatio="xMidYMid slice">
+                      <rect x="0" y="0" width="1200" height="400" fill="#e2e8f0" />
+                      <line x1="100" y1="400" x2="100" y2="200" stroke="#94a3b8" strokeWidth="3" />
+                      <line x1="120" y1="400" x2="120" y2="180" stroke="#94a3b8" strokeWidth="3" />
+                      <line x1="140" y1="400" x2="140" y2="220" stroke="#94a3b8" strokeWidth="3" />
+                      <line x1="160" y1="400" x2="160" y2="190" stroke="#94a3b8" strokeWidth="3" />
+                      <line x1="180" y1="400" x2="180" y2="210" stroke="#94a3b8" strokeWidth="3" />
+                      <path d="M 800 50 L 1100 250 L 1100 400 L 800 400 Z" fill="#cbd5e1" />
+                      <path d="M 850 100 L 1080 280" stroke="#64748b" strokeWidth="2" />
+                      <line x1="900" y1="50" x2="900" y2="400" stroke="#64748b" strokeWidth="4" />
+                    </svg>
+                  </div>
+                  <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-4">
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-black text-slate-900 tracking-wide">
+                      SUSUNAN PENGURUS
+                    </h2>
+                    <div className="mt-4 flex items-center gap-2 text-slate-700">
+                      <span>Home</span>
+                      <span>›</span>
+                      <span className="text-sky-600 font-medium">Susunan Pengurus</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Management grid */}
+                <div className="bg-white py-10 sm:py-14">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-10 px-4 sm:px-8">
+                    {[
+                      {
+                        icon: (
+                          <svg viewBox="0 0 64 64" className="w-16 h-16 sm:w-20 sm:h-20 mx-auto">
+                            <path d="M16 56 L16 24 L32 12 L48 24 L48 56 Z" fill="none" stroke="#1e3a8a" strokeWidth="3" />
+                            <rect x="26" y="40" width="12" height="16" fill="#1e3a8a" />
+                            <line x1="20" y1="32" x2="44" y2="32" stroke="#1e3a8a" strokeWidth="2" />
+                            <line x1="20" y1="40" x2="44" y2="40" stroke="#1e3a8a" strokeWidth="2" />
+                            <line x1="26" y1="16" x2="26" y2="24" stroke="#1e3a8a" strokeWidth="2" />
+                            <line x1="38" y1="16" x2="38" y2="24" stroke="#1e3a8a" strokeWidth="2" />
+                            <rect x="30" y="20" width="4" height="6" fill="#38bdf8" />
+                          </svg>
+                        ),
+                        title: "DIREKTUR",
+                        name: "(Mustafa Hamid)"
+                      },
+                      {
+                        icon: (
+                          <svg viewBox="0 0 64 64" className="w-16 h-16 sm:w-20 sm:h-20 mx-auto">
+                            <circle cx="32" cy="22" r="10" fill="none" stroke="#1e3a8a" strokeWidth="3" />
+                            <path d="M14 56 Q14 38 32 38 Q50 38 50 56" fill="none" stroke="#1e3a8a" strokeWidth="3" />
+                            <path d="M28 48 L36 48 L34 56 L30 56 Z" fill="#1e3a8a" />
+                            <path d="M30 50 L34 50" stroke="#38bdf8" strokeWidth="2" />
+                          </svg>
+                        ),
+                        title: "WAKIL DIREKTUR I",
+                        name: "(Mansur, S)"
+                      },
+                      {
+                        icon: (
+                          <svg viewBox="0 0 64 64" className="w-16 h-16 sm:w-20 sm:h-20 mx-auto">
+                            <path d="M10 36 L32 22 L54 36 L54 44 L10 44 Z" fill="#1e3a8a" />
+                            <path d="M14 40 L14 48 L50 48 L50 40" fill="none" stroke="#1e3a8a" strokeWidth="2" />
+                            <path d="M22 32 L22 40 L42 40 L42 32 Z" fill="#38bdf8" />
+                            <line x1="28" y1="34" x2="36" y2="34" stroke="#1e3a8a" strokeWidth="2" />
+                            <circle cx="32" cy="48" r="3" fill="#1e3a8a" />
+                          </svg>
+                        ),
+                        title: "WAKIL DIREKTUR II",
+                        name: "(Rieja Alfath Ramadhan)"
+                      },
+                      {
+                        icon: (
+                          <svg viewBox="0 0 64 64" className="w-16 h-16 sm:w-20 sm:h-20 mx-auto">
+                            <path d="M8 32 L20 28 L20 22 L26 22 L26 18 L38 18 L38 22 L44 22 L44 28 L56 32 L50 38 L48 36 L48 44 L40 44 L40 38 L24 38 L24 44 L16 44 L16 36 L14 38 Z" fill="#1e3a8a" />
+                            <path d="M22 28 L26 24 L38 24 L42 28" fill="none" stroke="#38bdf8" strokeWidth="2" />
+                            <path d="M20 30 L20 36 M44 30 L44 36" stroke="#1e3a8a" strokeWidth="3" />
+                            <line x1="32" y1="30" x2="32" y2="38" stroke="#1e3a8a" strokeWidth="2" />
+                          </svg>
+                        ),
+                        title: "KOMANDITER",
+                        name: "(Maulana Fajri)"
+                      },
+                    ].map((item, idx) => (
+                      <div key={idx} className="flex flex-col items-center text-center">
+                        <div className="mb-4">{item.icon}</div>
+                        <h3 className="font-sans font-bold text-slate-900 text-sm sm:text-base uppercase tracking-wide">
+                          {item.title}
+                        </h3>
+                        <p className="text-slate-700 text-sm sm:text-base font-medium mt-1">
+                          {item.name}
+                        </p>
+                        <div className="w-16 h-0.5 bg-sky-500 mt-4"></div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
