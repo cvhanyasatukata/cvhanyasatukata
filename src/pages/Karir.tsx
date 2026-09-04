@@ -106,10 +106,10 @@ const Karir: React.FC = () => {
           </div>
 
           <div className="mt-14 bg-slate-900 rounded-2xl p-6 sm:p-10 text-center max-w-3xl mx-auto text-white shadow-xl border border-slate-700">
-            <h3 className="text-xl sm:text-2xl font-sans font-black">Tidak Menemukan Posisi yang Cocok?</h3>
-            <p className="text-slate-300 text-sm mt-2">Kirimkan CV dan portofolio Anda. Kami akan menghubungi ketika ada posisi yang sesuai.</p>
-            <Button className="mt-5 bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs uppercase px-6 h-11">
-              Kirim Lamaran Umum <ArrowRight className="w-4 h-4 ml-2" />
+            <h3 className="text-xl sm:text-2xl font-sans font-black">Belum Tersedia</h3>
+            <p className="text-slate-300 text-sm mt-2">Mohon maaf, saat ini belum ada posisi lowongan yang dibuka. Silakan kembali lagi di lain waktu untuk melihat update lowongan terbaru.</p>
+            <Button disabled className="mt-5 bg-slate-700 text-slate-400 font-bold text-xs uppercase px-6 h-11 cursor-not-allowed opacity-70">
+              Lamaran Belum Dibuka
             </Button>
           </div>
         </div>
