@@ -8,16 +8,24 @@ import { Button } from "@/components/ui/button";
 
 const Karir: React.FC = () => {
   const jobs = [
-    { title: "Project Manager Konstruksi", type: "Full Time", location: "Banda Aceh", dept: "Operasional" },
-    { title: "Site Engineer Sipil / Arsitektur", type: "Full Time", location: "Banda Aceh", dept: "Teknik" },
-    { title: "Logistik & Pengadaan Material Proyek", type: "Full Time", location: "Banda Aceh", dept: "Leveransier" },
-    { title: "Asesor Uji Kompetensi BNSP (LSP)", type: "Kontrak", location: "Banda Aceh", dept: "Sertifikasi" },
-    { title: "Drafter / BIM Modeler 3D", type: "Full Time", location: "Jakarta (Remote Option)", dept: "Arsitektur" },
-    { title: "Ahli K3 Konstruksi (Supervisor)", type: "Full Time", location: "Site Project", dept: "K3" },
-    { title: "Admin Tender & Kontrak Proyek", type: "Full Time", location: "Banda Aceh", dept: "Administrasi" },
-    { title: "Operator Alat Berat (Excavator/Crane)", type: "Kontrak", location: "Site Project", dept: "Operasional" },
-    { title: "Quality Control Engineer (QC)", type: "Full Time", location: "Site Project", dept: "Quality" },
-    { title: "Staff Accounting & Keuangan", type: "Full Time", location: "Banda Aceh", dept: "Keuangan" },
+    { slug: "manager-proyek", title: "Manager Proyek", type: "Full Time", location: "Banda Aceh", dept: "Manajemen" },
+    { slug: "site-manager", title: "Site Manager", type: "Full Time", location: "Site Project", dept: "Operasional" },
+    { slug: "manajemen-konstruksi", title: "Manajemen Konstruksi", type: "Full Time", location: "Banda Aceh", dept: "Manajemen" },
+    { slug: "site-engineer", title: "Site Engineer", type: "Full Time", location: "Site Project", dept: "Teknik" },
+    { slug: "secretary", title: "Secretary", type: "Full Time", location: "Banda Aceh", dept: "Administrasi" },
+    { slug: "hr-development", title: "HR Development", type: "Full Time", location: "Banda Aceh", dept: "Human Resources" },
+    { slug: "quality-control", title: "Quality Control", type: "Full Time", location: "Site Project", dept: "Quality" },
+    { slug: "auditor", title: "Auditor", type: "Full Time", location: "Banda Aceh", dept: "Keuangan" },
+    { slug: "finance", title: "Finance", type: "Full Time", location: "Banda Aceh", dept: "Keuangan" },
+    { slug: "administrasi", title: "Administrasi", type: "Full Time", location: "Banda Aceh", dept: "Administrasi" },
+    { slug: "pelaksana-struktur", title: "Pelaksana Struktur", type: "Full Time", location: "Site Project", dept: "Operasional" },
+    { slug: "pelaksana-arsitektur", title: "Pelaksana Arsitektur", type: "Full Time", location: "Site Project", dept: "Arsitektur" },
+    { slug: "surveyor", title: "Surveyor", type: "Kontrak", location: "Site Project", dept: "Teknik" },
+    { slug: "me-plumbing", title: "ME & Plumbing", type: "Full Time", location: "Site Project", dept: "Teknik" },
+    { slug: "procurement", title: "Procurement", type: "Full Time", location: "Banda Aceh", dept: "Pengadaan" },
+    { slug: "logistik", title: "Logistik", type: "Full Time", location: "Banda Aceh", dept: "Leveransier" },
+    { slug: "operator", title: "Operator", type: "Kontrak", location: "Site Project", dept: "Operasional" },
+    { slug: "driver", title: "Driver", type: "Kontrak", location: "Banda Aceh", dept: "Operasional" },
   ];
 
   const benefits = [
@@ -73,7 +81,7 @@ const Karir: React.FC = () => {
           
           <div className="space-y-3 max-w-5xl mx-auto">
             {jobs.map((job, i) => (
-              <div key={i} className="bg-white border border-slate-200 rounded-xl p-5 hover:border-sky-500 hover:shadow-md transition-all flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between group">
+              <div key={i} id={job.slug} className="scroll-mt-32 bg-white border border-slate-200 rounded-xl p-5 hover:border-sky-500 hover:shadow-md transition-all flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between group">
                 <div className="flex items-start gap-4">
                   <div className="w-11 h-11 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center flex-shrink-0 group-hover:bg-sky-500 group-hover:text-white transition-colors">
                     <Briefcase className="w-5 h-5" />
