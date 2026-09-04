@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   Home,
@@ -74,6 +74,24 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
   const [perusahaanOpen, setPerusahaanOpen] = useState(false);
   const [karirOpen, setKarirOpen] = useState(false);
 
+  // Refs for dropdown containers
+  const perusahaanRef = useRef<HTMLDivElement>(null);
+  const karirRef = useRef<HTMLDivElement>(null);
+
+  // Close dropdowns when clicking outside
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (perusahaanRef.current && !perusahaanRef.current.contains(event.target as Node)) {
+        setPerusahaanOpen(false);
+      }
+      if (karirRef.current && !karirRef.current.contains(event.target as Node)) {
+        setKarirOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (!searchTerm.trim()) return;
@@ -113,12 +131,8 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
             <span>HOME</span>
           </Link>
 
-          {/* PERUSAHAAN */}
-          <div
-            className="relative"
-            onMouseEnter={() => setPerusahaanOpen(true)}
-            onMouseLeave={() => setPerusahaanOpen(false)}
-          >
+          {/* PERUSAHAAN - Click to open */}
+          <div className="relative" ref={perusahaanRef}>
             <button
               onClick={() => setPerusahaanOpen(!perusahaanOpen)}
               className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
@@ -175,12 +189,8 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
             <Truck className="w-3.5 h-3.5 text-sky-400" />
           </Link>
 
-          {/* KARIR */}
-          <div
-            className="relative"
-            onMouseEnter={() => setKarirOpen(true)}
-            onMouseLeave={() => setKarirOpen(false)}
-          >
+          {/* KARIR - Click to open */}
+          <div className="relative" ref={karirRef}>
             <button
               onClick={() => setKarirOpen(!karirOpen)}
               className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
