@@ -69,7 +69,7 @@ const News: React.FC = () => {
 
             <div className="mt-10 bg-slate-50 border border-slate-200 rounded-xl p-6 max-w-xl mx-auto">
               <p className="text-sm text-slate-600 leading-relaxed">
-                Tetap kunjungi halaman ini untuk mendapatkan informasi terbaru tentang aktivitas dan pencapaian CV Hanya Satu Kata. Subscribe通知 kami di media sosial untuk update tercepat.
+                Tetap kunjungi halaman ini untuk mendapatkan informasi terbaru tentang aktivitas dan pencapaian CV Hanya Satu Kata. Ikuti kami di media sosial untuk update tercepat.
               </p>
             </div>
           </div>
