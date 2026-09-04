@@ -8,8 +8,8 @@ export const HarumJayaFooter: React.FC = () => {
   return (
     <footer className="bg-[#0f172a] text-slate-300 border-t-4 border-sky-500 text-xs">
       <div className="container mx-auto max-w-7xl px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
           {/* Brand Col */}
           <div className="space-y-4">
             <HskLogo size="md" lightMode={true} />
@@ -54,6 +54,37 @@ export const HarumJayaFooter: React.FC = () => {
                 <span>Senin - Sabtu: 08.00 - 17.30</span>
               </div>
             </div>
+          </div>
+
+          {/* Maps Col */}
+          <div className="space-y-3">
+            <h4 className="text-sm font-bold text-sky-400 uppercase tracking-wider border-b border-slate-800 pb-2">
+              Lokasi Kami
+            </h4>
+            <a
+              href="https://maps.google.com/?q=UNIDA+Syiah+Kuala+Banda+Aceh"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block rounded-xl overflow-hidden border border-slate-700 hover:border-sky-500 transition-colors"
+            >
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3971.066665555555!2d95.3654!3d5.5678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNcKwMzQnMDAuMCJTIDk1wrAyMSczNC44IkU!5e0!3m2!1sen!2sid!4v1234567890"
+                width="100%"
+                height="140"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full"
+                title="Lokasi CV Hanya Satu Kata di Google Maps"
+              />
+              <div className="bg-slate-800 px-3 py-2 flex items-center gap-2">
+                <MapPin className="w-3.5 h-3.5 text-sky-400" />
+                <span className="text-[10px] text-sky-400 font-semibold uppercase tracking-wider">
+                  Buka di Google Maps →
+                </span>
+              </div>
+            </a>
           </div>
 
         </div>
