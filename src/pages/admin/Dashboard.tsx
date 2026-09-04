@@ -12,7 +12,8 @@ import {
   Eye,
   Calendar,
   ArrowUpRight,
-  ArrowDownRight
+  ArrowDownRight,
+  Home
 } from "lucide-react";
 
 const stats = [

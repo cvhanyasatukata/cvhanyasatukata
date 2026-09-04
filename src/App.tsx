@@ -9,6 +9,7 @@ import NotFound from "./pages/NotFound";
 import AdminLogin from "./pages/admin/Login";
 import AdminDashboard from "./pages/admin/Dashboard";
 import AdminProyek from "./pages/admin/AdminProyek";
+import PanelAdmin from "./pages/PanelAdmin";
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
         <Route path="/news" element={<News />} />
 
         {/* Admin Pages */}
+        <Route path="/panel-admin" element={<PanelAdmin />} />
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/admin/dashboard" element={<AdminDashboard />} />
         <Route path="/admin/proyek" element={<AdminProyek />} />
