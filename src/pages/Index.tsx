@@ -6,9 +6,7 @@ import { HarumJayaHeader } from "@/components/landing/HarumJayaHeader";
 import { HarumJayaNavbar } from "@/components/landing/HarumJayaNavbar";
 import { HskSidebar } from "@/components/landing/HskSidebar";
 import { HarumJayaHero } from "@/components/landing/HarumJayaHero";
-import { HarumJayaServices } from "@/components/landing/HarumJayaServices";
 import { HarumJayaAbout } from "@/components/landing/HarumJayaAbout";
-import { HarumJayaProjects } from "@/components/landing/HarumJayaProjects";
 import { HarumJayaCareerNews } from "@/components/landing/HarumJayaCareerNews";
 import { HarumJayaRegistrationModal } from "@/components/landing/HarumJayaRegistrationModal";
 import { HarumJayaFooter } from "@/components/landing/HarumJayaFooter";
@@ -53,8 +51,6 @@ const Index: React.FC = () => {
       <main className="flex-1">
         <HarumJayaHero onOpenRegister={handleOpenRegister} />
         <HarumJayaAbout onOpenRegister={handleOpenRegister} />
-        <HarumJayaProjects />
-        <HarumJayaServices onOpenRegister={handleOpenRegister} />
         <HarumJayaCareerNews onOpenRegister={handleOpenRegister} />
 
         {/* Maps Section */}
