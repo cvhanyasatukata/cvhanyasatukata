@@ -209,10 +209,6 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
                   : "opacity-0 -translate-y-2 invisible pointer-events-none"
               }`}
             >
-              <div className="px-4 py-2 mb-2 border-b border-slate-800">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-sky-400">18 Posisi Lowongan</p>
-                <p className="text-[10px] text-slate-400 mt-0.5">Klik posisi untuk melihat detail</p>
-              </div>
               <div className="space-y-0.5 px-2 max-h-[320px] overflow-y-auto">
                 {karirJobs.map((job) => {
                   const Icon = job.icon;
@@ -227,11 +223,6 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
                     </button>
                   );
                 })}
-              </div>
-              <div className="px-4 pt-2 mt-1 border-t border-slate-800">
-                <Link to="/karir" onClick={() => setKarirOpen(false)} className="text-[11px] text-sky-400 hover:underline font-bold uppercase tracking-wider flex items-center gap-1">
-                  Lihat Semua Posisi →
-                </Link>
               </div>
             </div>
           </div>
