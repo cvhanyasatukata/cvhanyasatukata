@@ -1,14 +1,26 @@
 "use client";
 
 import React from "react";
-import { Mail, MapPin, ChevronRight, Clock } from "lucide-react";
+import { Mail, MapPin, Clock, Instagram, Facebook, Linkedin, Youtube, Music2 } from "lucide-react";
 import { HskLogo } from "./HskLogo";
+
+// TikTok Icon (karena belum ada di lucide-react)
+const TikTokIcon: React.FC<{ className?: string }> = ({ className }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className={className}
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.45a8.16 8.16 0 0 0 4.77 1.52V6.69a4.85 4.85 0 0 1-1.84-0z" />
+  </svg>
+);
 
 export const HarumJayaFooter: React.FC = () => {
   return (
     <footer className="bg-[#0f172a] text-slate-300 border-t-4 border-sky-500 text-xs">
       <div className="container mx-auto max-w-7xl px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
 
           {/* Brand Col */}
           <div className="space-y-4">
@@ -16,6 +28,60 @@ export const HarumJayaFooter: React.FC = () => {
             <p className="text-slate-400 text-xs leading-relaxed pt-1">
               Perusahaan General Contractor &amp; Leveransier Suplai Material dan Alat Berat terpercaya di Indonesia.
             </p>
+
+            {/* Social Media */}
+            <div className="pt-2">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-sky-400 mb-2.5">
+                Ikuti Kami
+              </p>
+              <div className="flex items-center gap-2">
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-gradient-to-br hover:from-pink-500 hover:via-red-500 hover:to-yellow-500 text-slate-300 hover:text-white flex items-center justify-center transition-all border border-slate-700 hover:border-transparent"
+                >
+                  <Instagram className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://tiktok.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="TikTok"
+                  className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-black text-slate-300 hover:text-white flex items-center justify-center transition-all border border-slate-700 hover:border-sky-400"
+                >
+                  <TikTokIcon className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://facebook.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-blue-600 text-slate-300 hover:text-white flex items-center justify-center transition-all border border-slate-700 hover:border-transparent"
+                >
+                  <Facebook className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-blue-700 text-slate-300 hover:text-white flex items-center justify-center transition-all border border-slate-700 hover:border-transparent"
+                >
+                  <Linkedin className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://youtube.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="YouTube"
+                  className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-red-600 text-slate-300 hover:text-white flex items-center justify-center transition-all border border-slate-700 hover:border-transparent"
+                >
+                  <Youtube className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
           </div>
 
           {/* Training / BNSP */}
@@ -90,7 +156,7 @@ export const HarumJayaFooter: React.FC = () => {
         </div>
 
         <div className="mt-10 pt-6 border-t border-slate-800 text-center text-slate-500 text-[11px] flex flex-col sm:flex-row justify-between items-center gap-2">
-          <p>© {new Date().getFullYear()} CV HANYA SATU KATA (Contractor &amp; Leveransier). All Rights Reserved.</p>
+          <p>© {new Date().getFullYear()} CV HANYA SATU KATA. All Rights Reserved.</p>
           <p className="text-sky-400 font-medium">Banda Aceh, Aceh - Kode Pos 23236</p>
         </div>
       </div>
