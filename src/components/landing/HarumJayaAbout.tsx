@@ -58,22 +58,22 @@ export const HarumJayaAbout: React.FC<AboutProps> = ({ onOpenRegister }) => {
             </div>
 
             <div className="pt-4 flex flex-wrap gap-3">
-                          <a href="#layanan">
-                            <Button
-                              className="bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs uppercase px-6 h-10 shadow-md shadow-sky-600/20"
-                            >
-                              Lihat Layanan
-                            </Button>
-                          </a>
-                          <a href="#proyek">
-                            <Button
-                              variant="outline"
-                              className="border-slate-300 text-slate-800 hover:bg-slate-100 font-bold text-xs uppercase px-6 h-10"
-                            >
-                              Lihat Proyek
-                            </Button>
-                          </a>
-                        </div>
+              <a href="/pelayanan">
+                <Button
+                  className="bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs uppercase px-6 h-10 shadow-md shadow-sky-600/20"
+                >
+                  Lihat Layanan
+                </Button>
+              </a>
+              <a href="/proyek">
+                <Button
+                  variant="outline"
+                  className="border-slate-300 text-slate-800 hover:bg-slate-100 font-bold text-xs uppercase px-6 h-10"
+                >
+                  Lihat Proyek
+                </Button>
+              </a>
+            </div>
 
           </div>
 
