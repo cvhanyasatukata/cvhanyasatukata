@@ -3,30 +3,22 @@
 import React from "react";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
-import { Briefcase, MapPin, Clock, ArrowRight, Heart, GraduationCap, Users, Trophy, DollarSign, Shield } from "lucide-react";
+import { Briefcase, MapPin, Clock, Heart, GraduationCap, Users, Trophy, DollarSign, Shield, CheckCircle2, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useDataStore, defaultJobs } from "@/lib/dataStore";
 
 const Karir: React.FC = () => {
-  const jobs = [
-    { slug: "manager-proyek", title: "Manager Proyek", type: "Full Time", location: "Banda Aceh", dept: "Manajemen" },
-    { slug: "site-manager", title: "Site Manager", type: "Full Time", location: "Site Project", dept: "Operasional" },
-    { slug: "manajemen-konstruksi", title: "Manajemen Konstruksi", type: "Full Time", location: "Banda Aceh", dept: "Manajemen" },
-    { slug: "site-engineer", title: "Site Engineer", type: "Full Time", location: "Site Project", dept: "Teknik" },
-    { slug: "secretary", title: "Secretary", type: "Full Time", location: "Banda Aceh", dept: "Administrasi" },
-    { slug: "hr-development", title: "HR Development", type: "Full Time", location: "Banda Aceh", dept: "Human Resources" },
-    { slug: "quality-control", title: "Quality Control", type: "Full Time", location: "Site Project", dept: "Quality" },
-    { slug: "auditor", title: "Auditor", type: "Full Time", location: "Banda Aceh", dept: "Keuangan" },
-    { slug: "finance", title: "Finance", type: "Full Time", location: "Banda Aceh", dept: "Keuangan" },
-    { slug: "administrasi", title: "Administrasi", type: "Full Time", location: "Banda Aceh", dept: "Administrasi" },
-    { slug: "pelaksana-struktur", title: "Pelaksana Struktur", type: "Full Time", location: "Site Project", dept: "Operasional" },
-    { slug: "pelaksana-arsitektur", title: "Pelaksana Arsitektur", type: "Full Time", location: "Site Project", dept: "Arsitektur" },
-    { slug: "surveyor", title: "Surveyor", type: "Kontrak", location: "Site Project", dept: "Teknik" },
-    { slug: "me-plumbing", title: "ME & Plumbing", type: "Full Time", location: "Site Project", dept: "Teknik" },
-    { slug: "procurement", title: "Procurement", type: "Full Time", location: "Banda Aceh", dept: "Pengadaan" },
-    { slug: "logistik", title: "Logistik", type: "Full Time", location: "Banda Aceh", dept: "Leveransier" },
-    { slug: "operator", title: "Operator", type: "Kontrak", location: "Site Project", dept: "Operasional" },
-    { slug: "driver", title: "Driver", type: "Kontrak", location: "Banda Aceh", dept: "Operasional" },
-  ];
+  const [jobs] = useDataStore(() => {
+    if (typeof window === "undefined") return defaultJobs;
+    try {
+      const raw = localStorage.getItem("hsk_admin_jobs");
+      if (raw) return JSON.parse(raw);
+    } catch {}
+    return defaultJobs;
+  }, ["hsk_admin_jobs"]);
+
+  const availableJobs = jobs.filter((j) => j.available);
+  const comingSoonJobs = jobs.filter((j) => !j.available);
 
   const benefits = [
     { icon: DollarSign, title: "Gaji Kompetitif", desc: "Take home pay di atas rata-rata industri dengan evaluasi kinerja berkala." },
@@ -70,19 +62,53 @@ const Karir: React.FC = () => {
         </div>
       </section>
 
-      {/* Lowongan - Belum Tersedia */}
-      <section className="py-16 sm:py-20 bg-white">
+      {/* Posisi Tersedia */}
+      {availableJobs.length > 0 && (
+        <section className="py-16 sm:py-20 bg-white">
+          <div className="container mx-auto max-w-7xl px-4">
+            <div className="text-center max-w-3xl mx-auto mb-12">
+              <span className="text-emerald-600 font-bold text-xs uppercase tracking-widest bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">DIBUKA</span>
+              <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">Posisi yang Sedang Dibuka</h2>
+              <div className="w-16 h-1 bg-emerald-500 mx-auto mt-3 rounded-full" />
+            </div>
+            <div className="space-y-3 max-w-5xl mx-auto">
+              {availableJobs.map((job) => (
+                <div key={job.id} id={job.slug} className="scroll-mt-32 bg-white border-2 border-emerald-200 rounded-xl p-5 hover:border-emerald-500 hover:shadow-lg transition-all flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between">
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0">
+                      <Briefcase className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="font-sans font-bold text-base text-slate-900">{job.title}</h3>
+                      <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-slate-600">
+                        <span className="flex items-center gap-1"><MapPin className="w-3.5 h-3.5" /> {job.location}</span>
+                        <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {job.type}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <Button className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider">
+                    Lamar Sekarang <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+                  </Button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Posisi Coming Soon */}
+      <section className="py-16 sm:py-20 bg-slate-50 border-t border-slate-200">
         <div className="container mx-auto max-w-7xl px-4">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="text-slate-500 font-bold text-xs uppercase tracking-widest bg-slate-100 border border-slate-300 px-3 py-1 rounded-full">LOWONGAN</span>
-            <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">Daftar Posisi yang Dibutuhkan</h2>
-            <p className="text-slate-500 text-sm mt-2">*Posisi di bawah ini belum dibuka, namun Anda bisa mengirim lamaran umum</p>
+            <span className="text-slate-500 font-bold text-xs uppercase tracking-widest bg-slate-100 border border-slate-300 px-3 py-1 rounded-full">SEGERA</span>
+            <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">Posisi yang Akan Datang</h2>
+            <p className="text-slate-500 text-sm mt-2">Posisi berikut sedang kami persiapkan. Kirim lamaran umum Anda untuk dipertimbangkan.</p>
             <div className="w-16 h-1 bg-slate-300 mx-auto mt-3 rounded-full" />
           </div>
           
           <div className="space-y-3 max-w-5xl mx-auto">
-            {jobs.map((job, i) => (
-              <div key={i} id={job.slug} className="scroll-mt-32 bg-white border border-slate-200 rounded-xl p-5 transition-all flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between opacity-70">
+            {comingSoonJobs.map((job) => (
+              <div key={job.id} id={job.slug} className="scroll-mt-32 bg-white border border-slate-200 rounded-xl p-5 transition-all flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between opacity-70">
                 <div className="flex items-start gap-4">
                   <div className="w-11 h-11 rounded-lg bg-slate-100 text-slate-400 flex items-center justify-center flex-shrink-0">
                     <Briefcase className="w-5 h-5" />
@@ -90,26 +116,23 @@ const Karir: React.FC = () => {
                   <div>
                     <h3 className="font-sans font-bold text-base text-slate-500">{job.title}</h3>
                     <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-slate-400">
-                      <span className="flex items-center gap-1"><Briefcase className="w-3.5 h-3.5" /> {job.dept}</span>
                       <span className="flex items-center gap-1"><MapPin className="w-3.5 h-3.5" /> {job.location}</span>
                       <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {job.type}</span>
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-3">
-                  <span className="bg-amber-100 text-amber-700 border border-amber-200 text-[10px] font-bold uppercase px-3 py-1.5 rounded-full">
-                    Belum Tersedia
-                  </span>
-                </div>
+                <span className="bg-amber-100 text-amber-700 border border-amber-200 text-[10px] font-bold uppercase px-3 py-1.5 rounded-full">
+                  Belum Tersedia
+                </span>
               </div>
             ))}
           </div>
 
           <div className="mt-14 bg-slate-900 rounded-2xl p-6 sm:p-10 text-center max-w-3xl mx-auto text-white shadow-xl border border-slate-700">
-            <h3 className="text-xl sm:text-2xl font-sans font-black">Belum Tersedia</h3>
-            <p className="text-slate-300 text-sm mt-2">Mohon maaf, saat ini belum ada posisi lowongan yang dibuka. Silakan kembali lagi di lain waktu untuk melihat update lowongan terbaru.</p>
-            <Button disabled className="mt-5 bg-slate-700 text-slate-400 font-bold text-xs uppercase px-6 h-11 cursor-not-allowed opacity-70">
-              Lamaran Belum Dibuka
+            <h3 className="text-xl sm:text-2xl font-sans font-black">Belum Ada Posisi yang Cocok?</h3>
+            <p className="text-slate-300 text-sm mt-2">Kirimkan CV dan surat lamaran Anda. Tim HR kami akan mempertimbangkannya untuk posisi yang relevan di masa depan.</p>
+            <Button asChild className="mt-5 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs uppercase px-6 h-11">
+              <a href="mailto:hr@cvhanyasatukata.co.id">Kirim Lamaran Umum</a>
             </Button>
           </div>
         </div>

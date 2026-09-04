@@ -61,14 +61,10 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
     {
       title: "Manajemen Data",
       items: [
-        { path: "/admin/users", label: "Pengguna", icon: UserCog },
         { path: "/admin/proyek", label: "Data Proyek", icon: FolderKanban },
         { path: "/admin/pelayanan", label: "Data Pelayanan", icon: Truck },
         { path: "/admin/karir", label: "Lowongan Kerja", icon: Briefcase },
         { path: "/admin/news", label: "Berita", icon: Newspaper },
-        { path: "/admin/galeri", label: "Galeri", icon: Image },
-        { path: "/admin/pendaftaran", label: "Pendaftaran", icon: FileText, badge: 3 },
-        { path: "/admin/pesan", label: "Pesan Masuk", icon: MessageSquare, badge: 5 },
       ],
     },
   ];
