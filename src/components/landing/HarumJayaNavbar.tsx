@@ -24,7 +24,6 @@ import {
   FileText,
   UserCog,
   ShieldCheck,
-  Calculator,
   Wallet,
   ClipboardCheck,
   Hammer,
@@ -32,7 +31,7 @@ import {
   Wrench,
   ShoppingCart,
   Package,
-  TruckIcon,
+  Truck as TruckIcon,
   Car
 } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
