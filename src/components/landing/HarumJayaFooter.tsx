@@ -45,7 +45,7 @@ export const HarumJayaFooter: React.FC = () => {
                   <Instagram className="w-4 h-4" />
                 </a>
                 <a
-                  href="https://tiktok.com/@cvhanyasatukata"
+                  href="https://tiktok.com/@cv.hanyasatukata"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="TikTok CV Hanya Satu Kata"
