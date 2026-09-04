@@ -11,18 +11,12 @@ const Proyek: React.FC = () => {
   const [search, setSearch] = useState("");
 
   const projects = [
-    { title: "Pembangunan Gedung Perkantoran 10 Lantai", category: "Kontraktor", location: "Jakarta Pusat", year: "2025", status: "Selesai", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80" },
-    { title: "Suplai Material Agregat Proyek Tol Trans Sumatera", category: "Leveransier", location: "Lampung", year: "2024", status: "Selesai", image: "https://images.unsplash.com/photo-1545558014-8692077e9b5c?auto=format&fit=crop&w=700&q=80" },
-    { title: "Pusat Uji Kompetensi & Sertifikasi BNSP", category: "Sertifikasi", location: "Banda Aceh", year: "2025", status: "Selesai", image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80" },
-    { title: "Pengadaan Crane 100 Ton Tambang Batu Bara", category: "Leveransier", location: "Kalimantan Selatan", year: "2024", status: "Selesai", image: "https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=700&q=80" },
-    { title: "Pembangunan Rumah Sakit Tipe B Regional", category: "Kontraktor", location: "Semarang", year: "2025", status: "Berlangsung", image: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=700&q=80" },
-    { title: "Renovasi Kawasan Pabrik & Gudang Industri", category: "Kontraktor", location: "Banten", year: "2023", status: "Selesai", image: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=700&q=80" },
-    { title: "Pembangunan Mall & Pusat Perbelanjaan", category: "Kontraktor", location: "Medan", year: "2024", status: "Selesai", image: "https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=700&q=80" },
-    { title: "Jembatan Penyeberangan di Jalur Nasional", category: "Kontraktor", location: "Aceh Besar", year: "2025", status: "Berlangsung", image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80" },
-    { title: "Suplai Besi Beton Apartemen 30 Lantai", category: "Leveransier", location: "Surabaya", year: "2025", status: "Berlangsung", image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80" },
-    { title: "Pelatihan & Uji K3 Konstruksi Batch II", category: "Sertifikasi", location: "Jakarta", year: "2025", status: "Selesai", image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=700&q=80" },
-    { title: "Desain & Pembangunan Guest House Modern", category: "Arsitektur", location: "Banda Aceh", year: "2024", status: "Selesai", image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80" },
-    { title: "Pengadaan Excavator & Dump Truck Proyek", category: "Leveransier", location: "Sumatera Utara", year: "2024", status: "Selesai", image: "https://images.unsplash.com/photo-1565791444011-69c2505d5477?auto=format&fit=crop&w=700&q=80" },
+    { title: "Revitasi SD Negeri 1 Calang", category: "Kontraktor", location: "Calang", year: "2024", status: "Selesai", image: "https://images.unsplash.com/photo-1580587771525-71b0e5ad3f1d?auto=format&fit=crop&w=700&q=80" },
+    { title: "Revitasi SD Negeri 2 Calang", category: "Kontraktor", location: "Calang", year: "2024", status: "Selesai", image: "https://images.unsplash.com/photo-1580587771525-71b0e5ad3f1d?auto=format&fit=crop&w=700&q=80" },
+    { title: "Pembangunan Gedung Rektorat (ISBI)", category: "Kontraktor", location: "Banda Aceh", year: "2023", status: "Selesai", image: "https://images.unsplash.com/photo-1565791444011-69c2505d5477?auto=format&fit=crop&w=700&q=80" },
+    { title: "Pembangunan Prasarana Pertanian", category: "Kontraktor", location: "Aceh", year: "2023", status: "Selesai", image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80" },
+    { title: "Pembangunan Gedung Balai Nikah dan Manasik Haji KUA Kec.Tadu Raya Kabupaten Nagan Raya Tahun Anggaran 2020", category: "Kontraktor", location: "Tadu Raya, Nagan Raya", year: "2020", status: "Selesai", image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80" },
+    { title: "Pembangunan Rumah Susun Ponpes Mu'jizatul Qur'an Al - Hasanie Asy - Syafi'ie", category: "Kontraktor", location: "Banda Aceh", year: "2022", status: "Selesai", image: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=700&q=80" },
   ];
 
   const categories = ["Semua", "Kontraktor", "Leveransier", "Sertifikasi", "Konstruksi", "Arsitektur"];
@@ -73,10 +67,10 @@ const Proyek: React.FC = () => {
           {/* Stats Summary */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10 max-w-3xl">
             {[
-              { label: "Total Proyek", value: "150+", color: "text-sky-600" },
-              { label: "Kontraktor", value: "85+", color: "text-sky-600" },
-              { label: "Leveransier", value: "40+", color: "text-sky-600" },
-              { label: "Sertifikasi", value: "25+", color: "text-sky-600" },
+              { label: "Total Proyek", value: "6", color: "text-sky-600" },
+              { label: "Kontraktor", value: "6", color: "text-sky-600" },
+              { label: "Leveransier", value: "0", color: "text-sky-600" },
+              { label: "Sertifikasi", value: "0", color: "text-sky-600" },
             ].map((stat, i) => (
               <div key={i} className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
                 <p className={`text-2xl font-black ${stat.color}`}>{stat.value}</p>
