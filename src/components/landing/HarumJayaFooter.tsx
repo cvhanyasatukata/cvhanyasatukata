@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Mail, MapPin, Clock, Instagram, Facebook, Linkedin, Youtube, Music2 } from "lucide-react";
+import { Mail, MapPin, Clock, Instagram } from "lucide-react";
 import { HskLogo } from "./HskLogo";
 
 // TikTok Icon (karena belum ada di lucide-react)
@@ -52,33 +52,6 @@ export const HarumJayaFooter: React.FC = () => {
                   className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-black text-slate-300 hover:text-white flex items-center justify-center transition-all border border-slate-700 hover:border-sky-400"
                 >
                   <TikTokIcon className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://facebook.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Facebook"
-                  className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-blue-600 text-slate-300 hover:text-white flex items-center justify-center transition-all border border-slate-700 hover:border-transparent"
-                >
-                  <Facebook className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-blue-700 text-slate-300 hover:text-white flex items-center justify-center transition-all border border-slate-700 hover:border-transparent"
-                >
-                  <Linkedin className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://youtube.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="YouTube"
-                  className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-red-600 text-slate-300 hover:text-white flex items-center justify-center transition-all border border-slate-700 hover:border-transparent"
-                >
-                  <Youtube className="w-4 h-4" />
                 </a>
               </div>
             </div>
