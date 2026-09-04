@@ -70,34 +70,47 @@ const Karir: React.FC = () => {
         </div>
       </section>
 
-      {/* Lowongan - Coming Soon */}
+      {/* Lowongan - Belum Tersedia */}
       <section className="py-16 sm:py-20 bg-white">
         <div className="container mx-auto max-w-7xl px-4">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">POSISI TERSEDIA</span>
-            <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">Lowongan Kerja yang Sedang Dibuka</h2>
-            <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
+            <span className="text-slate-500 font-bold text-xs uppercase tracking-widest bg-slate-100 border border-slate-300 px-3 py-1 rounded-full">LOWONGAN</span>
+            <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">Daftar Posisi yang Dibutuhkan</h2>
+            <p className="text-slate-500 text-sm mt-2">*Posisi di bawah ini belum dibuka, namun Anda bisa mengirim lamaran umum</p>
+            <div className="w-16 h-1 bg-slate-300 mx-auto mt-3 rounded-full" />
           </div>
           
-          {/* Pesan Belum Tersedia */}
-          <div className="max-w-2xl mx-auto text-center bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-10 sm:p-14">
-            <div className="w-16 h-16 mx-auto rounded-full bg-sky-50 text-sky-600 flex items-center justify-center mb-5 border border-sky-200">
-              <Briefcase className="w-8 h-8" />
-            </div>
-            <h3 className="text-xl sm:text-2xl font-sans font-black text-slate-900">
-              Belum Ada Posisi Lowongan Saat Ini
-            </h3>
-            <p className="text-slate-600 text-sm mt-3 leading-relaxed max-w-md mx-auto">
-              Saat ini belum ada posisi yang dibutuhkan. Namun kami selalu terbuka untuk menerima talenta terbaik yang ingin bergabung.
-            </p>
-            <div className="mt-6">
-              <Button className="bg-slate-900 hover:bg-sky-600 text-sky-400 hover:text-white font-bold text-xs uppercase px-6 h-11">
-                Kirim Lamaran Umum <ArrowRight className="w-4 h-4 ml-2" />
-              </Button>
-            </div>
-            <p className="text-[11px] text-slate-500 mt-4 italic">
-              *Tim HRD kami akan menghubungi Anda ketika ada posisi yang sesuai dengan kualifikasi.
-            </p>
+          <div className="space-y-3 max-w-5xl mx-auto">
+            {jobs.map((job, i) => (
+              <div key={i} id={job.slug} className="scroll-mt-32 bg-white border border-slate-200 rounded-xl p-5 transition-all flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between opacity-70">
+                <div className="flex items-start gap-4">
+                  <div className="w-11 h-11 rounded-lg bg-slate-100 text-slate-400 flex items-center justify-center flex-shrink-0">
+                    <Briefcase className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-sans font-bold text-base text-slate-500">{job.title}</h3>
+                    <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-slate-400">
+                      <span className="flex items-center gap-1"><Briefcase className="w-3.5 h-3.5" /> {job.dept}</span>
+                      <span className="flex items-center gap-1"><MapPin className="w-3.5 h-3.5" /> {job.location}</span>
+                      <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {job.type}</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="bg-amber-100 text-amber-700 border border-amber-200 text-[10px] font-bold uppercase px-3 py-1.5 rounded-full">
+                    Belum Tersedia
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-14 bg-slate-900 rounded-2xl p-6 sm:p-10 text-center max-w-3xl mx-auto text-white shadow-xl border border-slate-700">
+            <h3 className="text-xl sm:text-2xl font-sans font-black">Tidak Menemukan Posisi yang Cocok?</h3>
+            <p className="text-slate-300 text-sm mt-2">Kirimkan CV dan portofolio Anda. Kami akan menghubungi ketika ada posisi yang sesuai.</p>
+            <Button className="mt-5 bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs uppercase px-6 h-11">
+              Kirim Lamaran Umum <ArrowRight className="w-4 h-4 ml-2" />
+            </Button>
           </div>
         </div>
       </section>
