@@ -195,18 +195,16 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
             <Users className="w-3.5 h-3.5 text-sky-400" />
           </Link>
 
-          {/* NEWS */}
-          <div className="relative group">
-            <Link to="/news" className="flex items-center gap-1.5 px-3 py-3 text-slate-200 hover:text-sky-400 transition-colors uppercase">
-              <span>NEWS</span>
-              <Newspaper className="w-3.5 h-3.5 text-sky-400" />
-              <ChevronDown className="w-3 h-3 text-slate-400 group-hover:rotate-180 transition-transform" />
-            </Link>
-            <div className="absolute left-0 top-full hidden group-hover:block bg-[#0f172a] text-slate-200 w-44 shadow-2xl py-2 border-t-2 border-sky-500 rounded-b">
-              <Link to="/news" className="block px-4 py-2 hover:bg-slate-800 hover:text-sky-400 text-xs">Berita &amp; Update</Link>
-              <Link to="/news" className="block px-4 py-2 hover:bg-slate-800 hover:text-sky-400 text-xs">Agenda &amp; Event</Link>
-            </div>
-          </div>
+          {/* NEWS - Direct Link */}
+          <Link
+            to="/news"
+            className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
+              isActive("/news") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
+            }`}
+          >
+            <span>NEWS</span>
+            <Newspaper className="w-3.5 h-3.5 text-sky-400" />
+          </Link>
 
         </div>
 
