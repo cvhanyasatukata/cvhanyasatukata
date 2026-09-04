@@ -70,7 +70,7 @@ const Karir: React.FC = () => {
         </div>
       </section>
 
-      {/* Lowongan */}
+      {/* Lowongan - Coming Soon */}
       <section className="py-16 sm:py-20 bg-white">
         <div className="container mx-auto max-w-7xl px-4">
           <div className="text-center max-w-3xl mx-auto mb-12">
@@ -79,37 +79,25 @@ const Karir: React.FC = () => {
             <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
           </div>
           
-          <div className="space-y-3 max-w-5xl mx-auto">
-            {jobs.map((job, i) => (
-              <div key={i} id={job.slug} className="scroll-mt-32 bg-white border border-slate-200 rounded-xl p-5 hover:border-sky-500 hover:shadow-md transition-all flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between group">
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center flex-shrink-0 group-hover:bg-sky-500 group-hover:text-white transition-colors">
-                    <Briefcase className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-sans font-bold text-base text-slate-900 group-hover:text-sky-600 transition-colors">{job.title}</h3>
-                    <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-slate-600">
-                      <span className="flex items-center gap-1"><Briefcase className="w-3.5 h-3.5 text-sky-600" /> {job.dept}</span>
-                      <span className="flex items-center gap-1"><MapPin className="w-3.5 h-3.5 text-sky-600" /> {job.location}</span>
-                      <span className={`flex items-center gap-1 ${job.type === "Kontrak" ? "text-amber-600" : "text-emerald-600"}`}>
-                        <Clock className="w-3.5 h-3.5" /> {job.type}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <Button size="sm" className="bg-slate-900 hover:bg-sky-600 text-sky-400 hover:text-white text-xs font-bold uppercase w-full sm:w-auto flex-shrink-0">
-                  Lamar Sekarang <ArrowRight className="w-3.5 h-3.5 ml-1" />
-                </Button>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-14 bg-slate-900 rounded-2xl p-6 sm:p-10 text-center max-w-3xl mx-auto text-white shadow-xl border border-slate-700">
-            <h3 className="text-xl sm:text-2xl font-sans font-black">Tidak Menemukan Posisi yang Cocok?</h3>
-            <p className="text-slate-300 text-sm mt-2">Kirimkan CV dan portofolio Anda. Kami akan menghubungi ketika ada posisi yang sesuai.</p>
-            <Button className="mt-5 bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs uppercase px-6 h-11">
-              Kirim Lamaran Umum <ArrowRight className="w-4 h-4 ml-2" />
-            </Button>
+          {/* Pesan Belum Tersedia */}
+          <div className="max-w-2xl mx-auto text-center bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-10 sm:p-14">
+            <div className="w-16 h-16 mx-auto rounded-full bg-sky-50 text-sky-600 flex items-center justify-center mb-5 border border-sky-200">
+              <Briefcase className="w-8 h-8" />
+            </div>
+            <h3 className="text-xl sm:text-2xl font-sans font-black text-slate-900">
+              Belum Ada Posisi Lowongan Saat Ini
+            </h3>
+            <p className="text-slate-600 text-sm mt-3 leading-relaxed max-w-md mx-auto">
+              Saat ini belum ada posisi yang dibutuhkan. Namun kami selalu terbuka untuk menerima talenta terbaik yang ingin bergabung.
+            </p>
+            <div className="mt-6">
+              <Button className="bg-slate-900 hover:bg-sky-600 text-sky-400 hover:text-white font-bold text-xs uppercase px-6 h-11">
+                Kirim Lamaran Umum <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </div>
+            <p className="text-[11px] text-slate-500 mt-4 italic">
+              *Tim HRD kami akan menghubungi Anda ketika ada posisi yang sesuai dengan kualifikasi.
+            </p>
           </div>
         </div>
       </section>
