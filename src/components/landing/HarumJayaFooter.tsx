@@ -18,31 +18,16 @@ export const HarumJayaFooter: React.FC = () => {
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div className="space-y-3">
-            <h4 className="text-sm font-bold text-sky-400 uppercase tracking-wider border-b border-slate-800 pb-2">
-              Menu Utama
-            </h4>
-            <ul className="space-y-1.5 text-slate-300">
-              <li><a href="/perusahaan?view=profil" className="hover:text-sky-400 flex items-center gap-1"><ChevronRight className="w-3 h-3 text-sky-500" /> Profil Perusahaan</a></li>
-              <li><a href="#proyek" className="hover:text-sky-400 flex items-center gap-1"><ChevronRight className="w-3 h-3 text-sky-500" /> Portofolio Kontraktor</a></li>
-              <li><a href="#layanan" className="hover:text-sky-400 flex items-center gap-1"><ChevronRight className="w-3 h-3 text-sky-500" /> Pasokan Leveransier</a></li>
-              <li><a href="/pelayanan" className="hover:text-sky-400 flex items-center gap-1"><ChevronRight className="w-3 h-3 text-sky-500" /> Layanan &amp; Pelayanan</a></li>
-              <li><a href="#tentang" className="hover:text-sky-400 flex items-center gap-1"><ChevronRight className="w-3 h-3 text-sky-500" /> Legalitas &amp; Izin Usaha</a></li>
-            </ul>
-          </div>
-
           {/* Training / BNSP */}
           <div className="space-y-3">
             <h4 className="text-sm font-bold text-sky-400 uppercase tracking-wider border-b border-slate-800 pb-2">
               Layanan Utama
             </h4>
             <ul className="space-y-1.5 text-slate-400">
-              <li>• General Contractor Bangunan Gedung</li>
-                            <li>• Leveransier Material Agregat &amp; Baja</li>
-                            <li>• Pengadaan &amp; Rental Alat Berat</li>
-                            <li>• Konsultan K3 &amp; Pengawas Proyek</li>
-                            <li>• Arsitektur &amp; Desain Bangunan</li>
+              <li>• Kontraktor Gedung</li>
+              <li>• Pekerjaan Sipil</li>
+              <li>• Rancang dan Bangun</li>
+              <li>• Program Magang</li>
             </ul>
           </div>
 
