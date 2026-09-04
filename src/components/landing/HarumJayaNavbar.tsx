@@ -16,7 +16,24 @@ import {
   Trophy,
   Lightbulb,
   Eye,
-  Star
+  Briefcase,
+  HardHat,
+  Building2,
+  Cog,
+  ClipboardList,
+  FileText,
+  UserCog,
+  ShieldCheck,
+  Calculator,
+  Wallet,
+  ClipboardCheck,
+  Hammer,
+  Ruler,
+  Wrench,
+  ShoppingCart,
+  Package,
+  TruckIcon,
+  Car
 } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
 
@@ -25,11 +42,33 @@ interface NavbarProps {
   onOpenSidebar?: () => void;
 }
 
+const karirJobs: Array<{ name: string; slug: string; icon: React.ElementType }> = [
+  { name: "Manager Proyek", slug: "manager-proyek", icon: Briefcase },
+  { name: "Site Manager", slug: "site-manager", icon: HardHat },
+  { name: "Manajemen Konstruksi", slug: "manajemen-konstruksi", icon: Building2 },
+  { name: "Site Engineer", slug: "site-engineer", icon: Cog },
+  { name: "Secretary", slug: "secretary", icon: FileText },
+  { name: "HR Development", slug: "hr-development", icon: UserCog },
+  { name: "Quality Control", slug: "quality-control", icon: ShieldCheck },
+  { name: "Auditor", slug: "auditor", icon: ClipboardCheck },
+  { name: "Finance", slug: "finance", icon: Wallet },
+  { name: "Administrasi", slug: "administrasi", icon: ClipboardList },
+  { name: "Pelaksana Struktur", slug: "pelaksana-struktur", icon: Hammer },
+  { name: "Pelaksana Arsitektur", slug: "pelaksana-arsitektur", icon: Building2 },
+  { name: "Surveyor", slug: "surveyor", icon: Ruler },
+  { name: "ME & Plumbing", slug: "me-plumbing", icon: Wrench },
+  { name: "Procurement", slug: "procurement", icon: ShoppingCart },
+  { name: "Logistik", slug: "logistik", icon: Package },
+  { name: "Operator", slug: "operator", icon: TruckIcon },
+  { name: "Driver", slug: "driver", icon: Car },
+];
+
 export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenSidebar }) => {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [perusahaanOpen, setPerusahaanOpen] = useState(false);
+  const [karirOpen, setKarirOpen] = useState(false);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,9 +80,14 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
   const handleDropdownNav = (hash: string, view?: string) => {
     setPerusahaanOpen(false);
     setMobileMenuOpen(false);
-    // Navigate to perusahaan page with optional view mode + hash
     const query = view ? `?view=${view}` : "";
     window.location.href = `/perusahaan${query}${hash}`;
+  };
+
+  const handleKarirNav = (slug: string) => {
+    setKarirOpen(false);
+    setMobileMenuOpen(false);
+    window.location.href = `/karir#${slug}`;
   };
 
   const isActive = (path: string) => location.pathname === path;
@@ -82,7 +126,6 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
               <ChevronDown className={`w-3 h-3 text-slate-400 transition-transform duration-200 ${perusahaanOpen ? "rotate-180" : ""}`} />
             </button>
 
-            {/* Dropdown Submenu */}
             <div 
               className={`absolute left-0 top-full bg-[#0f172a] text-slate-200 w-64 shadow-2xl py-2 border-t-2 border-sky-500 rounded-b-lg transition-all duration-200 z-50 ${
                 perusahaanOpen 
@@ -93,32 +136,22 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
               <div className="px-3 py-2 mb-1 border-b border-slate-800">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-sky-400">Tentang Kami</p>
               </div>
-
-              {/* Profil Perusahaan */}
               <button onClick={() => handleDropdownNav('#profil', 'profil')} className="flex items-center gap-3 w-full text-left px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
                 <Users className="w-4 h-4 text-sky-400" />
                 <span>Profil Perusahaan</span>
               </button>
-
-              {/* Visi Misi */}
               <button onClick={() => handleDropdownNav('#visi-misi', 'visi-misi')} className="flex items-center gap-3 w-full text-left px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
                 <Eye className="w-4 h-4 text-sky-400" />
                 <span>Visi & Misi</span>
               </button>
-
-              {/* Nilai Inti */}
               <button onClick={() => handleDropdownNav('#nilai-inti', 'nilai-inti')} className="flex items-center gap-3 w-full text-left px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
                 <Trophy className="w-4 h-4 text-sky-400" />
                 <span>Nilai Inti Perusahaan</span>
               </button>
-
-              {/* Struktur Organisasi */}
               <button onClick={() => handleDropdownNav('#struktur', 'struktur')} className="flex items-center gap-3 w-full text-left px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
                 <Network className="w-4 h-4 text-sky-400" />
                 <span>Struktur Organisasi</span>
               </button>
-
-              {/* Strategi */}
               <button onClick={() => handleDropdownNav('#strategi', 'strategi')} className="flex items-center gap-3 w-full text-left px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
                 <Lightbulb className="w-4 h-4 text-sky-400" />
                 <span>Strategi Bisnis</span>
@@ -127,21 +160,62 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
           </div>
 
           {/* PROYEK */}
-                    <Link to="/proyek" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/proyek") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`}>
-                      <span>PROYEK</span>
-                      <FolderKanban className="w-3.5 h-3.5 text-sky-400" />
-                    </Link>
+          <Link to="/proyek" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/proyek") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`}>
+            <span>PROYEK</span>
+            <FolderKanban className="w-3.5 h-3.5 text-sky-400" />
+          </Link>
           
-                    {/* PELAYANAN */}
-                    <Link to="/pelayanan" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/pelayanan") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`}>
-                      <span>PELAYANAN</span>
-                      <Truck className="w-3.5 h-3.5 text-sky-400" />
-                    </Link>
+          {/* PELAYANAN */}
+          <Link to="/pelayanan" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/pelayanan") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`}>
+            <span>PELAYANAN</span>
+            <Truck className="w-3.5 h-3.5 text-sky-400" />
+          </Link>
           
-                    {/* KARIR */}
-          <Link to="/karir" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/karir") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`}>
-            <span>KARIR</span>
-            <Users className="w-3.5 h-3.5 text-sky-400" />
+          {/* KARIR - WITH DROPDOWN */}
+          <div 
+            className="relative"
+            onMouseEnter={() => setKarirOpen(true)}
+            onMouseLeave={() => setKarirOpen(false)}
+          >
+            <button 
+              onClick={() => setKarirOpen(!karirOpen)}
+              className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
+                isActive("/karir") || karirOpen ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
+              }`}
+            >
+              <span>KARIR</span>
+              <Users className="w-3.5 h-3.5 text-sky-400" />
+              <ChevronDown className={`w-3 h-3 text-slate-400 transition-transform duration-200 ${karirOpen ? "rotate-180" : ""}`} />
+            </button>
+
+            {/* Karir Dropdown - 2 columns */}
+            <div 
+              className={`absolute right-0 top-full bg-[#0f172a] text-slate-200 w-[560px] shadow-2xl py-3 border-t-2 border-sky-500 rounded-b-lg transition-all duration-200 z-50 ${
+                karirOpen 
+                  ? "opacity-100 translate-y-0 visible" 
+                  : "opacity-0 -translate-y-2 invisible pointer-events-none"
+              }`}
+            >
+              <div className="px-4 py-2 mb-1 border-b border-slate-800 flex items-center justify-between">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-sky-400">Posisi Lowongan</p>
+                <Link to="/karir" onClick={() => setKarirOpen(false)} className="text-[10px] text-sky-400 hover:underline font-bold uppercase tracking-wider">Lihat Semua →</Link>
+              </div>
+              <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 px-2 max-h-[420px] overflow-y-auto">
+                {karirJobs.map((job) => {
+                  const Icon = job.icon;
+                  return (
+                    <button 
+                      key={job.slug} 
+                      onClick={() => handleKarirNav(job.slug)} 
+                      className="flex items-center gap-2.5 w-full text-left px-3 py-2 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs rounded"
+                    >
+                      <Icon className="w-3.5 h-3.5 text-sky-400 flex-shrink-0" />
+                      <span className="truncate">{job.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </Link>
 
           {/* NEWS */}
@@ -197,7 +271,7 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#0f172a] border-t border-slate-800 px-4 py-4 space-y-2 text-sm">
+        <div className="lg:hidden bg-[#0f172a] border-t border-slate-800 px-4 py-4 space-y-2 text-sm max-h-[80vh] overflow-y-auto">
           <Link to="/" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-sky-400 font-semibold">HOME</Link>
           
           {/* Mobile PERUSAHAAN Accordion */}
@@ -219,8 +293,30 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
           </div>
 
           <Link to="/proyek" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">PROYEK</Link>
-                    <Link to="/pelayanan" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">PELAYANAN</Link>
-                    <Link to="/karir" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">KARIR</Link>
+          <Link to="/pelayanan" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">PELAYANAN</Link>
+          
+          {/* Mobile KARIR Accordion */}
+          <div className="py-1.5">
+            <button 
+              onClick={() => setKarirOpen(!karirOpen)}
+              className="flex items-center justify-between w-full text-slate-200 font-semibold"
+            >
+              <span>KARIR</span>
+              <ChevronDown className={`w-4 h-4 transition-transform ${karirOpen ? "rotate-180" : ""}`} />
+            </button>
+            <div className={`pl-4 mt-2 space-y-1 border-l-2 border-sky-500 ${karirOpen ? "block" : "hidden"}`}>
+              {karirJobs.map((job) => (
+                <button 
+                  key={job.slug} 
+                  onClick={() => { handleKarirNav(job.slug); setMobileMenuOpen(false); }} 
+                  className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400"
+                >
+                  {job.name}
+                </button>
+              ))}
+            </div>
+          </div>
+          
           <Link to="/news" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">NEWS</Link>
           
           <form onSubmit={handleSearch} className="relative pt-2 border-t border-slate-800 mt-2">
