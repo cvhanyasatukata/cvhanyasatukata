@@ -31,7 +31,6 @@ import {
   Wrench,
   ShoppingCart,
   Package,
-  Truck as TruckIcon,
   Car
 } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
@@ -41,7 +40,13 @@ interface NavbarProps {
   onOpenSidebar?: () => void;
 }
 
-const karirJobs: Array<{ name: string; slug: string; icon: React.ElementType }> = [
+interface KarirJob {
+  name: string;
+  slug: string;
+  icon: React.ElementType;
+}
+
+const karirJobs: KarirJob[] = [
   { name: "Manager Proyek", slug: "manager-proyek", icon: Briefcase },
   { name: "Site Manager", slug: "site-manager", icon: HardHat },
   { name: "Manajemen Konstruksi", slug: "manajemen-konstruksi", icon: Building2 },
@@ -58,7 +63,7 @@ const karirJobs: Array<{ name: string; slug: string; icon: React.ElementType }> 
   { name: "ME & Plumbing", slug: "me-plumbing", icon: Wrench },
   { name: "Procurement", slug: "procurement", icon: ShoppingCart },
   { name: "Logistik", slug: "logistik", icon: Package },
-  { name: "Operator", slug: "operator", icon: TruckIcon },
+  { name: "Operator", slug: "operator", icon: Truck },
   { name: "Driver", slug: "driver", icon: Car },
 ];
 
@@ -94,12 +99,12 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
   return (
     <nav className="bg-[#111827] text-white sticky top-0 z-40 shadow-lg border-b border-sky-500/20">
       <div className="container mx-auto max-w-7xl px-4 flex items-center justify-between h-12">
-        
+
         {/* Desktop Menu */}
         <div className="hidden lg:flex items-center space-x-1 text-[13px] font-semibold tracking-wide">
-          
-          <Link 
-            to="/" 
+
+          <Link
+            to="/"
             className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
               isActive("/") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
             }`}
@@ -108,13 +113,13 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
             <span>HOME</span>
           </Link>
 
-          {/* PERUSAHAAN - WITH ACTIVE DROPDOWN */}
-          <div 
+          {/* PERUSAHAAN */}
+          <div
             className="relative"
             onMouseEnter={() => setPerusahaanOpen(true)}
             onMouseLeave={() => setPerusahaanOpen(false)}
           >
-            <button 
+            <button
               onClick={() => setPerusahaanOpen(!perusahaanOpen)}
               className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
                 isActive("/perusahaan") || perusahaanOpen ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
@@ -125,10 +130,10 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
               <ChevronDown className={`w-3 h-3 text-slate-400 transition-transform duration-200 ${perusahaanOpen ? "rotate-180" : ""}`} />
             </button>
 
-            <div 
+            <div
               className={`absolute left-0 top-full bg-[#0f172a] text-slate-200 w-64 shadow-2xl py-2 border-t-2 border-sky-500 rounded-b-lg transition-all duration-200 z-50 ${
-                perusahaanOpen 
-                  ? "opacity-100 translate-y-0 visible" 
+                perusahaanOpen
+                  ? "opacity-100 translate-y-0 visible"
                   : "opacity-0 -translate-y-2 invisible pointer-events-none"
               }`}
             >
@@ -163,20 +168,20 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
             <span>PROYEK</span>
             <FolderKanban className="w-3.5 h-3.5 text-sky-400" />
           </Link>
-          
+
           {/* PELAYANAN */}
           <Link to="/pelayanan" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/pelayanan") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`}>
             <span>PELAYANAN</span>
             <Truck className="w-3.5 h-3.5 text-sky-400" />
           </Link>
-          
-          {/* KARIR - WITH DROPDOWN */}
-          <div 
+
+          {/* KARIR */}
+          <div
             className="relative"
             onMouseEnter={() => setKarirOpen(true)}
             onMouseLeave={() => setKarirOpen(false)}
           >
-            <button 
+            <button
               onClick={() => setKarirOpen(!karirOpen)}
               className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
                 isActive("/karir") || karirOpen ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
@@ -187,11 +192,10 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
               <ChevronDown className={`w-3 h-3 text-slate-400 transition-transform duration-200 ${karirOpen ? "rotate-180" : ""}`} />
             </button>
 
-            {/* Karir Dropdown - 2 columns */}
-            <div 
+            <div
               className={`absolute right-0 top-full bg-[#0f172a] text-slate-200 w-[560px] shadow-2xl py-3 border-t-2 border-sky-500 rounded-b-lg transition-all duration-200 z-50 ${
-                karirOpen 
-                  ? "opacity-100 translate-y-0 visible" 
+                karirOpen
+                  ? "opacity-100 translate-y-0 visible"
                   : "opacity-0 -translate-y-2 invisible pointer-events-none"
               }`}
             >
@@ -203,9 +207,9 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
                 {karirJobs.map((job) => {
                   const Icon = job.icon;
                   return (
-                    <button 
-                      key={job.slug} 
-                      onClick={() => handleKarirNav(job.slug)} 
+                    <button
+                      key={job.slug}
+                      onClick={() => handleKarirNav(job.slug)}
                       className="flex items-center gap-2.5 w-full text-left px-3 py-2 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs rounded"
                     >
                       <Icon className="w-3.5 h-3.5 text-sky-400 flex-shrink-0" />
@@ -215,7 +219,7 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
                 })}
               </div>
             </div>
-          </Link>
+          </div>
 
           {/* NEWS */}
           <div className="relative group">
@@ -232,7 +236,7 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
 
         </div>
 
-        {/* Right Search Input - selalu di paling kanan */}
+        {/* Right Search Input */}
         <div className="flex items-center gap-1 ml-auto">
           <form
             onSubmit={handleSearch}
@@ -258,7 +262,7 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
         {/* Mobile menu hamburger toggle */}
         <div className="lg:hidden flex items-center justify-between w-full">
           <span className="font-bold text-xs uppercase text-sky-400">MENU UTAMA</span>
-          <button 
+          <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-1.5 text-slate-300 hover:text-white"
           >
@@ -272,10 +276,9 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
       {mobileMenuOpen && (
         <div className="lg:hidden bg-[#0f172a] border-t border-slate-800 px-4 py-4 space-y-2 text-sm max-h-[80vh] overflow-y-auto">
           <Link to="/" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-sky-400 font-semibold">HOME</Link>
-          
-          {/* Mobile PERUSAHAAN Accordion */}
+
           <div className="py-1.5">
-            <button 
+            <button
               onClick={() => setPerusahaanOpen(!perusahaanOpen)}
               className="flex items-center justify-between w-full text-slate-200 font-semibold"
             >
@@ -284,7 +287,7 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
             </button>
             <div className={`pl-4 mt-2 space-y-1 border-l-2 border-sky-500 ${perusahaanOpen ? "block" : "hidden"}`}>
               <button onClick={() => { handleDropdownNav('#profil', 'profil'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Profil Perusahaan</button>
-              <button onClick={() => { handleDropdownNav('#visi-misi', 'visi-misi'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Visi & Misi</button>
+              <button onClick={() => { handleDropdownNav('#visi-misi', 'visi-misi'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Visi &amp; Misi</button>
               <button onClick={() => { handleDropdownNav('#nilai-inti', 'nilai-inti'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Nilai Inti Perusahaan</button>
               <button onClick={() => { handleDropdownNav('#struktur', 'struktur'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Struktur Organisasi</button>
               <button onClick={() => { handleDropdownNav('#strategi', 'strategi'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Strategi Bisnis</button>
@@ -293,10 +296,9 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
 
           <Link to="/proyek" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">PROYEK</Link>
           <Link to="/pelayanan" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">PELAYANAN</Link>
-          
-          {/* Mobile KARIR Accordion */}
+
           <div className="py-1.5">
-            <button 
+            <button
               onClick={() => setKarirOpen(!karirOpen)}
               className="flex items-center justify-between w-full text-slate-200 font-semibold"
             >
@@ -305,9 +307,9 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
             </button>
             <div className={`pl-4 mt-2 space-y-1 border-l-2 border-sky-500 ${karirOpen ? "block" : "hidden"}`}>
               {karirJobs.map((job) => (
-                <button 
-                  key={job.slug} 
-                  onClick={() => { handleKarirNav(job.slug); setMobileMenuOpen(false); }} 
+                <button
+                  key={job.slug}
+                  onClick={() => { handleKarirNav(job.slug); setMobileMenuOpen(false); }}
                   className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400"
                 >
                   {job.name}
@@ -315,9 +317,9 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
               ))}
             </div>
           </div>
-          
+
           <Link to="/news" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">NEWS</Link>
-          
+
           <form onSubmit={handleSearch} className="relative pt-2 border-t border-slate-800 mt-2">
             <input
               type="text"
