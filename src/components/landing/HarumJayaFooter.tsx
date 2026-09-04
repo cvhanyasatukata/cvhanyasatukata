@@ -36,19 +36,19 @@ export const HarumJayaFooter: React.FC = () => {
               </p>
               <div className="flex items-center gap-2">
                 <a
-                  href="https://instagram.com"
+                  href="https://instagram.com/cvhanyasatukata"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Instagram"
+                  aria-label="Instagram CV Hanya Satu Kata"
                   className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-gradient-to-br hover:from-pink-500 hover:via-red-500 hover:to-yellow-500 text-slate-300 hover:text-white flex items-center justify-center transition-all border border-slate-700 hover:border-transparent"
                 >
                   <Instagram className="w-4 h-4" />
                 </a>
                 <a
-                  href="https://tiktok.com"
+                  href="https://tiktok.com/@cvhanyasatukata"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="TikTok"
+                  aria-label="TikTok CV Hanya Satu Kata"
                   className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-black text-slate-300 hover:text-white flex items-center justify-center transition-all border border-slate-700 hover:border-sky-400"
                 >
                   <TikTokIcon className="w-4 h-4" />
