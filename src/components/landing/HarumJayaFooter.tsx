@@ -79,7 +79,7 @@ export const HarumJayaFooter: React.FC = () => {
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-sky-400 flex-shrink-0 mt-0.5" />
                 <span className="leading-relaxed">
-                  Jl. Kampus UNIDA No. 16, Gam. Lamteumen Timur, Kec. Jaya, Kota Banda Aceh, Kode Pos 23236
+                  Jalan Kampus UNIDA Nomor 16, Gampong Lamteumen Timur, Kecamatan Jaya Baru, Kota Banda Aceh, Aceh 23320
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -130,7 +130,7 @@ export const HarumJayaFooter: React.FC = () => {
 
         <div className="mt-10 pt-6 border-t border-slate-800 text-center text-slate-500 text-[11px] flex flex-col sm:flex-row justify-between items-center gap-2">
           <p>© {new Date().getFullYear()} CV HANYA SATU KATA. All Rights Reserved.</p>
-          <p className="text-sky-400 font-medium">Banda Aceh, Aceh - Kode Pos 23236</p>
+          <p className="text-sky-400 font-medium">Banda Aceh, Aceh - 23320</p>
         </div>
       </div>
     </footer>

@@ -45,7 +45,7 @@ export const HarumJayaHeader: React.FC = () => {
                 KODE POS
               </div>
               <span className="text-slate-700 text-xs font-bold tracking-wide">
-                23236
+                23320
               </span>
             </div>
           </div>

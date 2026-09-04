@@ -114,7 +114,7 @@ export const HskSidebar: React.FC<SidebarProps> = ({
           <div className="space-y-2 text-xs text-slate-300">
             <div className="flex items-start gap-2">
               <MapPin className="w-3.5 h-3.5 text-sky-400 flex-shrink-0 mt-0.5" />
-              <span className="leading-relaxed">Jl. Kampus UNIDA No. 16, Banda Aceh - 23236</span>
+              <span className="leading-relaxed">Jalan Kampus UNIDA Nomor 16, Gampong Lamteumen Timur, Kecamatan Jaya Baru, Kota Banda Aceh, Aceh 23320</span>
             </div>
             <div className="flex items-center gap-2">
               <Mail className="w-3.5 h-3.5 text-sky-400" />
@@ -122,7 +122,7 @@ export const HskSidebar: React.FC<SidebarProps> = ({
             </div>
             <div className="flex items-center gap-2">
               <Phone className="w-3.5 h-3.5 text-sky-400" />
-              <span>Kode Pos: 23236</span>
+              <span>Kode Pos: 23320</span>
             </div>
           </div>
         </div>

@@ -64,7 +64,7 @@ const Index: React.FC = () => {
                 Kunjungi Kantor Kami
               </h2>
               <p className="text-slate-600 text-sm mt-2">
-                Jl. Kampus UNIDA No. 16, Gam. Lamteumen Timur, Kec. Jaya, Kota Banda Aceh
+                Jalan Kampus UNIDA Nomor 16, Gampong Lamteumen Timur, Kecamatan Jaya Baru, Kota Banda Aceh, Aceh 23320
               </p>
               <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
             </div>
@@ -92,7 +92,7 @@ const Index: React.FC = () => {
                   </div>
                   <div>
                     <p className="text-white font-bold text-sm">CV HANYA SATU KATA</p>
-                    <p className="text-slate-400 text-xs">Banda Aceh, Kode Pos 23236</p>
+                    <p className="text-slate-400 text-xs">Banda Aceh, Aceh 23320</p>
                   </div>
                 </div>
                 <span className="bg-sky-500 text-white text-xs font-bold uppercase px-4 py-2 rounded-lg hover:bg-sky-600 transition-colors">
