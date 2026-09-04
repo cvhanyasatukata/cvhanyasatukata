@@ -3,14 +3,14 @@
 import React from "react";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
-import { Truck, HardHat, Building2, ShieldCheck, Wrench, PackageCheck, CheckCircle } from "lucide-react";
+import { Building2, PencilRuler, HardHat, Building, Lightbulb, GraduationCap, CheckCircle } from "lucide-react";
 
 const Pelayanan: React.FC = () => {
   return (
     <PageLayout>
       <PageHeader 
         title="Layanan Unggulan" 
-        subtitle="Solusi terintegrasi untuk kebutuhan konstruksi, leveransier material, dan pengembangan SDM konstruksi Anda."
+        subtitle="Solusi terintegrasi untuk kebutuhan konstruksi, teknologi, dan pengembangan SDM konstruksi Anda."
         breadcrumb="PELAYANAN"
       />
 
@@ -19,34 +19,34 @@ const Pelayanan: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {[
               {
-                icon: Building2, title: "Konstruksi Gedung", 
-                desc: "Pembangunan struktur bangunan bertingkat, fasilitas umum, perkantoran, hingga kawasan residensial dengan standar mutu dan estetika modern.",
-                features: ["Pondasi & Struktur Beton Bertulang", "Pekerjaan Arsitektur & MEP", "Manajemen Konstruksi Profesional"]
+                icon: Building2, title: "Kontraktor Umum", 
+                desc: "Pelayanan konstruksi umum yang mencakup pembangunan, perbaikan, dan pemeliharaan berbagai jenis proyek bangunan dengan standar mutu tinggi dan tepat waktu.",
+                features: ["Manajemen Proyek Terpadu", "Pelaksanaan Sesuai Standar SNI", "Pengawasan Mutu & Waktu"]
               },
               {
-                icon: Truck, title: "Leveransier Material & Alat", 
-                desc: "Penyediaan pasokan material berkualitas SNI dan alat berat konstruksi terlengkap untuk mendukung kelancaran dan kecepatan proyek Anda.",
-                features: ["Material Agregat, Baja, Semen SNI", "Sewa Alat Berat + Operator Bersertifikat", "Logistik Pengiriman Tepat Waktu"]
+                icon: PencilRuler, title: "Rancang dan Bangun", 
+                desc: "Layanan desain dan konstruksi terintegrasi dari konsep gambar kerja hingga pelaksanaan pembangunan, memberikan solusi efisien dengan satu pintu koordinasi.",
+                features: ["Desain Arsitektur & Struktur", "Gambar Kerja (DED) & RAB", "Eksekusi Pembangunan Terkoordinasi"]
               },
               {
-                icon: PackageCheck, title: "Suplai Material Konstruksi",
-                desc: "Penyediaan material konstruksi berkualitas SNI dengan harga kompetitif dan pengiriman tepat waktu untuk kelancaran proyek Anda.",
-                features: ["Semen, Baja, Agregat Bersertifikat SNI", "Material Finishing & Interior", "Pemesanan Grosir & Eceran"]
+                icon: HardHat, title: "Kontraktor Sipil", 
+                desc: "Spesialisasi pekerjaan infrastruktur sipil seperti jalan, jembatan, drainase, dan pekerjaan tanah dengan tenaga ahli berpengalaman dan peralatan modern.",
+                features: ["Pekerjaan Jalan & Jembatan", "Saluran Drainase & Irigasi", "Pekerjaan Tanah & Pondasi"]
               },
               {
-                icon: HardHat, title: "Arsitektur & Konsultasi Desain", 
-                desc: "Tim arsitek profesional siap merancang konsep visual, gambar kerja 3D (BIM), hingga penghitungan struktur dan RAB (Rencana Anggaran Biaya).",
-                features: ["Desain 3D & Rendering Visual", "Gambar Kerja Arsitektur (DED)", "Konsultasi Struktur Tahan Gempa"]
+                icon: Building, title: "Kontraktor Gedung", 
+                desc: "Pembangunan gedung bertingkat, fasilitas umum, perkantoran, dan kawasan residensial dengan standar keselamatan, estetika, dan efisiensi energi modern.",
+                features: ["Pondasi & Struktur Beton Bertulang", "Pekerjaan Arsitektur & MEP", "Konstruksi Gedung Bertingkat"]
               },
               {
-                icon: ShieldCheck, title: "Konsultan K3 & Pengawas Proyek", 
-                desc: "Layanan supervisi Ahli K3 dan Pengawas Pekerjaan untuk memastikan keamanan, kepatuhan regulasi, dan mutu pekerjaan di lapangan.",
-                features: ["Ahli K3 Konstruksi (Sertifikat Depnaker)", "Pengawas Struktur & Arsitektur", "Audit & Safety Induction Berkala"]
+                icon: Lightbulb, title: "Teknologi dan Inovasi", 
+                desc: "Pemanfaatan teknologi terkini dalam perencanaan dan pelaksanaan konstruksi, termasuk BIM, digitalisasi proyek, dan material inovatif ramah lingkungan.",
+                features: ["Building Information Modeling (BIM)", "Digital Project Management", "Material Ramah Lingkungan"]
               },
               {
-                icon: Wrench, title: "Renovasi & Pemeliharaan Bangunan", 
-                desc: "Jasa renovasi total, perluasan, dan pemeliharaan rutin untuk bangunan komersial, industri, dan fasilitas publik secara berkala.",
-                features: ["Renovasi Struktur & Interior", "Maintenance Gedung Berkala", "Perbaikan & Retrofitting Bangunan"]
+                icon: GraduationCap, title: "Program Magang", 
+                desc: "Program magang bagi mahasiswa dan fresh graduate untuk mendapatkan pengalaman kerja nyata di bidang konstruksi, didukung bimbingan dari praktisi profesional.",
+                features: ["Bimbingan Praktisi Profesional", "Pengalaman Kerja Lapangan", "Sertifikat & Portofolio Proyek"]
               },
             ].map((service, i) => {
               const Icon = service.icon;
