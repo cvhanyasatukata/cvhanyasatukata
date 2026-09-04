@@ -3,19 +3,12 @@
 import React from "react";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
-import { Briefcase, MapPin, Clock, Heart, GraduationCap, Users, Trophy, DollarSign, Shield, CheckCircle2, ArrowRight } from "lucide-react";
+import { Briefcase, MapPin, Clock, Heart, GraduationCap, Users, Trophy, DollarSign, Shield, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useDataStore, defaultJobs } from "@/lib/dataStore";
+import { dataStore, useSupabaseData, JobPosition } from "@/lib/dataStore";
 
 const Karir: React.FC = () => {
-  const [jobs] = useDataStore(() => {
-    if (typeof window === "undefined") return defaultJobs;
-    try {
-      const raw = localStorage.getItem("hsk_admin_jobs");
-      if (raw) return JSON.parse(raw);
-    } catch {}
-    return defaultJobs;
-  }, ["hsk_admin_jobs"]);
+  const { data: jobs, loading } = useSupabaseData<JobPosition>(() => dataStore.getJobs(), ["job_positions"]);
 
   const availableJobs = jobs.filter((j) => j.available);
   const comingSoonJobs = jobs.filter((j) => !j.available);
@@ -37,7 +30,6 @@ const Karir: React.FC = () => {
         breadcrumb="KARIR"
       />
 
-      {/* Benefit */}
       <section className="py-16 sm:py-20 bg-slate-50">
         <div className="container mx-auto max-w-7xl px-4">
           <div className="text-center max-w-3xl mx-auto mb-12">
@@ -62,7 +54,6 @@ const Karir: React.FC = () => {
         </div>
       </section>
 
-      {/* Posisi Tersedia */}
       {availableJobs.length > 0 && (
         <section className="py-16 sm:py-20 bg-white">
           <div className="container mx-auto max-w-7xl px-4">
@@ -96,7 +87,6 @@ const Karir: React.FC = () => {
         </section>
       )}
 
-      {/* Posisi Coming Soon */}
       <section className="py-16 sm:py-20 bg-slate-50 border-t border-slate-200">
         <div className="container mx-auto max-w-7xl px-4">
           <div className="text-center max-w-3xl mx-auto mb-12">
@@ -106,27 +96,31 @@ const Karir: React.FC = () => {
             <div className="w-16 h-1 bg-slate-300 mx-auto mt-3 rounded-full" />
           </div>
           
-          <div className="space-y-3 max-w-5xl mx-auto">
-            {comingSoonJobs.map((job) => (
-              <div key={job.id} id={job.slug} className="scroll-mt-32 bg-white border border-slate-200 rounded-xl p-5 transition-all flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between opacity-70">
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-lg bg-slate-100 text-slate-400 flex items-center justify-center flex-shrink-0">
-                    <Briefcase className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-sans font-bold text-base text-slate-500">{job.title}</h3>
-                    <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-slate-400">
-                      <span className="flex items-center gap-1"><MapPin className="w-3.5 h-3.5" /> {job.location}</span>
-                      <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {job.type}</span>
+          {loading && comingSoonJobs.length === 0 ? (
+            <div className="text-center py-12 text-slate-500 text-sm">Memuat lowongan...</div>
+          ) : (
+            <div className="space-y-3 max-w-5xl mx-auto">
+              {comingSoonJobs.map((job) => (
+                <div key={job.id} id={job.slug} className="scroll-mt-32 bg-white border border-slate-200 rounded-xl p-5 transition-all flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between opacity-70">
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-lg bg-slate-100 text-slate-400 flex items-center justify-center flex-shrink-0">
+                      <Briefcase className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="font-sans font-bold text-base text-slate-500">{job.title}</h3>
+                      <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-slate-400">
+                        <span className="flex items-center gap-1"><MapPin className="w-3.5 h-3.5" /> {job.location}</span>
+                        <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {job.type}</span>
+                      </div>
                     </div>
                   </div>
+                  <span className="bg-amber-100 text-amber-700 border border-amber-200 text-[10px] font-bold uppercase px-3 py-1.5 rounded-full">
+                    Belum Tersedia
+                  </span>
                 </div>
-                <span className="bg-amber-100 text-amber-700 border border-amber-200 text-[10px] font-bold uppercase px-3 py-1.5 rounded-full">
-                  Belum Tersedia
-                </span>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
 
           <div className="mt-14 bg-slate-900 rounded-2xl p-6 sm:p-10 text-center max-w-3xl mx-auto text-white shadow-xl border border-slate-700">
             <h3 className="text-xl sm:text-2xl font-sans font-black">Belum Ada Posisi yang Cocok?</h3>

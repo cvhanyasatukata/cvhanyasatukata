@@ -4,17 +4,10 @@ import React from "react";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
 import { Newspaper, Bell, Calendar, Clock, Sparkles } from "lucide-react";
-import { useDataStore, defaultNews } from "@/lib/dataStore";
+import { dataStore, useSupabaseData, NewsItem } from "@/lib/dataStore";
 
 const News: React.FC = () => {
-  const [news] = useDataStore(() => {
-    if (typeof window === "undefined") return defaultNews;
-    try {
-      const raw = localStorage.getItem("hsk_admin_news");
-      if (raw) return JSON.parse(raw);
-    } catch {}
-    return defaultNews;
-  }, ["hsk_admin_news"]);
+  const { data: news, loading } = useSupabaseData<NewsItem>(() => dataStore.getNews(), ["news"]);
 
   const publishedNews = news.filter((n) => n.published);
 
@@ -29,8 +22,9 @@ const News: React.FC = () => {
       <section className="py-16 sm:py-20 bg-white">
         <div className="container mx-auto max-w-7xl px-4">
 
-          {publishedNews.length > 0 ? (
-            /* Tampilkan daftar berita */
+          {loading && news.length === 0 ? (
+            <div className="text-center py-12 text-slate-500 text-sm">Memuat berita...</div>
+          ) : publishedNews.length > 0 ? (
             <div className="max-w-5xl mx-auto">
               <div className="space-y-6">
                 {publishedNews.map((item) => (
@@ -50,7 +44,6 @@ const News: React.FC = () => {
               </div>
             </div>
           ) : (
-            /* Pesan Belum Tersedia */
             <div className="max-w-3xl mx-auto text-center">
               <div className="relative inline-block">
                 <div className="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-sky-50 to-sky-100 text-sky-600 flex items-center justify-center mb-6 border-2 border-sky-200 shadow-inner">

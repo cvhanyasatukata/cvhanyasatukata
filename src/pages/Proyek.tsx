@@ -4,7 +4,7 @@ import React from "react";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
 import { MapPin, Filter } from "lucide-react";
-import { useDataStore, defaultProjects } from "@/lib/dataStore";
+import { dataStore, useSupabaseData, Project } from "@/lib/dataStore";
 
 type ProjectIconKey = "sd" | "rektorat" | "pertanian" | "nikah" | "ponpes";
 
@@ -124,14 +124,7 @@ const ProjectSymbol: React.FC<{ type: ProjectIconKey; bg: string }> = ({ type, b
 };
 
 const Proyek: React.FC = () => {
-  const [projects] = useDataStore(() => {
-    if (typeof window === "undefined") return defaultProjects;
-    try {
-      const raw = localStorage.getItem("hsk_admin_projects");
-      if (raw) return JSON.parse(raw);
-    } catch {}
-    return defaultProjects;
-  }, ["hsk_admin_projects"]);
+  const { data: projects, loading } = useSupabaseData<Project>(() => dataStore.getProjects(), ["projects"]);
 
   return (
     <PageLayout>
@@ -143,33 +136,39 @@ const Proyek: React.FC = () => {
 
       <section className="py-16 sm:py-20 bg-white">
         <div className="container mx-auto max-w-7xl px-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map((p, idx) => (
-              <div key={p.id || idx} className="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm hover:shadow-xl transition-all">
-                <div className="relative h-52 overflow-hidden">
-                  <ProjectSymbol type={p.iconType} bg={p.iconBg} />
-                  <div className="absolute top-3 right-3 flex flex-col items-end gap-1.5">
-                    <span className="bg-slate-900/90 text-sky-400 text-[11px] font-bold px-2.5 py-1 rounded-md border border-slate-700">{p.category}</span>
-                    <span className={`${p.status === "Selesai" ? "bg-emerald-600/95" : "bg-amber-500/95"} text-white text-[11px] font-bold px-2.5 py-1 rounded-md`}>{p.status}</span>
+          {loading && projects.length === 0 ? (
+            <div className="text-center py-12 text-slate-500 text-sm">Memuat proyek...</div>
+          ) : (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {projects.map((p) => (
+                  <div key={p.id} className="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm hover:shadow-xl transition-all">
+                    <div className="relative h-52 overflow-hidden">
+                      <ProjectSymbol type={p.iconType} bg={p.iconBg} />
+                      <div className="absolute top-3 right-3 flex flex-col items-end gap-1.5">
+                        <span className="bg-slate-900/90 text-sky-400 text-[11px] font-bold px-2.5 py-1 rounded-md border border-slate-700">{p.category}</span>
+                        <span className={`${p.status === "Selesai" ? "bg-emerald-600/95" : "bg-amber-500/95"} text-white text-[11px] font-bold px-2.5 py-1 rounded-md`}>{p.status}</span>
+                      </div>
+                    </div>
+                    <div className="p-5">
+                      <h4 className="font-sans font-bold text-base text-slate-900 group-hover:text-sky-600 transition-colors leading-snug">
+                        {p.title}
+                      </h4>
+                      <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-2">
+                        <MapPin className="w-3.5 h-3.5 text-sky-600" />
+                        <span>{p.location}</span>
+                      </div>
+                    </div>
                   </div>
-                </div>
-                <div className="p-5">
-                  <h4 className="font-sans font-bold text-base text-slate-900 group-hover:text-sky-600 transition-colors leading-snug">
-                    {p.title}
-                  </h4>
-                  <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-2">
-                    <MapPin className="w-3.5 h-3.5 text-sky-600" />
-                    <span>{p.location}</span>
-                  </div>
-                </div>
+                ))}
               </div>
-            ))}
-          </div>
-          {projects.length === 0 && (
-            <div className="text-center py-12 text-slate-500 text-sm">
-              <Filter className="w-8 h-8 mx-auto mb-2 opacity-50" />
-              <p>Proyek tidak ditemukan.</p>
-            </div>
+              {projects.length === 0 && !loading && (
+                <div className="text-center py-12 text-slate-500 text-sm">
+                  <Filter className="w-8 h-8 mx-auto mb-2 opacity-50" />
+                  <p>Belum ada proyek.</p>
+                </div>
+              )}
+            </>
           )}
         </div>
       </section>
