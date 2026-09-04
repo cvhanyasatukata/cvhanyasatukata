@@ -14,7 +14,6 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { showSuccess } from "@/utils/toast";
 import { CheckCircle2, Award } from "lucide-react";
-import confetti from "canvas-confetti";
 
 interface RegistrationModalProps {
   open: boolean;
@@ -32,14 +31,20 @@ export const HarumJayaRegistrationModal: React.FC<RegistrationModalProps> = ({
   const [skema, setSkema] = useState("Pelaksana Lapangan Pekerjaan Gedung");
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
-    confetti({
-      particleCount: 100,
-      spread: 70,
-      origin: { y: 0.6 }
-    });
+    try {
+      const confettiModule = await import("canvas-confetti");
+      const confetti = confettiModule.default;
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    } catch (err) {
+      // confetti is optional
+    }
     showSuccess(`Pendaftaran Sertifikasi BNSP atas nama ${name} berhasil dikirim!`);
   };
 

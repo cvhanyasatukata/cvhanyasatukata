@@ -12,6 +12,7 @@ import { HarumJayaProjects } from "@/components/landing/HarumJayaProjects";
 import { HarumJayaCareerNews } from "@/components/landing/HarumJayaCareerNews";
 import { HarumJayaRegistrationModal } from "@/components/landing/HarumJayaRegistrationModal";
 import { HarumJayaFooter } from "@/components/landing/HarumJayaFooter";
+import { Toaster } from "@/components/ui/sonner";
 import { MadeWithDyad } from "@/components/made-with-dyad";
 
 const Index: React.FC = () => {
@@ -64,6 +65,7 @@ const Index: React.FC = () => {
 
       {/* 7. Footer */}
       <HarumJayaFooter />
+      <Toaster />
       <MadeWithDyad />
     </div>
   );
