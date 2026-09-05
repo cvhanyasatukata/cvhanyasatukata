@@ -25,7 +25,7 @@ const AdminLogin: React.FC = () => {
 
     // Simulasi validasi - hapus setTimeout untuk respons instan
     try {
-      if (username.trim() === "admin" && password === "hsk2024") {
+      if (username.trim() === "cvhanyasatukata@gmail.com" && password.trim() === "Hanyasatukata@2026") {
         // Set localStorage SEBELUM navigasi
         localStorage.setItem("adminLoggedIn", "true");
         localStorage.setItem("adminUsername", "admin");
@@ -48,9 +48,9 @@ const AdminLogin: React.FC = () => {
 
   // Auto-fill demo credentials untuk kemudahan testing
   const fillDemo = () => {
-    setUsername("admin");
-    setPassword("hsk2024");
-  };
+      setUsername("cvhanyasatukata@gmail.com");
+      setPassword("Hanyasatukata@2026");
+    };
 
   return (
     <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
@@ -138,11 +138,11 @@ const AdminLogin: React.FC = () => {
             </form>
 
             <div className="mt-6 p-4 bg-slate-50 rounded-lg border border-slate-200">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Demo Login:</p>
-              <div className="space-y-1.5">
-                <p className="text-xs text-slate-600">Username: <span className="font-mono font-bold">admin</span></p>
-                <p className="text-xs text-slate-600">Password: <span className="font-mono font-bold">hsk2024</span></p>
-              </div>
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Demo Login:</p>
+                          <div className="space-y-1.5">
+                            <p className="text-xs text-slate-600">Username: <span className="font-mono font-bold">cvhanyasatukata@gmail.com</span></p>
+                            <p className="text-xs text-slate-600">Password: <span className="font-mono font-bold">Hanyasatukata@2026</span></p>
+                          </div>
               <Button
                 type="button"
                 variant="outline"
