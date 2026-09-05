@@ -55,10 +55,6 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
     {
       title: "Manajemen Konten",
       items: [
-        { path: "/admin/proyek", label: "Proyek", icon: FolderKanban },
-        { path: "/admin/pelayanan", label: "Pelayanan", icon: Truck },
-        { path: "/admin/karir", label: "Karir", icon: Briefcase },
-        { path: "/admin/news", label: "Berita", icon: Newspaper },
         { path: "/perusahaan", label: "Perusahaan", icon: Users, children: [
           { path: "/perusahaan?view=profil#profil", label: "Profil", icon: Users },
           { path: "/perusahaan?view=visi-misi#visi-misi", label: "Visi Misi", icon: Target },
@@ -66,6 +62,10 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
           { path: "/perusahaan?view=struktur#struktur", label: "Struktur", icon: Network },
           { path: "/perusahaan?view=strategi#strategi", label: "Strategi", icon: LineChart },
         ]},
+        { path: "/admin/proyek", label: "Proyek", icon: FolderKanban },
+        { path: "/admin/pelayanan", label: "Pelayanan", icon: Truck },
+        { path: "/admin/karir", label: "Karir", icon: Briefcase },
+        { path: "/admin/news", label: "Berita", icon: Newspaper },
       ],
     },
     {
