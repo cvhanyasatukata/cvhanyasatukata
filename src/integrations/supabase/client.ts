@@ -2,6 +2,6 @@
 import { createClient } from '@supabase/supabase-js';
 
 const SUPABASE_URL = "https://slixglqlwuscroihtcjc.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNsaXhnbHFsd3VzY3JvaWh0Y2pjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzE0MzU5MTQsImV4cCI6MjA0NzAxMTkxNH0.GXX5O0UxYhskWg7x84FlWzQrf5gw";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_7bT4SKWg7x84FlWzQrf5gw_GXX5O0Ux";
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
