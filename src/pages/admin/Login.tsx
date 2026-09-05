@@ -25,22 +25,25 @@ const AdminLogin: React.FC = () => {
     setLoading(true);
 
     try {
-      // Ambil user dari Supabase
+      // Ambil user dari Supabase - query sederhana
       const { data, error: fetchError } = await supabase
         .from("admin_users")
         .select("*")
-        .or(`email.eq.${username.trim()},username.eq.${username.trim()}`)
-        .single();
+        .eq("email", username.trim())
+        .maybeSingle();
 
-      if (fetchError || !data) {
-        setError("Email atau password salah!");
+      if (fetchError) {
+        console.error("Supabase error:", fetchError);
+        setError("Gagal koneksi ke database. Coba lagi.");
         setLoading(false);
         return;
       }
 
-      console.log("Found user:", data);
-      console.log("Input password:", password);
-      console.log("DB password:", data.password);
+      if (!data) {
+        setError("Email atau password salah!");
+        setLoading(false);
+        return;
+      }
 
       // Validasi password
       if (data.password === password) {
