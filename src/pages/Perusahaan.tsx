@@ -1,20 +1,15 @@
 "use client";
 
-import React, { useEffect, useState, useRef } from "react";
-import { useLocation } from "react-router-dom";
+import React, { useEffect, useRef, useState } from "react";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
-import { Eye, ShieldCheck, Lightbulb, ScrollText, Users, Star, MessageSquare, ThumbsUp, Send, Camera, X, Network, Trophy, Target, Handshake, Award } from "lucide-react";
+import { Eye, ShieldCheck, Lightbulb, ScrollText, Users, Star, MessageSquare, ThumbsUp, Send, Camera, X, Trophy, Target, Handshake, Award } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
 
-type SectionView = "all" | "profil" | "struktur" | "visi-misi" | "strategi" | "nilai-inti";
-
 const Perusahaan: React.FC = () => {
-  const location = useLocation();
   const [reviewForm, setReviewForm] = useState({ name: "", project: "", review: "", rating: 5 });
   const [photos, setPhotos] = useState<File[]>([]);
   const [photoPreviews, setPhotoPreviews] = useState<string[]>([]);
-  const [activeView, setActiveView] = useState<SectionView>("all");
   const [submittedReview, setSubmittedReview] = useState<{ name: string; project: string; review: string; rating: number; photos: string[] } | null>(() => {
     if (typeof window === "undefined") return null;
     try {
@@ -26,7 +21,6 @@ const Perusahaan: React.FC = () => {
   });
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Sync to localStorage whenever submittedReview changes
   useEffect(() => {
     if (submittedReview) {
       try {
@@ -34,23 +28,6 @@ const Perusahaan: React.FC = () => {
       } catch {}
     }
   }, [submittedReview]);
-
-  // Read view from URL on mount
-  useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    const view = params.get("view") as SectionView | null;
-    if (view) {
-      setActiveView(view);
-      // Scroll to section after state updates
-      setTimeout(() => {
-        const el = document.getElementById(view);
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-      }, 100);
-    } else {
-      setActiveView("all");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  }, [location.search]);
 
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files) return;
@@ -74,14 +51,11 @@ const Perusahaan: React.FC = () => {
     setReviewForm({ name: "", project: "", review: "", rating: 5 });
     setPhotos([]); setPhotoPreviews([]);
     showSuccess("Terima kasih! Ulasan Anda telah berhasil ditampilkan");
-    // Scroll ke section review
     setTimeout(() => {
       const el = document.getElementById("google-reviews");
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 100);
   };
-
-  const isShowing = (section: SectionView) => activeView === "all" || activeView === section;
 
   return (
     <PageLayout>
@@ -94,8 +68,7 @@ const Perusahaan: React.FC = () => {
       </section>
 
       {/* SEJARAH & PROFIL */}
-      {isShowing("profil") && (
-        <section className="py-16 sm:py-20 bg-white">
+      <section className="py-16 sm:py-20 bg-white">
           <div className="container mx-auto max-w-7xl px-4">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-6">
@@ -158,11 +131,9 @@ const Perusahaan: React.FC = () => {
             </div>
           </div>
         </section>
-      )}
 
       {/* VISI MISI */}
-      {isShowing("visi-misi") && (
-        <section id="visi-misi" className="py-16 sm:py-20 bg-slate-50 border-y border-slate-200">
+      <section id="visi-misi" className="py-16 sm:py-20 bg-slate-50 border-y border-slate-200">
           <div className="container mx-auto max-w-7xl px-4">
             <div className="text-center max-w-3xl mx-auto mb-12">
               <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">VISI & MISI</span>
@@ -198,11 +169,9 @@ const Perusahaan: React.FC = () => {
             </div>
           </div>
         </section>
-      )}
 
       {/* NILAI INTI */}
-      {isShowing("nilai-inti") && (
-        <section id="nilai-inti" className="py-16 sm:py-20 bg-white">
+      <section id="nilai-inti" className="py-16 sm:py-20 bg-white">
           <div className="container mx-auto max-w-7xl px-4">
             <div className="text-center max-w-3xl mx-auto mb-12">
               <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full flex items-center gap-2 mx-auto w-fit">
@@ -354,11 +323,9 @@ const Perusahaan: React.FC = () => {
             </div>
           </div>
         </section>
-      )}
 
       {/* STRUKTUR ORGANISASI - OUR TEAM */}
-      {isShowing("struktur") && (
-        <section id="struktur" className="bg-white">
+      <section id="struktur" className="bg-white">
           <div className="container mx-auto max-w-7xl px-4 py-12 sm:py-16">
             <div className="relative overflow-hidden rounded-2xl">
               <div className="relative w-full">
@@ -463,11 +430,9 @@ const Perusahaan: React.FC = () => {
             </div>
           </div>
         </section>
-      )}
 
       {/* STRATEGI BISNIS */}
-      {isShowing("strategi") && (
-        <section id="strategi" className="py-16 sm:py-20 bg-white">
+      <section id="strategi" className="py-16 sm:py-20 bg-white">
           <div className="container mx-auto max-w-7xl px-4">
             <div className="text-center max-w-3xl mx-auto mb-12">
               <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">STRATEGY</span>
