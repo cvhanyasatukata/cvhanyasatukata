@@ -53,6 +53,16 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         { path: "/admin/news", label: "Berita", icon: Newspaper },
       ],
     },
+    {
+      title: "Halaman Publik",
+      items: [
+        { path: "/", label: "Home", icon: Home, external: true },
+        { path: "/proyek", label: "Proyek", icon: FolderKanban, external: true },
+        { path: "/pelayanan", label: "Pelayanan", icon: Truck, external: true },
+        { path: "/karir", label: "Karir", icon: Briefcase, external: true },
+        { path: "/news", label: "News", icon: Newspaper, external: true },
+      ],
+    },
   ];
 
   // Check if logged in - with proper handling

@@ -4,17 +4,11 @@ import React from "react";
 import AdminLayout from "./AdminLayout";
 import {
   Users,
-  FolderKanban,
-  Briefcase,
-  Newspaper,
   FileText,
-  TrendingUp,
   Eye,
   Calendar,
   ArrowUpRight,
   ArrowDownRight,
-  Home,
-  Truck
 } from "lucide-react";
 
 const stats = [
@@ -156,40 +150,6 @@ const Dashboard: React.FC = () => {
           </div>
         </div>
 
-        {/* Page Sections */}
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-200">
-            <h3 className="font-bold text-slate-900">Navigasi Halaman Publik</h3>
-            <p className="text-xs text-slate-500 mt-0.5">Kelola konten untuk setiap halaman di website</p>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 divide-x divide-slate-100">
-            {[
-              { label: "Home", href: "/", icon: Home },
-              { label: "Perusahaan", href: "/perusahaan", icon: Users },
-              { label: "Proyek", href: "/proyek", icon: FolderKanban },
-              { label: "Pelayanan", href: "/pelayanan", icon: Truck },
-              { label: "Karir", href: "/karir", icon: Briefcase },
-              { label: "News", href: "/news", icon: Newspaper },
-            ].map((page) => {
-              const Icon = page.icon;
-              return (
-                <a
-                  key={page.href}
-                  href={page.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex flex-col items-center gap-2 p-5 text-center hover:bg-slate-50 transition-colors group"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center group-hover:bg-sky-100 group-hover:text-sky-600 transition-colors">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <span className="text-sm font-medium text-slate-700 group-hover:text-sky-600">{page.label}</span>
-                  <span className="text-[10px] text-slate-400">Kelola</span>
-                </a>
-              );
-            })}
-          </div>
-        </div>
       </div>
     </AdminLayout>
   );
