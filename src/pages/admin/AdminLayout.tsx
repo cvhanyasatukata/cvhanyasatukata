@@ -55,12 +55,12 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
     {
       title: "Manajemen Konten",
       items: [
-        { path: "#perusahaan", label: "Perusahaan", icon: Users, children: [
-          { path: "/perusahaan#profil", label: "Profil Perusahaan", icon: Users },
-          { path: "/perusahaan#visi-misi", label: "Visi & Misi", icon: Target },
-          { path: "/perusahaan#nilai-inti", label: "Nilai Inti", icon: Award },
-          { path: "/perusahaan#struktur", label: "Struktur Organisasi", icon: Network },
-          { path: "/perusahaan#strategi", label: "Strategi Bisnis", icon: LineChart },
+        { path: "/admin/perusahaan", label: "Perusahaan", icon: Users, children: [
+          { path: "/admin/perusahaan?section=profil", label: "Profil Perusahaan", icon: Users },
+          { path: "/admin/perusahaan?section=visi-misi", label: "Visi & Misi", icon: Target },
+          { path: "/admin/perusahaan?section=nilai-inti", label: "Nilai Inti", icon: Award },
+          { path: "/admin/perusahaan?section=struktur", label: "Struktur Organisasi", icon: Network },
+          { path: "/admin/perusahaan?section=strategi", label: "Strategi Bisnis", icon: LineChart },
         ]},
         { path: "/admin/proyek", label: "Proyek", icon: FolderKanban },
         { path: "/admin/pelayanan", label: "Pelayanan", icon: Truck },
