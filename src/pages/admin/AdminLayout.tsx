@@ -4,7 +4,6 @@ import React, { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Home,
-  Users,
   FolderKanban,
   Truck,
   Briefcase,
@@ -37,7 +36,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   const [profileOpen, setProfileOpen] = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(true);
 
-  // Menu items - navigasi panel admin
+  // Menu items - navigasi panel admin (ringkas, hanya menu utama)
   const menuSections = [
     {
       title: "Beranda",
@@ -52,17 +51,6 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         { path: "/admin/pelayanan", label: "Pelayanan", icon: Truck },
         { path: "/admin/karir", label: "Karir", icon: Briefcase },
         { path: "/admin/news", label: "Berita", icon: Newspaper },
-      ],
-    },
-    {
-      title: "Situs Publik",
-      items: [
-        { path: "/", label: "HOME", icon: Home, external: true },
-        { path: "/perusahaan", label: "Perusahaan", icon: Users, external: true },
-        { path: "/proyek", label: "Proyek", icon: FolderKanban, external: true },
-        { path: "/pelayanan", label: "Pelayanan", icon: Truck, external: true },
-        { path: "/karir", label: "Karir", icon: Briefcase, external: true },
-        { path: "/news", label: "Berita", icon: Newspaper, external: true },
       ],
     },
   ];
