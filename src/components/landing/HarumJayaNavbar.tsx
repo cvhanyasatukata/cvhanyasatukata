@@ -133,16 +133,37 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
             <span>HOME</span>
           </Link>
 
-          {/* PERUSAHAAN - Direct Link */}
-          <Link
-            to="/perusahaan"
-            className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
-              isActive("/perusahaan") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
-            }`}
-          >
-            <span>PERUSAHAAN</span>
-            <Users className="w-3.5 h-3.5 text-sky-400" />
-          </Link>
+          {/* PERUSAHAAN - Dropdown */}
+          <div className="relative" ref={perusahaanRef}>
+            <button
+              onClick={() => setPerusahaanOpen(!perusahaanOpen)}
+              className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
+                isActive("/perusahaan") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
+              }`}
+            >
+              <span>PERUSAHAAN</span>
+              <ChevronDown className={`w-3.5 h-3.5 text-sky-400 transition-transform ${perusahaanOpen ? "rotate-180" : ""}`} />
+            </button>
+            {perusahaanOpen && (
+              <div className="absolute left-0 top-full mt-0 w-56 bg-slate-900 border border-slate-700 rounded-lg shadow-xl overflow-hidden z-50">
+                <button onClick={() => handleDropdownNav("#profil")} className="w-full text-left px-4 py-2.5 text-xs text-slate-300 hover:bg-slate-800 hover:text-sky-400 flex items-center gap-2 transition-colors">
+                  <Users className="w-3.5 h-3.5" /> Profil Perusahaan
+                </button>
+                <button onClick={() => handleDropdownNav("#visi-misi")} className="w-full text-left px-4 py-2.5 text-xs text-slate-300 hover:bg-slate-800 hover:text-sky-400 flex items-center gap-2 transition-colors">
+                  <Eye className="w-3.5 h-3.5" /> Visi & Misi
+                </button>
+                <button onClick={() => handleDropdownNav("#nilai-inti")} className="w-full text-left px-4 py-2.5 text-xs text-slate-300 hover:bg-slate-800 hover:text-sky-400 flex items-center gap-2 transition-colors">
+                  <Trophy className="w-3.5 h-3.5" /> Nilai Inti
+                </button>
+                <button onClick={() => handleDropdownNav("#struktur")} className="w-full text-left px-4 py-2.5 text-xs text-slate-300 hover:bg-slate-800 hover:text-sky-400 flex items-center gap-2 transition-colors">
+                  <Network className="w-3.5 h-3.5" /> Struktur Organisasi
+                </button>
+                <button onClick={() => handleDropdownNav("#strategi")} className="w-full text-left px-4 py-2.5 text-xs text-slate-300 hover:bg-slate-800 hover:text-sky-400 flex items-center gap-2 transition-colors">
+                  <LineChart className="w-3.5 h-3.5" /> Strategi Bisnis
+                </button>
+              </div>
+            )}
+          </div>
 
           {/* PROYEK */}
           <Link to="/proyek" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/proyek") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`}>
