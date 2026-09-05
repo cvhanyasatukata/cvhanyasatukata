@@ -10,6 +10,7 @@ import {
   ArrowUpRight,
   ArrowDownRight,
   Briefcase,
+  Newspaper,
 } from "lucide-react";
 
 const stats = [
