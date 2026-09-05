@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Eye, EyeOff, Lock, User, AlertCircle, CheckCircle } from "lucide-react";
 import { HskLogo } from "@/components/landing/HskLogo";
+import { supabase } from "@/integrations/supabase/client";
 
 const AdminLogin: React.FC = () => {
   const navigate = useNavigate();
@@ -23,20 +24,30 @@ const AdminLogin: React.FC = () => {
     setSuccess(false);
     setLoading(true);
 
-    // Simulasi validasi - hapus setTimeout untuk respons instan
     try {
-      if (username.trim() === "cvhanyasatukata@gmail.com" && password.trim() === "Hanyasatukata@2026") {
-        // Set localStorage SEBELUM navigasi
+      // Ambil user dari Supabase
+      const { data, error: fetchError } = await supabase
+        .from("admin_users")
+        .select("email, password")
+        .eq("email", username.trim())
+        .single();
+
+      if (fetchError || !data) {
+        setError("Email atau password salah!");
+        setLoading(false);
+        return;
+      }
+
+      // Validasi password
+      if (data.password === password) {
         localStorage.setItem("adminLoggedIn", "true");
-        localStorage.setItem("adminUsername", "admin");
+        localStorage.setItem("adminUsername", username.trim());
         setSuccess(true);
-        
-        // Navigasi setelah state update
         setTimeout(() => {
           navigate("/admin/dashboard", { replace: true });
         }, 100);
       } else {
-        setError("Username atau password salah! Periksa kembali kredensial Anda.");
+        setError("Email atau password salah!");
       }
     } catch (err) {
       setError("Terjadi kesalahan sistem. Coba lagi.");
