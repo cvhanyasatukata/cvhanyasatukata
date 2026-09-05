@@ -1,13 +1,13 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import AdminLayout from "./AdminLayout";
 import { FolderKanban, Plus, Edit2, Trash2, Eye, Save, X, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { dataStore, useSupabaseData, Project, ProjectIconKey } from "@/lib/dataStore";
 import { showSuccess, showError } from "@/utils/toast";
-import { AdminHeader } from "@/components/admin/AdminHeader";
 
 const ICON_OPTIONS: { value: ProjectIconKey; label: string }[] = [
   { value: "sd", label: "Sekolah" },
