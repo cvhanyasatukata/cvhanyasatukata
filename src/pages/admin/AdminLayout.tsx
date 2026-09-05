@@ -17,7 +17,8 @@ import {
   FileText,
   Image,
   MessageSquare,
-  ChevronDown
+  ChevronDown,
+  Loader2
 } from "lucide-react";
 import { HskLogo } from "@/components/landing/HskLogo";
 
@@ -38,51 +39,82 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [checkingAuth, setCheckingAuth] = useState(true);
 
   // Menu items - navigasi panel admin
-    const menuSections = [
-      {
-        title: "Beranda",
-        items: [
-          { path: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
-        ],
-      },
-      {
-        title: "Manajemen Konten",
-        items: [
-          { path: "/admin/proyek", label: "Proyek", icon: FolderKanban },
-          { path: "/admin/pelayanan", label: "Pelayanan", icon: Truck },
-          { path: "/admin/karir", label: "Karir", icon: Briefcase },
-          { path: "/admin/news", label: "Berita", icon: Newspaper },
-        ],
-      },
-      {
-        title: "Situs Publik",
-        items: [
-          { path: "/", label: "HOME", icon: Home, external: true },
-          { path: "/perusahaan", label: "Perusahaan", icon: Users, external: true },
-          { path: "/proyek", label: "Proyek", icon: FolderKanban, external: true },
-          { path: "/pelayanan", label: "Pelayanan", icon: Truck, external: true },
-          { path: "/karir", label: "Karir", icon: Briefcase, external: true },
-          { path: "/news", label: "Berita", icon: Newspaper, external: true },
-        ],
-      },
-    ];
+  const menuSections = [
+    {
+      title: "Beranda",
+      items: [
+        { path: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
+      ],
+    },
+    {
+      title: "Manajemen Konten",
+      items: [
+        { path: "/admin/proyek", label: "Proyek", icon: FolderKanban },
+        { path: "/admin/pelayanan", label: "Pelayanan", icon: Truck },
+        { path: "/admin/karir", label: "Karir", icon: Briefcase },
+        { path: "/admin/news", label: "Berita", icon: Newspaper },
+      ],
+    },
+    {
+      title: "Situs Publik",
+      items: [
+        { path: "/", label: "HOME", icon: Home, external: true },
+        { path: "/perusahaan", label: "Perusahaan", icon: Users, external: true },
+        { path: "/proyek", label: "Proyek", icon: FolderKanban, external: true },
+        { path: "/pelayanan", label: "Pelayanan", icon: Truck, external: true },
+        { path: "/karir", label: "Karir", icon: Briefcase, external: true },
+        { path: "/news", label: "Berita", icon: Newspaper, external: true },
+      ],
+    },
+  ];
 
-  // Check if logged in
+  // Check if logged in - with proper handling
   useEffect(() => {
-    const isLoggedIn = localStorage.getItem("adminLoggedIn");
-    if (!isLoggedIn) {
-      navigate("/admin/login");
-    }
+    const checkAuth = () => {
+      try {
+        const isLoggedIn = localStorage.getItem("adminLoggedIn");
+        if (!isLoggedIn) {
+          navigate("/admin/login", { replace: true });
+        }
+      } catch (error) {
+        // localStorage not available
+        navigate("/admin/login", { replace: true });
+      } finally {
+        setCheckingAuth(false);
+      }
+    };
+
+    // Small delay to ensure localStorage is ready
+    const timer = setTimeout(checkAuth, 100);
+    return () => clearTimeout(timer);
   }, [navigate]);
 
   const handleLogout = () => {
-    localStorage.removeItem("adminLoggedIn");
-    navigate("/admin/login");
+    try {
+      localStorage.removeItem("adminLoggedIn");
+      localStorage.removeItem("adminUsername");
+    } catch (error) {
+      // localStorage not available
+    }
+    navigate("/admin/login", { replace: true });
   };
 
   const isActive = (path: string) => location.pathname === path;
+
+  // Show loading while checking auth
+  if (checkingAuth) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+        <div className="text-center">
+          <Loader2 className="w-8 h-8 text-sky-600 animate-spin mx-auto mb-2" />
+          <p className="text-slate-600 text-sm">Memeriksa status login...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-slate-50 flex">
