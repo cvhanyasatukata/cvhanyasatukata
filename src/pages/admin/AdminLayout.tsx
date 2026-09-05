@@ -177,10 +177,9 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
                           </svg>
                         </a>
                       ) : (
-                        <Link
-                          to={item.path}
+                        <button
                           onClick={() => setSidebarOpen(false)}
-                          className={`flex items-center justify-between gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
+                          className={`w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
                             isActive(item.path)
                               ? "bg-sky-600 text-white shadow-md"
                               : "text-slate-300 hover:bg-slate-800 hover:text-sky-400"
@@ -197,7 +196,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
                               {item.badge}
                             </span>
                           )}
-                        </Link>
+                        </button>
                       )}
                     </li>
                   );
