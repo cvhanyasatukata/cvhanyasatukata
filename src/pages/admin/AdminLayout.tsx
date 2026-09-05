@@ -176,6 +176,38 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                           </svg>
                         </a>
+                      ) : item.children && item.children.length > 0 ? (
+                        <div>
+                          <button
+                            onClick={() => setPerusahaanOpen(!perusahaanOpen)}
+                            className="w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-sky-400 transition-colors"
+                          >
+                            <span className="flex items-center gap-2.5">
+                              <Icon className="w-4 h-4" />
+                              <span className="uppercase tracking-wider">{item.label}</span>
+                            </span>
+                            <ChevronDown className={`w-3 h-3 transition-transform ${perusahaanOpen ? "rotate-180" : ""}`} />
+                          </button>
+                          {perusahaanOpen && (
+                            <ul className="ml-4 mt-1 space-y-0.5 border-l border-slate-700 pl-3">
+                              {item.children?.map((child: any) => {
+                                const ChildIcon = child.icon;
+                                return (
+                                  <li key={child.path}>
+                                    <a
+                                      href={child.path}
+                                      onClick={() => setSidebarOpen(false)}
+                                      className="flex items-center gap-2 px-3 py-1.5 rounded text-[11px] text-slate-400 hover:text-sky-400 hover:bg-slate-800/50 transition-colors"
+                                    >
+                                      <ChildIcon className="w-3 h-3" />
+                                      <span>{child.label}</span>
+                                    </a>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          )}
+                        </div>
                       ) : (
                         <Link
                           to={item.path}
