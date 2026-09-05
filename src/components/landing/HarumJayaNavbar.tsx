@@ -31,7 +31,9 @@ import {
   Wrench,
   ShoppingCart,
   Package,
-  Car
+  Car,
+  Target,
+  LineChart
 } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
 
