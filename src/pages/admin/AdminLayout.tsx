@@ -194,14 +194,14 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
                                 const ChildIcon = child.icon;
                                 return (
                                   <li key={child.path}>
-                                    <Link
-                                      to={child.path}
+                                    <a
+                                      href={child.path}
                                       onClick={() => setSidebarOpen(false)}
                                       className="flex items-center gap-2 px-3 py-1.5 rounded text-[11px] text-slate-400 hover:text-sky-400 hover:bg-slate-800/50 transition-colors"
                                     >
                                       <ChildIcon className="w-3 h-3" />
                                       <span>{child.label}</span>
-                                    </Link>
+                                    </a>
                                   </li>
                                 );
                               })}
