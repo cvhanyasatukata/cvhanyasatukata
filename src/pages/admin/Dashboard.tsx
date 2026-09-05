@@ -9,6 +9,7 @@ import {
   Calendar,
   ArrowUpRight,
   ArrowDownRight,
+  Briefcase,
 } from "lucide-react";
 
 const stats = [
