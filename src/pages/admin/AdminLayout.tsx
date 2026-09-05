@@ -55,7 +55,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
     {
       title: "Manajemen Konten",
       items: [
-        { path: "/perusahaan", label: "Perusahaan", icon: Users, children: [
+        { path: "#perusahaan", label: "Perusahaan", icon: Users, children: [
           { path: "/perusahaan#profil", label: "Profil Perusahaan", icon: Users },
           { path: "/perusahaan#visi-misi", label: "Visi & Misi", icon: Target },
           { path: "/perusahaan#nilai-inti", label: "Nilai Inti", icon: Award },
