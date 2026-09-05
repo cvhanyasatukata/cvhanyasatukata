@@ -13,7 +13,13 @@ import {
   X,
   LayoutDashboard,
   ChevronDown,
-  Loader2
+  Loader2,
+  Users,
+  Eye,
+  Target,
+  Award,
+  Network,
+  LineChart
 } from "lucide-react";
 import { HskLogo } from "@/components/landing/HskLogo";
 
@@ -27,6 +33,7 @@ interface MenuItem {
   icon: React.ElementType;
   badge?: number;
   external?: boolean;
+  children?: MenuItem[];
 }
 
 const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
@@ -35,8 +42,9 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(true);
+  const [perusahaanOpen, setPerusahaanOpen] = useState(false);
 
-  // Menu items - navigasi panel admin (ringkas, hanya menu utama)
+  // Menu items - navigasi panel admin
   const menuSections = [
     {
       title: "Beranda",
@@ -51,6 +59,23 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         { path: "/admin/pelayanan", label: "Pelayanan", icon: Truck },
         { path: "/admin/karir", label: "Karir", icon: Briefcase },
         { path: "/admin/news", label: "Berita", icon: Newspaper },
+      ],
+    },
+    {
+      title: "Profil Perusahaan",
+      items: [
+        {
+          path: "/perusahaan",
+          label: "Profil Perusahaan",
+          icon: Users,
+          children: [
+            { path: "/perusahaan?view=profil#profil", label: "Profil", icon: Users },
+            { path: "/perusahaan?view=visi-misi#visi-misi", label: "Visi Misi", icon: Target },
+            { path: "/perusahaan?view=nilai-inti#nilai-inti", label: "Nilai Inti", icon: Award },
+            { path: "/perusahaan?view=struktur#struktur", label: "Struktur", icon: Network },
+            { path: "/perusahaan?view=strategi#strategi", label: "Strategi Bisnis", icon: LineChart },
+          ]
+        },
       ],
     },
     {
