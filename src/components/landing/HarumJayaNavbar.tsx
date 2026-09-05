@@ -213,7 +213,27 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
       {mobileMenuOpen && (
         <div className="lg:hidden bg-[#0f172a] border-t border-slate-800 px-4 py-4 space-y-2 text-sm max-h-[80vh] overflow-y-auto">
           <Link to="/" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-sky-400 font-semibold">HOME</Link>
-          <Link to="/perusahaan" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">PERUSAHAAN</Link>
+          
+          {/* PERUSAHAAN Mobile Dropdown */}
+          <div>
+            <button
+              onClick={() => setPerusahaanOpen(!perusahaanOpen)}
+              className="flex items-center justify-between w-full py-1.5 text-slate-200"
+            >
+              <span>PERUSAHAAN</span>
+              <ChevronDown className={`w-4 h-4 transition-transform ${perusahaanOpen ? "rotate-180" : ""}`} />
+            </button>
+            {perusahaanOpen && (
+              <div className="pl-4 mt-1 space-y-1 border-l border-slate-700">
+                <button onClick={() => { handleDropdownNav("#profil"); setPerusahaanOpen(false); }} className="block py-1.5 text-xs text-slate-400 hover:text-sky-400">Profil Perusahaan</button>
+                <button onClick={() => { handleDropdownNav("#visi-misi"); setPerusahaanOpen(false); }} className="block py-1.5 text-xs text-slate-400 hover:text-sky-400">Visi & Misi</button>
+                <button onClick={() => { handleDropdownNav("#nilai-inti"); setPerusahaanOpen(false); }} className="block py-1.5 text-xs text-slate-400 hover:text-sky-400">Nilai Inti</button>
+                <button onClick={() => { handleDropdownNav("#struktur"); setPerusahaanOpen(false); }} className="block py-1.5 text-xs text-slate-400 hover:text-sky-400">Struktur Organisasi</button>
+                <button onClick={() => { handleDropdownNav("#strategi"); setPerusahaanOpen(false); }} className="block py-1.5 text-xs text-slate-400 hover:text-sky-400">Strategi Bisnis</button>
+              </div>
+            )}
+          </div>
+          
           <Link to="/proyek" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">PROYEK</Link>
           <Link to="/pelayanan" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">PELAYANAN</Link>
           <Link to="/karir" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">KARIR</Link>
