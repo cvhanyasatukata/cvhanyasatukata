@@ -131,51 +131,16 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
             <span>HOME</span>
           </Link>
 
-          {/* PERUSAHAAN - Click to open */}
-          <div className="relative" ref={perusahaanRef}>
-            <button
-              onClick={() => setPerusahaanOpen(!perusahaanOpen)}
-              className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
-                isActive("/perusahaan") || perusahaanOpen ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
-              }`}
-            >
-              <span>PERUSAHAAN</span>
-              <Users className="w-3.5 h-3.5 text-sky-400" />
-              <ChevronDown className={`w-3 h-3 text-slate-400 transition-transform duration-200 ${perusahaanOpen ? "rotate-180" : ""}`} />
-            </button>
-
-            <div
-              className={`absolute left-0 top-full bg-[#0f172a] text-slate-200 w-64 shadow-2xl py-2 border-t-2 border-sky-500 rounded-b-lg transition-all duration-200 z-50 ${
-                perusahaanOpen
-                  ? "opacity-100 translate-y-0 visible"
-                  : "opacity-0 -translate-y-2 invisible pointer-events-none"
-              }`}
-            >
-              <div className="px-3 py-2 mb-1 border-b border-slate-800">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-sky-400">Tentang Kami</p>
-              </div>
-              <button onClick={() => handleDropdownNav('#profil', 'profil')} className="flex items-center gap-3 w-full text-left px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
-                <Users className="w-4 h-4 text-sky-400" />
-                <span>Profil Perusahaan</span>
-              </button>
-              <button onClick={() => handleDropdownNav('#visi-misi', 'visi-misi')} className="flex items-center gap-3 w-full text-left px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
-                <Eye className="w-4 h-4 text-sky-400" />
-                <span>Visi & Misi</span>
-              </button>
-              <button onClick={() => handleDropdownNav('#nilai-inti', 'nilai-inti')} className="flex items-center gap-3 w-full text-left px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
-                <Trophy className="w-4 h-4 text-sky-400" />
-                <span>Nilai Inti Perusahaan</span>
-              </button>
-              <button onClick={() => handleDropdownNav('#struktur', 'struktur')} className="flex items-center gap-3 w-full text-left px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
-                <Network className="w-4 h-4 text-sky-400" />
-                <span>Struktur Organisasi</span>
-              </button>
-              <button onClick={() => handleDropdownNav('#strategi', 'strategi')} className="flex items-center gap-3 w-full text-left px-4 py-2.5 hover:bg-slate-800 hover:text-sky-400 transition-colors text-xs">
-                <Lightbulb className="w-4 h-4 text-sky-400" />
-                <span>Strategi Bisnis</span>
-              </button>
-            </div>
-          </div>
+          {/* PERUSAHAAN - Direct Link */}
+          <Link
+            to="/perusahaan"
+            className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
+              isActive("/perusahaan") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
+            }`}
+          >
+            <span>PERUSAHAAN</span>
+            <Users className="w-3.5 h-3.5 text-sky-400" />
+          </Link>
 
           {/* PROYEK */}
           <Link to="/proyek" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/proyek") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`}>
@@ -248,48 +213,10 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
       {mobileMenuOpen && (
         <div className="lg:hidden bg-[#0f172a] border-t border-slate-800 px-4 py-4 space-y-2 text-sm max-h-[80vh] overflow-y-auto">
           <Link to="/" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-sky-400 font-semibold">HOME</Link>
-
-          <div className="py-1.5">
-            <button
-              onClick={() => setPerusahaanOpen(!perusahaanOpen)}
-              className="flex items-center justify-between w-full text-slate-200 font-semibold"
-            >
-              <span>PERUSAHAAN</span>
-              <ChevronDown className={`w-4 h-4 transition-transform ${perusahaanOpen ? "rotate-180" : ""}`} />
-            </button>
-            <div className={`pl-4 mt-2 space-y-1 border-l-2 border-sky-500 ${perusahaanOpen ? "block" : "hidden"}`}>
-              <button onClick={() => { handleDropdownNav('#profil', 'profil'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Profil Perusahaan</button>
-              <button onClick={() => { handleDropdownNav('#visi-misi', 'visi-misi'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Visi &amp; Misi</button>
-              <button onClick={() => { handleDropdownNav('#nilai-inti', 'nilai-inti'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Nilai Inti Perusahaan</button>
-              <button onClick={() => { handleDropdownNav('#struktur', 'struktur'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Struktur Organisasi</button>
-              <button onClick={() => { handleDropdownNav('#strategi', 'strategi'); setMobileMenuOpen(false); }} className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400">Strategi Bisnis</button>
-            </div>
-          </div>
-
+          <Link to="/perusahaan" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">PERUSAHAAN</Link>
           <Link to="/proyek" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">PROYEK</Link>
           <Link to="/pelayanan" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">PELAYANAN</Link>
-
-          <div className="py-1.5">
-            <button
-              onClick={() => setKarirOpen(!karirOpen)}
-              className="flex items-center justify-between w-full text-slate-200 font-semibold"
-            >
-              <span>KARIR</span>
-              <ChevronDown className={`w-4 h-4 transition-transform ${karirOpen ? "rotate-180" : ""}`} />
-            </button>
-            <div className={`pl-4 mt-2 space-y-1 border-l-2 border-sky-500 ${karirOpen ? "block" : "hidden"}`}>
-              {karirJobs.map((job) => (
-                <button
-                  key={job.slug}
-                  onClick={() => { handleKarirNav(job.slug); setMobileMenuOpen(false); }}
-                  className="block w-full text-left py-1 text-xs text-slate-300 hover:text-sky-400"
-                >
-                  {job.name}
-                </button>
-              ))}
-            </div>
-          </div>
-
+          <Link to="/karir" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">KARIR</Link>
           <Link to="/news" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">NEWS</Link>
 
           <form onSubmit={handleSearch} className="relative pt-2 border-t border-slate-800 mt-2">
