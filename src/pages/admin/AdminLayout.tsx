@@ -39,35 +39,35 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
 
-  // Menu items - sinkron dengan navigasi publik
-  const menuSections = [
-    {
-      title: "Beranda",
-      items: [
-        { path: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
-      ],
-    },
-    {
-      title: "Konten Utama",
-      items: [
-        { path: "/", label: "HOME", icon: Home, external: true },
-        { path: "/perusahaan", label: "PERUSAHAAN", icon: Users, external: true },
-        { path: "/proyek", label: "PROYEK", icon: FolderKanban, external: true },
-        { path: "/pelayanan", label: "PELAYANAN", icon: Truck, external: true },
-        { path: "/karir", label: "KARIR", icon: Briefcase, external: true },
-        { path: "/news", label: "NEWS", icon: Newspaper, external: true },
-      ],
-    },
-    {
-      title: "Manajemen Data",
-      items: [
-        { path: "/admin/proyek", label: "Data Proyek", icon: FolderKanban },
-        { path: "/admin/pelayanan", label: "Data Pelayanan", icon: Truck },
-        { path: "/admin/karir", label: "Lowongan Kerja", icon: Briefcase },
-        { path: "/admin/news", label: "Berita", icon: Newspaper },
-      ],
-    },
-  ];
+  // Menu items - navigasi panel admin
+    const menuSections = [
+      {
+        title: "Beranda",
+        items: [
+          { path: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
+        ],
+      },
+      {
+        title: "Manajemen Konten",
+        items: [
+          { path: "/admin/proyek", label: "Proyek", icon: FolderKanban },
+          { path: "/admin/pelayanan", label: "Pelayanan", icon: Truck },
+          { path: "/admin/karir", label: "Karir", icon: Briefcase },
+          { path: "/admin/news", label: "Berita", icon: Newspaper },
+        ],
+      },
+      {
+        title: "Situs Publik",
+        items: [
+          { path: "/", label: "HOME", icon: Home, external: true },
+          { path: "/perusahaan", label: "Perusahaan", icon: Users, external: true },
+          { path: "/proyek", label: "Proyek", icon: FolderKanban, external: true },
+          { path: "/pelayanan", label: "Pelayanan", icon: Truck, external: true },
+          { path: "/karir", label: "Karir", icon: Briefcase, external: true },
+          { path: "/news", label: "Berita", icon: Newspaper, external: true },
+        ],
+      },
+    ];
 
   // Check if logged in
   useEffect(() => {
