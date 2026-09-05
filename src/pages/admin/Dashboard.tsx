@@ -13,7 +13,8 @@ import {
   Calendar,
   ArrowUpRight,
   ArrowDownRight,
-  Home
+  Home,
+  Truck
 } from "lucide-react";
 
 const stats = [
