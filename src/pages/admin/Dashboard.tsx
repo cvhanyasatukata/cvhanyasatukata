@@ -11,6 +11,7 @@ import {
   ArrowDownRight,
   Briefcase,
   Newspaper,
+  FolderKanban,
 } from "lucide-react";
 
 const stats = [
