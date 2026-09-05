@@ -137,23 +137,6 @@ const AdminLogin: React.FC = () => {
               </Button>
             </form>
 
-            <div className="mt-6 p-4 bg-slate-50 rounded-lg border border-slate-200">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Demo Login:</p>
-                          <div className="space-y-1.5">
-                            <p className="text-xs text-slate-600">Username: <span className="font-mono font-bold">cvhanyasatukata@gmail.com</span></p>
-                            <p className="text-xs text-slate-600">Password: <span className="font-mono font-bold">Hanyasatukata@2026</span></p>
-                          </div>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="mt-3 w-full"
-                onClick={fillDemo}
-                disabled={loading}
-              >
-                Isi Otomatis Demo
-              </Button>
-            </div>
           </div>
 
           <div className="px-8 py-4 bg-slate-50 border-t border-slate-200 text-center">
