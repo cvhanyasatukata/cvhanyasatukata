@@ -28,8 +28,8 @@ const AdminLogin: React.FC = () => {
       // Ambil user dari Supabase
       const { data, error: fetchError } = await supabase
         .from("admin_users")
-        .select("email, password")
-        .eq("email", username.trim())
+        .select("*")
+        .or(`email.eq.${username.trim()},username.eq.${username.trim()}`)
         .single();
 
       if (fetchError || !data) {
@@ -37,6 +37,10 @@ const AdminLogin: React.FC = () => {
         setLoading(false);
         return;
       }
+
+      console.log("Found user:", data);
+      console.log("Input password:", password);
+      console.log("DB password:", data.password);
 
       // Validasi password
       if (data.password === password) {
