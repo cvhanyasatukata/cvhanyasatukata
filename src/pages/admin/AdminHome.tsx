@@ -142,6 +142,7 @@ const HeroSection: React.FC = () => {
   const handleSave = () => {
     try {
       localStorage.setItem(STORAGE_KEYS.hero, JSON.stringify(form));
+      window.dispatchEvent(new Event("hsk_home_updated"));
     } catch { /* ignore */ }
     setIsEditing(false);
     alert("Perubahan Hero disimpan!");
@@ -243,6 +244,7 @@ const AboutSection: React.FC = () => {
   const handleSave = () => {
     try {
       localStorage.setItem(STORAGE_KEYS.about, JSON.stringify(form));
+      window.dispatchEvent(new Event("hsk_home_updated"));
     } catch { /* ignore */ }
     setIsEditing(false);
     alert("Perubahan About disimpan!");
@@ -380,6 +382,7 @@ const MapsSection: React.FC = () => {
   const handleSave = () => {
     try {
       localStorage.setItem(STORAGE_KEYS.maps, JSON.stringify(form));
+      window.dispatchEvent(new Event("hsk_home_updated"));
     } catch { /* ignore */ }
     setIsEditing(false);
     alert("Perubahan Maps disimpan!");
@@ -476,6 +479,7 @@ const HeaderSection: React.FC = () => {
   const handleSave = () => {
     try {
       localStorage.setItem(STORAGE_KEYS.header, JSON.stringify(form));
+      window.dispatchEvent(new Event("hsk_home_updated"));
     } catch { /* ignore */ }
     setIsEditing(false);
     alert("Perubahan Header disimpan!");
@@ -568,6 +572,7 @@ const FooterSection: React.FC = () => {
   const handleSave = () => {
     try {
       localStorage.setItem(STORAGE_KEYS.footer, JSON.stringify(form));
+      window.dispatchEvent(new Event("hsk_home_updated"));
     } catch { /* ignore */ }
     setIsEditing(false);
     alert("Perubahan Footer disimpan!");
