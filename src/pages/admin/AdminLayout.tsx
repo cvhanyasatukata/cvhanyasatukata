@@ -71,7 +71,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
     {
       title: "Halaman Publik",
       items: [
-        { path: "/", label: "Halaman Publik", icon: Home, external: true },
+        { path: "/", label: "Home (Halaman Utama)", icon: Home, external: true },
       ],
     },
   ];
@@ -296,17 +296,18 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
                 href="/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-sky-600 px-3 py-1.5 rounded-md border border-slate-200 hover:border-sky-500 transition-colors"
+                className="flex items-center gap-1.5 text-xs font-bold text-white bg-sky-600 hover:bg-sky-700 px-3 py-2 rounded-md transition-colors"
+                title="Buka Halaman Utama Website"
               >
-                <Home className="w-3.5 h-3.5" />
-                Lihat Website
+                <Home className="w-4 h-4" />
+                <span className="hidden sm:inline">HOME</span>
               </a>
               <button
                 onClick={handleLogout}
-                className="flex items-center gap-1.5 text-xs font-medium text-red-600 hover:text-white hover:bg-red-600 px-3 py-1.5 rounded-md border border-red-200 hover:border-red-600 transition-colors"
+                className="flex items-center gap-1.5 text-xs font-medium text-red-600 hover:text-white hover:bg-red-600 px-3 py-2 rounded-md border border-red-200 hover:border-red-600 transition-colors"
               >
                 <LogOut className="w-3.5 h-3.5" />
-                Logout
+                <span className="hidden sm:inline">Logout</span>
               </button>
             </div>
           </div>
