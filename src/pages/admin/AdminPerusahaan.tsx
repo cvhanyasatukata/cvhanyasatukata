@@ -231,7 +231,7 @@ const AdminPerusahaan: React.FC = () => {
             <h1 className="text-2xl font-bold text-slate-900">Kelola Halaman Perusahaan</h1>
             <p className="text-sm text-slate-500 mt-1">Edit konten halaman perusahaan</p>
           </div>
-          {!isEditing && (
+          {!isEditing && activeSection !== "nilai-inti" && (
             <button onClick={() => setIsEditing(true)} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">
               Edit Konten
             </button>
@@ -283,12 +283,8 @@ const AdminPerusahaan: React.FC = () => {
 
             {activeSection === "nilai-inti" && (
               <NilaiIntiSection
-                isEditing={isEditing}
                 formData={formData}
                 setFormData={setFormData}
-                onSave={handleSave}
-                onCancel={() => setIsEditing(false)}
-                onEdit={() => setIsEditing(true)}
                 reviewForm={reviewForm}
                 setReviewForm={setReviewForm}
                 fileInputRef={fileInputRef}
@@ -425,7 +421,9 @@ const VisiMisiSection: React.FC<SectionProps> = ({ isEditing, formData, setFormD
   </div>
 );
 
-interface NilaiIntiSectionProps extends SectionProps {
+interface NilaiIntiSectionProps {
+  formData: Record<string, any>;
+  setFormData: React.Dispatch<React.SetStateAction<Record<string, any>>>;
   reviewForm: { name: string; project: string; review: string; rating: number; photoPreviews: string[] };
   setReviewForm: React.Dispatch<React.SetStateAction<{ name: string; project: string; review: string; rating: number; photoPreviews: string[] }>>;
   fileInputRef: React.RefObject<HTMLInputElement>;
@@ -439,33 +437,191 @@ interface NilaiIntiSectionProps extends SectionProps {
 }
 
 const NilaiIntiSection: React.FC<NilaiIntiSectionProps> = ({
-  isEditing, formData, setFormData, onSave, onCancel, onEdit,
+  formData, setFormData,
   reviewForm, setReviewForm, fileInputRef, handlePhotoChange, removePhoto,
   handleSubmitReview, handleEditReview, handleDeleteReview, editingReviewId, handleCancelReviewForm
 }) => {
   const reviews: any[] = formData.googleReviews || [];
 
+  // Local state for editing 6 Nilai Inti (independent from Google Reviews editing)
+  const [isEditingNilaiInti, setIsEditingNilaiInti] = useState(false);
+  const [editingNilaiInti, setEditingNilaiInti] = useState<any[]>([]);
+
+  // Local state for editing Google Reviews
+  const [isEditingReviews, setIsEditingReviews] = useState(false);
+
+  const handleStartEditNilaiInti = () => {
+    setEditingNilaiInti(JSON.parse(JSON.stringify(formData.nilaiInti || [])));
+    setIsEditingNilaiInti(true);
+  };
+
+  const handleSaveNilaiInti = () => {
+    setFormData((prev) => ({ ...prev, nilaiInti: editingNilaiInti }));
+    try {
+      localStorage.setItem("hsk_nilai_inti", JSON.stringify(editingNilaiInti));
+    } catch { /* ignore */ }
+    setIsEditingNilaiInti(false);
+  };
+
+  const handleCancelNilaiInti = () => {
+    setIsEditingNilaiInti(false);
+  };
+
+  const handleStartEditReviews = () => {
+    setIsEditingReviews(true);
+  };
+
+  const handleCancelReviews = () => {
+    setIsEditingReviews(false);
+    setReviewForm({ name: "", project: "", review: "", rating: 5, photoPreviews: [] });
+    setEditingReviewId(null);
+  };
+
+  const nilaiInti = formData.nilaiInti || [
+    { id: 1, title: "Integritas Mutlak", desc: "Satu kata dengan perbuatan." },
+    { id: 2, title: "Mutu Tanpa Tawar", desc: "Standar kualitas tertinggi." },
+    { id: 3, title: "Tepat Waktu", desc: "Proyek selesai sesuai jadwal." },
+    { id: 4, title: "Kepercayaan", desc: "Hubungan jangka panjang berbasis kepercayaan." },
+    { id: 5, title: "Inovasi Berkelanjutan", desc: "Terus belajar dan mengadopsi solusi terbaik." },
+    { id: 6, title: "Tim yang Solid", desc: "Setiap anggota tim saling mendukung." },
+  ];
+
   return (
     <div className="space-y-4">
       <h2 className="text-lg font-bold text-slate-900">Google Reviews</h2>
-      {isEditing ? (
-        <div className="space-y-4">
-          {/* Info: 6 Nilai Inti statis */}
-          <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
-            <p className="text-sm text-amber-800">
-              <strong>Catatan:</strong> Enam nilai inti (Integritas Mutlak, Mutu Tanpa Tawar, Tepat Waktu, Kepercayaan, Inovasi Berkelanjutan, Tim yang Solid) bersifat <strong>statis</strong> dan tidak dapat diubah dari panel ini. Hanya ulasan Google yang dapat dikelola di sini.
+
+      {/* ========== KARTU 1: NILAI INTI ========== */}
+      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <div className="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+          <h3 className="font-bold text-slate-900">Nilai Inti Perusahaan</h3>
+          {!isEditingNilaiInti ? (
+            <button
+              onClick={handleStartEditNilaiInti}
+              className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg text-sm font-medium"
+            >
+              Edit Konten
+            </button>
+          ) : (
+            <div className="flex gap-2">
+              <button
+                onClick={handleSaveNilaiInti}
+                className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg text-sm font-medium"
+              >
+                Simpan
+              </button>
+              <button
+                onClick={handleCancelNilaiInti}
+                className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg text-sm font-medium"
+              >
+                Batal
+              </button>
+            </div>
+          )}
+        </div>
+
+        {isEditingNilaiInti ? (
+          /* ---- MODE EDIT NILAI INTI ---- */
+          <div className="p-6 space-y-4">
+            <p className="text-xs text-slate-500 bg-blue-50 border border-blue-200 rounded-lg p-3">
+              Edit judul dan deskripsi keenam nilai inti. Perubahan disimpan ke localStorage dan akan tampil di halaman publik.
             </p>
+            {editingNilaiInti.map((item, idx) => (
+              <div key={item.id} className="bg-slate-50 rounded-lg p-4">
+                <label className="block text-xs font-bold text-slate-600 mb-2 uppercase tracking-wider">
+                  Nilai Inti #{idx + 1}
+                </label>
+                <input
+                  type="text"
+                  value={item.title || ""}
+                  onChange={(e) => {
+                    const updated = [...editingNilaiInti];
+                    updated[idx] = { ...updated[idx], title: e.target.value };
+                    setEditingNilaiInti(updated);
+                  }}
+                  className="w-full px-3 py-2 mb-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 text-sm font-bold"
+                  placeholder="Judul Nilai Inti"
+                />
+                <textarea
+                  value={item.desc || ""}
+                  onChange={(e) => {
+                    const updated = [...editingNilaiInti];
+                    updated[idx] = { ...updated[idx], desc: e.target.value };
+                    setEditingNilaiInti(updated);
+                  }}
+                  rows={2}
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 text-sm resize-none"
+                  placeholder="Deskripsi"
+                />
+              </div>
+            ))}
           </div>
+        ) : (
+          /* ---- MODE VIEW NILAI INTI ---- */
+          <div className="p-6">
+            <p className="text-sm text-slate-500 mb-4">Enam nilai inti sebagai fondasi perusahaan:</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {nilaiInti.map((item: any, idx: number) => (
+                <div key={item.id} className="flex items-start gap-3 bg-slate-50 rounded-lg p-3 border border-slate-100">
+                  <span className="text-sky-600 font-black text-lg flex-shrink-0 w-7 h-7 flex items-center justify-center bg-sky-100 rounded-full">
+                    {idx + 1}
+                  </span>
+                  <div>
+                    <p className="font-bold text-sm text-slate-900">{item.title}</p>
+                    <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
 
-          {/* Google Reviews Management */}
-          <div className="mt-2 pt-4 border-t border-slate-200">
-            <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
-              <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-              Google Reviews ({reviews.length} ulasan)
-            </h3>
+      {/* ========== KARTU 2: GOOGLE REVIEWS ========== */}
+      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <div className="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+          <h3 className="font-bold text-slate-900 flex items-center gap-2">
+            <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+            Google Reviews — {reviews.length} Ulasan
+          </h3>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => {
+                try {
+                  const saved = localStorage.getItem("hsk_reviews");
+                  if (saved) {
+                    setFormData((prev) => ({ ...prev, googleReviews: JSON.parse(saved) }));
+                  } else {
+                    setFormData((prev) => ({ ...prev, googleReviews: [] }));
+                  }
+                } catch { /* ignore */ }
+              }}
+              className="text-xs bg-slate-200 hover:bg-slate-300 text-slate-600 font-medium px-3 py-1.5 rounded-lg"
+            >
+              ↻ Refresh
+            </button>
+            {!isEditingReviews ? (
+              <button
+                onClick={handleStartEditReviews}
+                className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg text-sm font-medium"
+              >
+                Edit Reviews
+              </button>
+            ) : (
+              <button
+                onClick={handleCancelReviews}
+                className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg text-sm font-medium"
+              >
+                Selesai
+              </button>
+            )}
+          </div>
+        </div>
 
+        {isEditingReviews ? (
+          /* ---- MODE EDIT GOOGLE REVIEWS ---- */
+          <div className="p-6 space-y-4">
             {/* Review Form */}
-            <div className="bg-gradient-to-br from-sky-50 to-white border-2 border-sky-200 rounded-xl p-5 mb-6">
+            <div className="bg-gradient-to-br from-sky-50 to-white border-2 border-sky-200 rounded-xl p-5 mb-4">
               <div className="flex items-center gap-2 mb-4">
                 <div className="w-8 h-8 rounded-lg bg-sky-600 text-white flex items-center justify-center">
                   {editingReviewId ? <MessageSquare className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
@@ -557,9 +713,9 @@ const NilaiIntiSection: React.FC<NilaiIntiSectionProps> = ({
                         </div>
                       </div>
                     </div>
-                    <p className="text-xs text-slate-600 leading-relaxed mt-2 ml-13">{r.review}</p>
+                    <p className="text-xs text-slate-600 leading-relaxed mt-2">{r.review}</p>
                     {r.photos && r.photos.length > 0 && (
-                      <div className="flex gap-1.5 mt-2 ml-13">
+                      <div className="flex gap-1.5 mt-2">
                         {r.photos.map((photo: string, idx: number) => (
                           <img key={idx} src={photo} alt={`Foto ${idx + 1}`} className="w-12 h-12 object-cover rounded-lg border border-slate-200" />
                         ))}
@@ -575,51 +731,9 @@ const NilaiIntiSection: React.FC<NilaiIntiSectionProps> = ({
               </div>
             )}
           </div>
-
-          <div className="flex justify-end space-x-3 mt-4 pt-4 border-t">
-            <button onClick={onSave} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">Simpan Perubahan</button>
-            <button onClick={onCancel} className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium">Batal</button>
-          </div>
-        </div>
-      ) : (
-        <div className="space-y-6">
-          {/* Info bahwa 6 nilai inti statis */}
-          <div className="bg-slate-50 rounded-lg p-6 border border-slate-200">
-            <h3 className="font-bold text-slate-900 mb-3">Nilai Inti Perusahaan</h3>
-            <p className="text-sm text-slate-600 mb-3">Enam nilai inti berikut bersifat tetap dan menjadi fondasi perusahaan:</p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
-              <div className="flex items-start gap-2"><span className="text-sky-600 font-bold">1.</span><span className="text-slate-700"><strong>Integritas Mutlak</strong></span></div>
-              <div className="flex items-start gap-2"><span className="text-sky-600 font-bold">2.</span><span className="text-slate-700"><strong>Mutu Tanpa Tawar</strong></span></div>
-              <div className="flex items-start gap-2"><span className="text-sky-600 font-bold">3.</span><span className="text-slate-700"><strong>Tepat Waktu</strong></span></div>
-              <div className="flex items-start gap-2"><span className="text-sky-600 font-bold">4.</span><span className="text-slate-700"><strong>Kepercayaan</strong></span></div>
-              <div className="flex items-start gap-2"><span className="text-sky-600 font-bold">5.</span><span className="text-slate-700"><strong>Inovasi Berkelanjutan</strong></span></div>
-              <div className="flex items-start gap-2"><span className="text-sky-600 font-bold">6.</span><span className="text-slate-700"><strong>Tim yang Solid</strong></span></div>
-            </div>
-          </div>
-
-          {/* Google Reviews Preview */}
-          <div className="bg-slate-50 rounded-lg p-6 border border-slate-200">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="font-bold text-slate-900 flex items-center gap-2">
-                <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                Google Reviews — {reviews.length} Ulasan
-              </h3>
-              <button
-                onClick={() => {
-                  try {
-                    const saved = localStorage.getItem("hsk_reviews");
-                    if (saved) {
-                      setFormData((prev) => ({ ...prev, googleReviews: JSON.parse(saved) }));
-                    } else {
-                      setFormData((prev) => ({ ...prev, googleReviews: [] }));
-                    }
-                  } catch { /* ignore */ }
-                }}
-                className="text-xs bg-sky-100 hover:bg-sky-200 text-sky-700 font-medium px-3 py-1.5 rounded-lg"
-              >
-                ↻ Refresh dari Halaman Publik
-              </button>
-            </div>
+        ) : (
+          /* ---- MODE VIEW GOOGLE REVIEWS ---- */
+          <div className="p-6">
             {reviews.length > 0 ? (
               <div className="space-y-4">
                 {reviews.slice(0, 3).map((r) => (
@@ -666,15 +780,12 @@ const NilaiIntiSection: React.FC<NilaiIntiSectionProps> = ({
                   </div>
                   <h3 className="font-bold text-lg text-slate-900">Belum Ada Ulasan Google</h3>
                 </div>
-                <p className="text-xs text-slate-500 mb-4">Klik Edit Konten untuk menambahkan ulasan, atau ulasan akan muncul di sini setelah dikirim melalui halaman publik.</p>
+                <p className="text-xs text-slate-500">Klik "Edit Reviews" untuk menambahkan ulasan, atau ulasan akan muncul di sini setelah dikirim melalui halaman publik.</p>
               </div>
             )}
-            <button onClick={onEdit} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium mt-4">
-              Edit Konten
-            </button>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 };
