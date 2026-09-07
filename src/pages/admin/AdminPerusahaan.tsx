@@ -20,6 +20,20 @@ const AdminPerusahaan: React.FC = () => {
     resetFormData();
   }, [activeSection]);
 
+  // Dengarkan perubahan dari tab lain (storage event)
+  useEffect(() => {
+    const handleStorageChange = (e: StorageEvent) => {
+      if (e.key === "hsk_reviews" && activeSection === "nilai-inti") {
+        try {
+          const saved = e.newValue ? JSON.parse(e.newValue) : [];
+          setFormData((prev) => ({ ...prev, googleReviews: saved }));
+        } catch { /* ignore */ }
+      }
+    };
+    window.addEventListener("storage", handleStorageChange);
+    return () => window.removeEventListener("storage", handleStorageChange);
+  }, [activeSection]);
+
   const resetFormData = () => {
     switch (activeSection) {
       case "profil":
@@ -610,10 +624,27 @@ const NilaiIntiSection: React.FC<NilaiIntiSectionProps> = ({
 
           {/* Google Reviews Preview */}
           <div className="bg-slate-50 rounded-lg p-6 border border-slate-200">
-            <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
-              <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-              Google Reviews — {reviews.length} Ulasan
-            </h3>
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="font-bold text-slate-900 flex items-center gap-2">
+                <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                Google Reviews — {reviews.length} Ulasan
+              </h3>
+              <button
+                onClick={() => {
+                  try {
+                    const saved = localStorage.getItem("hsk_reviews");
+                    if (saved) {
+                      setFormData((prev) => ({ ...prev, googleReviews: JSON.parse(saved) }));
+                    } else {
+                      setFormData((prev) => ({ ...prev, googleReviews: [] }));
+                    }
+                  } catch { /* ignore */ }
+                }}
+                className="text-xs bg-sky-100 hover:bg-sky-200 text-sky-700 font-medium px-3 py-1.5 rounded-lg"
+              >
+                ↻ Refresh dari Halaman Publik
+              </button>
+            </div>
             {reviews.length > 0 ? (
               <div className="space-y-4">
                 {reviews.slice(0, 3).map((r) => (
