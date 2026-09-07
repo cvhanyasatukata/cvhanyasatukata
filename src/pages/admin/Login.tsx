@@ -16,8 +16,6 @@ const AdminLogin: React.FC = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [attempts, setAttempts] = useState(0);
-  const [lockedUntil, setLockedUntil] = useState<number | null>(null);
 
   // Clear login flag on mount — user MUST enter credentials every time
   useEffect(() => {
@@ -25,32 +23,9 @@ const AdminLogin: React.FC = () => {
     localStorage.removeItem("adminUsername");
   }, []);
 
-  // Lockout timer
-  useEffect(() => {
-    if (lockedUntil) {
-      const remaining = Math.ceil((lockedUntil - Date.now()) / 1000);
-      if (remaining > 0) {
-        const timer = setTimeout(() => {
-          setLockedUntil(null);
-          setAttempts(0);
-        }, remaining * 1000);
-        return () => clearTimeout(timer);
-      } else {
-        setLockedUntil(null);
-        setAttempts(0);
-      }
-    }
-  }, [lockedUntil]);
-
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-
-    if (lockedUntil && Date.now() < lockedUntil) {
-      const remaining = Math.ceil((lockedUntil - Date.now()) / 1000);
-      setError(`Terlalu banyak percobaan gagal. Coba lagi dalam ${remaining} detik.`);
-      return;
-    }
 
     if (!email.trim()) {
       setError("Email harus diisi!");
@@ -65,7 +40,6 @@ const AdminLogin: React.FC = () => {
 
     try {
       const trimmedEmail = email.trim().toLowerCase();
-      let isValid = false;
 
       // Verify against Supabase admin_users table (single source of truth)
       const { data: dbData, error: dbError } = await supabase
@@ -75,34 +49,20 @@ const AdminLogin: React.FC = () => {
         .maybeSingle();
 
       if (!dbError && dbData && dbData.password === password) {
-        isValid = true;
-      }
-
-      if (isValid) {
         localStorage.setItem("adminLoggedIn", "true");
         localStorage.setItem("adminUsername", trimmedEmail);
-        setAttempts(0);
         navigate("/admin/dashboard", { replace: true });
         return;
       }
 
       // Wrong credentials
-      const newAttempts = attempts + 1;
-      setAttempts(newAttempts);
-      if (newAttempts >= 5) {
-        setLockedUntil(Date.now() + 60000); // Lock for 60 seconds
-        setError("Terlalu banyak percobaan gagal. Login dikunci selama 60 detik.");
-      } else {
-        setError(`Email atau password salah. Sisa percobaan: ${5 - newAttempts} kali.`);
-      }
+      setError("Email atau password salah.");
     } catch (err) {
       setError("Tidak bisa terhubung ke server. Coba lagi nanti.");
     } finally {
       setLoading(false);
     }
   };
-
-  const isLocked = lockedUntil !== null && Date.now() < lockedUntil;
 
   return (
     <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
@@ -146,7 +106,7 @@ const AdminLogin: React.FC = () => {
                     value={email}
                     onChange={(e) => { setEmail(e.target.value); setError(""); }}
                     required
-                    disabled={loading || isLocked}
+                    disabled={loading}
                     className="pl-10 h-11 text-sm"
                     autoComplete="off"
                   />
@@ -166,7 +126,7 @@ const AdminLogin: React.FC = () => {
                     value={password}
                     onChange={(e) => { setPassword(e.target.value); setError(""); }}
                     required
-                    disabled={loading || isLocked}
+                    disabled={loading}
                     className="pl-10 pr-10 h-11 text-sm"
                     autoComplete="new-password"
                   />
@@ -174,7 +134,7 @@ const AdminLogin: React.FC = () => {
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
-                    disabled={loading || isLocked}
+                    disabled={loading}
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -183,18 +143,12 @@ const AdminLogin: React.FC = () => {
 
               <Button
                 type="submit"
-                disabled={loading || isLocked}
+                disabled={loading}
                 className="w-full h-11 bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {loading ? "Memverifikasi..." : isLocked ? "Login Dikunci" : "MASUK PANEL ADMIN"}
+                {loading ? "Memverifikasi..." : "MASUK PANEL ADMIN"}
               </Button>
             </form>
-
-            {isLocked && (
-              <p className="text-[11px] text-red-600 text-center mt-3 font-medium">
-                ⚠️ Login dikunci karena terlalu banyak percobaan gagal. Tunggu 60 detik.
-              </p>
-            )}
           </div>
 
           <div className="px-8 py-4 bg-slate-50 border-t border-slate-200 text-center">
