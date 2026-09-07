@@ -3,8 +3,8 @@
 import React from "react";
 import { Mail, MapPin, Clock, Instagram } from "lucide-react";
 import { HskLogo } from "./HskLogo";
+import { useFooterContent } from "@/hooks/useHomeContent";
 
-// TikTok Icon (karena belum ada di lucide-react)
 const TikTokIcon: React.FC<{ className?: string }> = ({ className }) => (
   <svg
     viewBox="0 0 24 24"
@@ -17,26 +17,26 @@ const TikTokIcon: React.FC<{ className?: string }> = ({ className }) => (
 );
 
 export const HarumJayaFooter: React.FC = () => {
+  const footer = useFooterContent();
+
   return (
     <footer className="bg-[#0f172a] text-slate-300 border-t-4 border-sky-500 text-xs">
       <div className="container mx-auto max-w-7xl px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
 
-          {/* Brand Col */}
           <div className="space-y-4">
             <HskLogo size="md" lightMode={true} />
             <p className="text-slate-400 text-xs leading-relaxed pt-1">
-              Perusahaan General Contractor &amp; Leveransier Suplai Material dan Alat Berat terpercaya di Indonesia.
+              {footer.brandDesc}
             </p>
 
-            {/* Social Media */}
             <div className="pt-2">
               <p className="text-[10px] font-bold uppercase tracking-widest text-sky-400 mb-2.5">
                 Ikuti Kami
               </p>
               <div className="flex items-center gap-2">
                 <a
-                  href="https://instagram.com/cvhanyasatukata"
+                  href={footer.socialIg}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram CV Hanya Satu Kata"
@@ -45,7 +45,7 @@ export const HarumJayaFooter: React.FC = () => {
                   <Instagram className="w-4 h-4" />
                 </a>
                 <a
-                  href="https://tiktok.com/@cv.hanyasatukata"
+                  href={footer.socialTiktok}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="TikTok CV Hanya Satu Kata"
@@ -57,20 +57,17 @@ export const HarumJayaFooter: React.FC = () => {
             </div>
           </div>
 
-          {/* Training / BNSP */}
           <div className="space-y-3">
             <h4 className="text-sm font-bold text-sky-400 uppercase tracking-wider border-b border-slate-800 pb-2">
               Layanan Utama
             </h4>
             <ul className="space-y-1.5 text-slate-400">
-              <li>• Kontraktor Gedung</li>
-              <li>• Pekerjaan Sipil</li>
-              <li>• Rancang dan Bangun</li>
-              <li>• Program Magang</li>
+              {footer.LayananUtama.map((item, i) => (
+                <li key={i}>• {item}</li>
+              ))}
             </ul>
           </div>
 
-          {/* Contact Col */}
           <div className="space-y-3">
             <h4 className="text-sm font-bold text-sky-400 uppercase tracking-wider border-b border-slate-800 pb-2">
               Kantor Operasional
@@ -78,13 +75,11 @@ export const HarumJayaFooter: React.FC = () => {
             <div className="space-y-2.5 text-slate-300">
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-sky-400 flex-shrink-0 mt-0.5" />
-                <span className="leading-relaxed">
-                  Jalan Kampus UNIDA Nomor 16, Gampong Lamteumen Timur, Kecamatan Jaya Baru, Kota Banda Aceh, Aceh 23320
-                </span>
+                <span className="leading-relaxed">{footer.address}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-sky-400 flex-shrink-0" />
-                <a href="mailto:hanyasatukata@gmail.com" className="hover:text-sky-400 transition-colors">
+                <a href={`mailto:${footer.LayananUtama[0] ? "hanyasatukata@gmail.com" : ""}`} className="hover:text-sky-400 transition-colors">
                   hanyasatukata@gmail.com
                 </a>
               </div>
@@ -95,7 +90,6 @@ export const HarumJayaFooter: React.FC = () => {
             </div>
           </div>
 
-          {/* Maps Col */}
           <div className="space-y-3">
             <h4 className="text-sm font-bold text-sky-400 uppercase tracking-wider border-b border-slate-800 pb-2">
               Lokasi Kami

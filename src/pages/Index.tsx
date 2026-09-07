@@ -13,10 +13,12 @@ import { HarumJayaFooter } from "@/components/landing/HarumJayaFooter";
 import { Toaster } from "@/components/ui/sonner";
 import { MadeWithDyad } from "@/components/made-with-dyad";
 import { MapPin } from "lucide-react";
+import { useMapsContent } from "@/hooks/useHomeContent";
 
 const Index: React.FC = () => {
   const [registerModalOpen, setRegisterModalOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const maps = useMapsContent();
 
   const handleOpenRegister = () => {
     setRegisterModalOpen(true);
@@ -28,32 +30,23 @@ const Index: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white text-slate-800 flex flex-col font-sans selection:bg-sky-500 selection:text-white">
-      {/* 1. Top Sub-header Bar */}
       <HarumJayaTopBar />
-
-      {/* 2. Main Company Header with HSK Logo & Contacts */}
       <HarumJayaHeader />
-
-      {/* 3. Navigation Bar with Site Bar button */}
       <HarumJayaNavbar 
         onOpenRegister={handleOpenRegister} 
         onOpenSidebar={handleOpenSidebar}
       />
-
-      {/* 4. Slide-in Site Bar (Sidebar Drawer with Home, Perusahaan, Proyek, Pelayanan, Karir, News) */}
       <HskSidebar 
         open={sidebarOpen} 
         onOpenChange={setSidebarOpen} 
         onOpenRegister={handleOpenRegister}
       />
 
-      {/* 5. Main Sections */}
       <main className="flex-1">
         <HarumJayaHero onOpenRegister={handleOpenRegister} />
         <HarumJayaAbout onOpenRegister={handleOpenRegister} />
         <HarumJayaCareerNews onOpenRegister={handleOpenRegister} />
 
-        {/* Maps Section */}
         <section className="py-16 sm:py-20 bg-slate-50 border-y border-slate-200">
           <div className="container mx-auto max-w-7xl px-4">
             <div className="text-center max-w-3xl mx-auto mb-10">
@@ -70,20 +63,20 @@ const Index: React.FC = () => {
             </div>
 
             <a
-              href="https://maps.google.com/?q=UNIDA+Syiah+Kuala+Banda+Aceh"
+              href={maps.mapsLink}
               target="_blank"
               rel="noopener noreferrer"
               className="block rounded-2xl overflow-hidden shadow-xl border-4 border-white hover:border-sky-500 transition-all max-w-5xl mx-auto"
             >
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3971.066665555555!2d95.3654!3d5.5678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNcKwMzQnMDAuMCJTIDk1wrAyMSczNC44IkU!5e0!3m2!1sen!2sid!4v1234567890"
+                src={maps.embedUrl}
                 width="100%"
                 height="400"
                 style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Lokasi CV Hanya Satu Kata"
+                title={`Lokasi ${maps.locationName}`}
               />
               <div className="bg-slate-900 px-6 py-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -91,8 +84,8 @@ const Index: React.FC = () => {
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-white font-bold text-sm">CV HANYA SATU KATA</p>
-                    <p className="text-slate-400 text-xs">Banda Aceh, Aceh 23320</p>
+                    <p className="text-white font-bold text-sm">{maps.locationName}</p>
+                    <p className="text-slate-400 text-xs">{maps.locationCity}</p>
                   </div>
                 </div>
                 <span className="bg-sky-500 text-white text-xs font-bold uppercase px-4 py-2 rounded-lg hover:bg-sky-600 transition-colors">
@@ -104,13 +97,10 @@ const Index: React.FC = () => {
         </section>
       </main>
 
-      {/* 6. Interactive SKK BNSP Registration Modal */}
       <HarumJayaRegistrationModal 
         open={registerModalOpen} 
         onOpenChange={setRegisterModalOpen} 
       />
-
-      {/* 7. Footer */}
       <HarumJayaFooter />
       <Toaster />
       <MadeWithDyad />

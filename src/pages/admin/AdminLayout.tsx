@@ -50,6 +50,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
       title: "Beranda",
       items: [
         { path: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
+        { path: "/admin/home", label: "Home", icon: Home },
       ],
     },
     {
@@ -66,12 +67,6 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         { path: "/admin/pelayanan", label: "Pelayanan", icon: Truck },
         { path: "/admin/karir", label: "Karir", icon: Briefcase },
         { path: "/admin/news", label: "Berita", icon: Newspaper },
-      ],
-    },
-    {
-      title: "Halaman Publik",
-      items: [
-        { path: "/", label: "Home (Halaman Utama)", icon: Home },
       ],
     },
   ];
