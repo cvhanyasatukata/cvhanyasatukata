@@ -45,7 +45,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   const [perusahaanOpen, setPerusahaanOpen] = useState(false);
 
   // Menu items - navigasi panel admin
-  const menuSections = [
+  const menuSections: MenuItem[] = [
     {
       title: "Beranda",
       items: [
@@ -190,7 +190,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
                           </button>
                           {perusahaanOpen && (
                             <ul className="ml-4 mt-1 space-y-0.5 border-l border-slate-700 pl-3">
-                              {item.children?.map((child: any) => {
+                              {item.children?.map((child) => {
                                 const ChildIcon = child.icon;
                                 return (
                                   <li key={child.path}>
