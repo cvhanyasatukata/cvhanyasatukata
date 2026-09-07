@@ -6,9 +6,8 @@ const AdminPerusahaan: React.FC = () => {
   const [searchParams] = useSearchParams();
   const [activeSection, setActiveSection] = useState<string>("profil");
   const [isEditing, setIsEditing] = useState<boolean>(false);
-  const [formData, setFormData] = useState<any>({});
+  const [formData, setFormData] = useState<Record<string, any>>({});
 
-  // Baca section dari query string, misal /admin/perusahaan?section=visi-misi
   useEffect(() => {
     const sectionFromUrl = searchParams.get("section");
     if (sectionFromUrl) {
@@ -16,7 +15,6 @@ const AdminPerusahaan: React.FC = () => {
     }
   }, [searchParams]);
 
-  // Inisialisasi form data berdasarkan section
   useEffect(() => {
     resetFormData();
   }, [activeSection]);
@@ -73,15 +71,13 @@ const AdminPerusahaan: React.FC = () => {
   };
 
   const handleSave = () => {
-    // Simulasi penyimpanan - dalam aplikasi nyata, ini akan mengirim ke backend
     setIsEditing(false);
     alert("Perubahan berhasil disimpan!");
-    // Reset form data setelah disimpan
     resetFormData();
   };
 
   const handleAddNilaiInti = () => {
-    setFormData(prev => ({
+    setFormData((prev: Record<string, any>) => ({
       ...prev,
       nilaiInti: [...prev.nilaiInti, {
         id: Date.now(),
@@ -92,14 +88,14 @@ const AdminPerusahaan: React.FC = () => {
   };
 
   const handleDeleteNilaiInti = (id: number) => {
-    setFormData(prev => ({
+    setFormData((prev: Record<string, any>) => ({
       ...prev,
       nilaiInti: prev.nilaiInti.filter((item: any) => item.id !== id)
     }));
   };
 
   const handleAddStrategi = () => {
-    setFormData(prev => ({
+    setFormData((prev: Record<string, any>) => ({
       ...prev,
       strategi: [...prev.strategi, {
         id: Date.now(),
@@ -110,7 +106,7 @@ const AdminPerusahaan: React.FC = () => {
   };
 
   const handleDeleteStrategi = (id: number) => {
-    setFormData(prev => ({
+    setFormData((prev: Record<string, any>) => ({
       ...prev,
       strategi: prev.strategi.filter((item: any) => item.id !== id)
     }));
@@ -137,12 +133,11 @@ const AdminPerusahaan: React.FC = () => {
               onClick={() => setIsEditing(true)}
               className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium"
             >
-              {isEditing ? "Batal" : "Edit Konten"}
+              Edit Konten
             </button>
           )}
         </div>
 
-        {/* Section Tabs */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
           <div className="border-b border-slate-200">
             <nav className="flex -mb-px overflow-x-auto">
@@ -174,7 +169,7 @@ const AdminPerusahaan: React.FC = () => {
                       <input
                         type="text"
                         value={formData.judul || ""}
-                        onChange={(e) => setFormData(prev => ({ ...prev, judul: e.target.value }))}
+                        onChange={(e) => setFormData((prev: Record<string, any>) => ({ ...prev, judul: e.target.value }))}
                         className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500"
                       />
                     </div>
@@ -182,7 +177,7 @@ const AdminPerusahaan: React.FC = () => {
                       <label className="block text-sm font-medium text-slate-700 mb-2">Subtitle</label>
                       <textarea
                         value={formData.subtitle || ""}
-                        onChange={(e) => setFormData(prev => ({ ...prev, subtitle: e.target.value }))}
+                        onChange={(e) => setFormData((prev: Record<string, any>) => ({ ...prev, subtitle: e.target.value }))}
                         rows={3}
                         className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 resize-none"
                       />
@@ -191,22 +186,16 @@ const AdminPerusahaan: React.FC = () => {
                       <label className="block text-sm font-medium text-slate-700 mb-2">Konten Sejarah</label>
                       <textarea
                         value={formData.konten || ""}
-                        onChange={(e) => setFormData(prev => ({ ...prev, konten: e.target.value }))}
+                        onChange={(e) => setFormData((prev: Record<string, any>) => ({ ...prev, konten: e.target.value }))}
                         rows={5}
                         className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 resize-none"
                       />
                     </div>
                     <div className="flex justify-end space-x-3">
-                      <button
-                        onClick={handleSave}
-                        className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium"
-                      >
+                      <button onClick={handleSave} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">
                         Simpan Perubahan
                       </button>
-                      <button
-                        onClick={() => setIsEditing(false)}
-                        className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium"
-                      >
+                      <button onClick={() => setIsEditing(false)} className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium">
                         Batal
                       </button>
                     </div>
@@ -221,16 +210,13 @@ const AdminPerusahaan: React.FC = () => {
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-slate-700 mb-2">Subtitle</label>
-                        <p className="text-slate-600">{formData.subtitle || "Mengenal lebih dekat sejarah, visi misi, struktur organisasi, dan pencapaian CV Hanya Satu Kata sebagai kontraktor dan leveransier terpercaya."}</p>
+                        <p className="text-slate-600">{formData.subtitle || "Mengenal lebih dekat sejarah, visi misi, struktur organisasi."}</p>
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-slate-700 mb-2">Konten Sejarah</label>
-                        <p className="text-slate-600">{formData.konten || "CV HANYA SATU KATA didirikan dengan tekad sederhana namun besar: memberikan layanan terbaik tanpa kompromi di industri konstruksi, leveransier, dan pengembangan SDM konstruksi nasional."}</p>
+                        <p className="text-slate-600">{formData.konten || "CV HANYA SATU KATA didirikan dengan tekad sederhana."}</p>
                       </div>
-                      <button
-                        onClick={() => setIsEditing(true)}
-                        className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium"
-                      >
+                      <button onClick={() => setIsEditing(true)} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">
                         Edit Konten
                       </button>
                     </div>
@@ -248,7 +234,7 @@ const AdminPerusahaan: React.FC = () => {
                       <label className="block text-sm font-medium text-slate-700 mb-2">Visi</label>
                       <textarea
                         value={formData.visi || ""}
-                        onChange={(e) => setFormData(prev => ({ ...prev, visi: e.target.value }))}
+                        onChange={(e) => setFormData((prev: Record<string, any>) => ({ ...prev, visi: e.target.value }))}
                         rows={3}
                         className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 resize-none"
                       />
@@ -257,22 +243,16 @@ const AdminPerusahaan: React.FC = () => {
                       <label className="block text-sm font-medium text-slate-700 mb-2">Misi</label>
                       <textarea
                         value={formData.misi || ""}
-                        onChange={(e) => setFormData(prev => ({ ...prev, misi: e.target.value }))}
+                        onChange={(e) => setFormData((prev: Record<string, any>) => ({ ...prev, misi: e.target.value }))}
                         rows={4}
                         className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 resize-none"
                       />
                     </div>
                     <div className="flex justify-end space-x-3">
-                      <button
-                        onClick={handleSave}
-                        className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium"
-                      >
+                      <button onClick={handleSave} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">
                         Simpan Perubahan
                       </button>
-                      <button
-                        onClick={() => setIsEditing(false)}
-                        className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium"
-                      >
+                      <button onClick={() => setIsEditing(false)} className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium">
                         Batal
                       </button>
                     </div>
@@ -283,16 +263,13 @@ const AdminPerusahaan: React.FC = () => {
                     <div className="space-y-4">
                       <div>
                         <label className="block text-sm font-medium text-slate-700 mb-2">Visi</label>
-                        <p className="text-slate-600">{formData.visi || "Menjadi penyedia jasa konstruksi dan pengadaan yang paling kredibel dengan reputasi komitmen, ketepatan, dan keandalan eksekusi tanpa kompromi."}</p>
+                        <p className="text-slate-600">{formData.visi || "Menjadi penyedia jasa konstruksi yang paling kredibel."}</p>
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-slate-700 mb-2">Misi</label>
-                        <p className="text-slate-600">{formData.misi || "1. Konsistensi Janji Teknis - Menjaga keselarasan antara janji teknis, spesifikasi kerja, dan realizeasi hasil di lapangan secara konsisten."}</p>
+                        <p className="text-slate-600">{formData.misi || "1. Konsistensi Janji Teknis"}</p>
                       </div>
-                      <button
-                        onClick={() => setIsEditing(true)}
-                        className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium"
-                      >
+                      <button onClick={() => setIsEditing(true)} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">
                         Edit Konten
                       </button>
                     </div>
@@ -307,36 +284,28 @@ const AdminPerusahaan: React.FC = () => {
                 {isEditing ? (
                   <div className="space-y-4">
                     <div className="mb-4">
-                      <button
-                        onClick={handleAddNilaiInti}
-                        className="bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 rounded-lg text-sm font-medium"
-                      >
+                      <button onClick={handleAddNilaiInti} className="bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 rounded-lg text-sm font-medium">
                         Tambah Nilai Inti
                       </button>
                     </div>
                     {formData.nilaiInti && formData.nilaiInti.map((item: any) => (
                       <div key={item.id} className="bg-slate-50 p-4 rounded-lg mb-3">
                         <div className="flex justify-between items-start mb-2">
-                          <div>
+                          <div className="flex-1">
                             <label className="block text-sm font-medium text-slate-700">Judul</label>
                             <input
                               type="text"
                               value={item.title || ""}
                               onChange={(e) => {
-                                setFormData(prev => ({
+                                setFormData((prev: Record<string, any>) => ({
                                   ...prev,
-                                  nilaiInti: prev.nilaiInti.map((i: any) =>
-                                    i.id === item.id ? { ...i, title: e.target.value } : i
-                                  )
+                                  nilaiInti: prev.nilaiInti.map((i: any) => i.id === item.id ? { ...i, title: e.target.value } : i)
                                 }));
                               }}
                               className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500"
                             />
                           </div>
-                          <button
-                            onClick={() => handleDeleteNilaiInti(item.id)}
-                            className="text-red-500 hover:text-red-700 hover:underline"
-                          >
+                          <button onClick={() => handleDeleteNilaiInti(item.id)} className="text-red-500 hover:text-red-700 hover:underline ml-4 mt-5">
                             Hapus
                           </button>
                         </div>
@@ -345,11 +314,9 @@ const AdminPerusahaan: React.FC = () => {
                           <textarea
                             value={item.desc || ""}
                             onChange={(e) => {
-                              setFormData(prev => ({
+                              setFormData((prev: Record<string, any>) => ({
                                 ...prev,
-                                nilaiInti: prev.nilaiInti.map((i: any) =>
-                                  i.id === item.id ? { ...i, desc: e.target.value } : i
-                                )
+                                nilaiInti: prev.nilaiInti.map((i: any) => i.id === item.id ? { ...i, desc: e.target.value } : i)
                               }));
                             }}
                             rows={3}
@@ -359,16 +326,10 @@ const AdminPerusahaan: React.FC = () => {
                       </div>
                     ))}
                     <div className="flex justify-end space-x-3 mt-4">
-                      <button
-                        onClick={handleSave}
-                        className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium"
-                      >
+                      <button onClick={handleSave} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">
                         Simpan Perubahan
                       </button>
-                      <button
-                        onClick={() => setIsEditing(false)}
-                        className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium"
-                      >
+                      <button onClick={() => setIsEditing(false)} className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium">
                         Batal
                       </button>
                     </div>
@@ -377,13 +338,8 @@ const AdminPerusahaan: React.FC = () => {
                   <div className="bg-slate-50 rounded-lg p-6 border border-slate-200">
                     <h3 className="font-bold text-slate-900 mb-4">Preview Konten Nilai Inti</h3>
                     <div className="space-y-4">
-                      <p className="text-sm text-slate-600">
-                        Enam nilai inti: Integritas Mutlak, Mutu Tanpa Tawar, Tepat Waktu, Kepercayaan, Inovasi Berkelanjutan, Tim yang Solid
-                      </p>
-                      <button
-                        onClick={() => setIsEditing(true)}
-                        className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium"
-                      >
+                      <p className="text-sm text-slate-600">Enam nilai inti: Integritas Mutlak, Mutu Tanpa Tawar, Tepat Waktu, Kepercayaan, Inovasi Berkelanjutan, Tim yang Solid</p>
+                      <button onClick={() => setIsEditing(true)} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">
                         Edit Nilai Inti
                       </button>
                     </div>
@@ -398,47 +354,37 @@ const AdminPerusahaan: React.FC = () => {
                 {isEditing ? (
                   <div className="space-y-4">
                     <div className="mb-4">
-                      <button
-                        onClick={() => {
-                          // Untuk struktur, kita bisa menambah posisi baru
-                          alert("Fitur tambah posisi struktur akan segera tersedia");
-                        }}
-                        className="bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 rounded-lg text-sm font-medium"
-                      >
+                      <button onClick={() => alert("Fitur tambah posisi struktur akan segera tersedia")} className="bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 rounded-lg text-sm font-medium">
                         Tambah Posisi
                       </button>
                     </div>
                     {formData.struktur && formData.struktur.map((item: any) => (
                       <div key={item.id} className="bg-slate-50 p-4 rounded-lg mb-3">
                         <div className="flex justify-between items-start mb-2">
-                          <div>
+                          <div className="flex-1">
                             <label className="block text-sm font-medium text-slate-700">Jabatan</label>
                             <input
                               type="text"
                               value={item.title || ""}
                               onChange={(e) => {
-                                setFormData(prev => ({
+                                setFormData((prev: Record<string, any>) => ({
                                   ...prev,
-                                  struktur: prev.struktur.map((i: any) =>
-                                    i.id === item.id ? { ...i, title: e.target.value } : i
-                                  )
+                                  struktur: prev.struktur.map((i: any) => i.id === item.id ? { ...i, title: e.target.value } : i)
                                 }));
                               }}
                               className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500"
                             />
                           </div>
-                          <div>
+                          <div className="flex-1 ml-4">
                             <label className="block text-sm font-medium text-slate-700">Nama</label>
                             <input
                               type="text"
                               value={item.name || ""}
                               onChange={(e) => {
-                                setFormData(prev => ({
+                                setFormData((prev: Record<string, any>) => ({
                                   ...prev,
-                                  struktur: prev.struktur.map((i: any) =>
-                                    i.id === item.id ? { ...i, name: e.target.value } : i
-                                  )
-                                ));
+                                  struktur: prev.struktur.map((i: any) => i.id === item.id ? { ...i, name: e.target.value } : i)
+                                }));
                               }}
                               className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500"
                             />
@@ -447,16 +393,10 @@ const AdminPerusahaan: React.FC = () => {
                       </div>
                     ))}
                     <div className="flex justify-end space-x-3 mt-4">
-                      <button
-                        onClick={handleSave}
-                        className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium"
-                      >
+                      <button onClick={handleSave} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">
                         Simpan Perubahan
                       </button>
-                      <button
-                        onClick={() => setIsEditing(false)}
-                        className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium"
-                      >
+                      <button onClick={() => setIsEditing(false)} className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium">
                         Batal
                       </button>
                     </div>
@@ -464,22 +404,17 @@ const AdminPerusahaan: React.FC = () => {
                 ) : (
                   <div className="bg-slate-50 rounded-lg p-6 border border-slate-200">
                     <h3 className="font-bold text-slate-900 mb-4">Preview Susunan Pengurus</h3>
-                    <div className="space-y-4">
-                      <div className="grid grid-cols-2 gap-4">
-                        {formData.struktur && formData.struktur.map((item: any) => (
-                          <div key={item.id} className="p-4 bg-white rounded-lg border">
-                            <p className="font-bold text-slate-900">{item.title}</p>
-                            <p className="text-sm text-slate-600">{item.name}</p>
-                          </div>
-                        ))}
-                      </div>
-                      <button
-                        onClick={() => setIsEditing(true)}
-                        className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium"
-                      >
-                        Edit Struktur
-                      </button>
+                    <div className="grid grid-cols-2 gap-4">
+                      {formData.struktur && formData.struktur.map((item: any) => (
+                        <div key={item.id} className="p-4 bg-white rounded-lg border">
+                          <p className="font-bold text-slate-900">{item.title}</p>
+                          <p className="text-sm text-slate-600">{item.name}</p>
+                        </div>
+                      ))}
                     </div>
+                    <button onClick={() => setIsEditing(true)} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium mt-4">
+                      Edit Struktur
+                    </button>
                   </div>
                 )}
               </div>
@@ -491,68 +426,52 @@ const AdminPerusahaan: React.FC = () => {
                 {isEditing ? (
                   <div className="space-y-4">
                     <div className="mb-4">
-                      <button
-                        onClick={handleAddStrategi}
-                        className="bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 rounded-lg text-sm font-medium"
-                      >
+                      <button onClick={handleAddStrategi} className="bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 rounded-lg text-sm font-medium">
                         Tambah Strategi
                       </button>
                     </div>
                     {formData.strategi && formData.strategi.map((item: any) => (
                       <div key={item.id} className="bg-slate-50 p-4 rounded-lg mb-3">
                         <div className="flex justify-between items-start mb-2">
-                          <div>
+                          <div className="flex-1">
                             <label className="block text-sm font-medium text-slate-700">Judul Strategi</label>
                             <input
                               type="text"
                               value={item.title || ""}
                               onChange={(e) => {
-                                setFormData(prev => ({
+                                setFormData((prev: Record<string, any>) => ({
                                   ...prev,
-                                  strategi: prev.strategi.map((i: any) =>
-                                    i.id === item.id ? { ...i, title: e.target.value } : i
-                                  )
-                                ));
+                                  strategi: prev.strategi.map((i: any) => i.id === item.id ? { ...i, title: e.target.value } : i)
+                                }));
                               }}
                               className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500"
                             />
                           </div>
-                          <div>
+                          <div className="flex-1 ml-4">
                             <label className="block text-sm font-medium text-slate-700">Deskripsi</label>
                             <textarea
                               value={item.desc || ""}
                               onChange={(e) => {
-                                setFormData(prev => ({
+                                setFormData((prev: Record<string, any>) => ({
                                   ...prev,
-                                  strategi: prev.strategi.map((i: any) =>
-                                    i.id === item.id ? { ...i, desc: e.target.value } : i
-                                  )
-                                ));
+                                  strategi: prev.strategi.map((i: any) => i.id === item.id ? { ...i, desc: e.target.value } : i)
+                                }));
                               }}
                               rows={3}
                               className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 resize-none"
                             />
                           </div>
-                          <button
-                            onClick={() => handleDeleteStrategi(item.id)}
-                            className="text-red-500 hover:text-red-700 hover:underline"
-                          >
-                            Hapus
-                          </button>
                         </div>
+                        <button onClick={() => handleDeleteStrategi(item.id)} className="text-red-500 hover:text-red-700 hover:underline mt-2">
+                          Hapus
+                        </button>
                       </div>
                     ))}
                     <div className="flex justify-end space-x-3 mt-4">
-                      <button
-                        onClick={handleSave}
-                        className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium"
-                      >
+                      <button onClick={handleSave} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">
                         Simpan Perubahan
                       </button>
-                      <button
-                        onClick={() => setIsEditing(false)}
-                        className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium"
-                      >
+                      <button onClick={() => setIsEditing(false)} className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium">
                         Batal
                       </button>
                     </div>
@@ -561,13 +480,8 @@ const AdminPerusahaan: React.FC = () => {
                   <div className="bg-slate-50 rounded-lg p-6 border border-slate-200">
                     <h3 className="font-bold text-slate-900 mb-4">Preview Konten Strategi Bisnis</h3>
                     <div className="space-y-4">
-                      <p className="text-sm text-slate-600">
-                        Tiga strategi: Kualitas Tanpa Kompromi, Efisiensi Biaya Proyek, Pengembangan SDM Berkelanjutan
-                      </p>
-                      <button
-                        onClick={() => setIsEditing(true)}
-                        className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium"
-                      >
+                      <p className="text-sm text-slate-600">Tiga strategi: Kualitas Tanpa Kompromi, Efisiensi Biaya Proyek, Pengembangan SDM Berkelanjutan</p>
+                      <button onClick={() => setIsEditing(true)} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">
                         Edit Strategi
                       </button>
                     </div>
