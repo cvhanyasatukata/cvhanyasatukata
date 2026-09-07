@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Star, Camera, X, Send, ThumbsUp, MessageSquare } from "lucide-react";
+import { Star, Camera, X, Send, ThumbsUp, MessageSquare, Plus, Trash2 } from "lucide-react";
 import AdminLayout from "./AdminLayout";
 
 const AdminPerusahaan: React.FC = () => {
@@ -18,7 +18,6 @@ const AdminPerusahaan: React.FC = () => {
 
   useEffect(() => {
     resetFormData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeSection]);
 
   const resetFormData = () => {
@@ -26,18 +25,14 @@ const AdminPerusahaan: React.FC = () => {
       case "profil":
         setFormData({
           judul: "Profil Perusahaan",
-          subtitle:
-            "Mengenal lebih dekat sejarah, visi misi, struktur organisasi, dan pencapaian CV Hanya Satu Kata sebagai kontraktor dan leveransier terpercaya.",
-          konten:
-            "CV HANYA SATU KATA didirikan dengan tekad sederhana namun besar: memberikan layanan terbaik tanpa kompromi di industri konstruksi, leveransier, dan pengembangan SDM konstruksi nasional.",
+          subtitle: "Mengenal lebih dekat sejarah, visi misi, struktur organisasi, dan pencapaian CV Hanya Satu Kata sebagai kontraktor dan leveransier terpercaya.",
+          konten: "CV HANYA SATU KATA didirikan dengan tekad sederhana namun besar: memberikan layanan terbaik tanpa kompromi di industri konstruksi, leveransier, dan pengembangan SDM konstruksi nasional.",
         });
         break;
       case "visi-misi":
         setFormData({
-          visi:
-            "Menjadi penyedia jasa konstruksi dan pengadaan yang paling kredibel dengan reputasi komitmen, ketepatan, dan keandalan eksekusi tanpa kompromi.",
-          misi:
-            "1. Konsistensi Janji Teknis - Menjaga keselarasan antara janji teknis, spesifikasi kerja, dan realizeasi hasil di lapangan secara konsisten.",
+          visi: "Menjadi penyedia jasa konstruksi dan pengadaan yang paling kredibel dengan reputasi komitmen, ketepatan, dan keandalan eksekusi tanpa kompromi.",
+          misi: "1. Konsistensi Janji Teknis - Menjaga keselarasan antara janji teknis, spesifikasi kerja, dan realizeasi hasil di lapangan secara konsisten.",
         });
         break;
       case "nilai-inti": {
@@ -53,13 +48,17 @@ const AdminPerusahaan: React.FC = () => {
         };
         if (typeof window !== "undefined") {
           try {
-            const saved = localStorage.getItem("hsk_review");
+            const saved = localStorage.getItem("hsk_reviews");
             if (saved) {
-              baseData.googleReview = JSON.parse(saved);
+              baseData.googleReviews = JSON.parse(saved);
+            } else {
+              baseData.googleReviews = [];
             }
-          } catch (e) {
-            // ignore
+          } catch {
+            baseData.googleReviews = [];
           }
+        } else {
+          baseData.googleReviews = [];
         }
         setFormData(baseData);
         break;
@@ -89,116 +88,131 @@ const AdminPerusahaan: React.FC = () => {
   };
 
   const handleSave = () => {
-    if (activeSection === "nilai-inti" && formData.googleReview) {
+    if (activeSection === "nilai-inti" && Array.isArray(formData.googleReviews)) {
       try {
-        localStorage.setItem("hsk_review", JSON.stringify(formData.googleReview));
-      } catch (e) {
-        // ignore
-      }
+        localStorage.setItem("hsk_reviews", JSON.stringify(formData.googleReviews));
+      } catch { /* ignore */ }
     }
     setIsEditing(false);
     alert("Perubahan berhasil disimpan!");
   };
 
   const handleAddNilaiInti = () => {
-    setFormData((prev: Record<string, any>) => ({
+    setFormData((prev) => ({
       ...prev,
-      nilaiInti: [
-        ...(prev.nilaiInti || []),
-        { id: Date.now(), title: "Nilai Inti Baru", desc: "Deskripsi nilai inti baru" },
-      ],
+      nilaiInti: [...(prev.nilaiInti || []), { id: Date.now(), title: "Nilai Inti Baru", desc: "Deskripsi nilai inti baru" }],
     }));
   };
 
   const handleDeleteNilaiInti = (id: number) => {
-    setFormData((prev: Record<string, any>) => ({
+    setFormData((prev) => ({
       ...prev,
       nilaiInti: (prev.nilaiInti || []).filter((item: any) => item.id !== id),
     }));
   };
 
   const handleAddStrategi = () => {
-    setFormData((prev: Record<string, any>) => ({
+    setFormData((prev) => ({
       ...prev,
-      strategi: [
-        ...(prev.strategi || []),
-        { id: Date.now(), title: "Strategi Baru", desc: "Deskripsi strategi baru" },
-      ],
+      strategi: [...(prev.strategi || []), { id: Date.now(), title: "Strategi Baru", desc: "Deskripsi strategi baru" }],
     }));
   };
 
   const handleDeleteStrategi = (id: number) => {
-    setFormData((prev: Record<string, any>) => ({
+    setFormData((prev) => ({
       ...prev,
       strategi: (prev.strategi || []).filter((item: any) => item.id !== id),
     }));
   };
 
-  // Google Review form
-  const [googleReviewForm, setGoogleReviewForm] = useState({
-    name: "",
-    project: "",
-    review: "",
-    rating: 5,
-    photoPreviews: [] as string[],
+  // Google Review form state
+  const [reviewForm, setReviewForm] = useState({
+    name: "", project: "", review: "", rating: 5, photoPreviews: [] as string[]
   });
-  const googleFileInputRef = useRef<HTMLInputElement>(null);
+  const [editingReviewId, setEditingReviewId] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
+  // Reset form when section changes
   useEffect(() => {
-    if (isEditing && activeSection === "nilai-inti" && formData.googleReview) {
-      const r = formData.googleReview;
-      setGoogleReviewForm({
-        name: r.name || "",
-        project: r.project || "",
-        review: r.review || "",
-        rating: r.rating || 5,
-        photoPreviews: r.photos || [],
-      });
-    }
-  }, [isEditing, activeSection, formData.googleReview]);
+    setReviewForm({ name: "", project: "", review: "", rating: 5, photoPreviews: [] });
+    setEditingReviewId(null);
+  }, [activeSection, isEditing]);
 
-  const handleGooglePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files) return;
     const newFiles = Array.from(e.target.files);
-    if (googleReviewForm.photoPreviews.length + newFiles.length > 5) {
+    if (reviewForm.photoPreviews.length + newFiles.length > 5) {
       alert("Maksimal 5 foto saja");
       return;
     }
     const newPreviews = newFiles.map((file) => URL.createObjectURL(file));
-    setGoogleReviewForm((prev) => ({
-      ...prev,
-      photoPreviews: [...prev.photoPreviews, ...newPreviews],
-    }));
+    setReviewForm((prev) => ({ ...prev, photoPreviews: [...prev.photoPreviews, ...newPreviews] }));
   };
 
-  const removeGooglePhoto = (index: number) => {
-    setGoogleReviewForm((prev) => ({
+  const removePhoto = (index: number) => {
+    setReviewForm((prev) => ({
       ...prev,
       photoPreviews: prev.photoPreviews.filter((_, i) => i !== index),
     }));
   };
 
-  const handleGoogleReviewSubmit = (e: React.FormEvent) => {
+  const handleSubmitReview = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!googleReviewForm.name || !googleReviewForm.review) {
+    if (!reviewForm.name || !reviewForm.review) {
       alert("Mohon isi nama dan ulasan Anda");
       return;
     }
     const newReview = {
-      name: googleReviewForm.name,
-      project: googleReviewForm.project,
-      review: googleReviewForm.review,
-      rating: googleReviewForm.rating,
-      photos: googleReviewForm.photoPreviews,
+      id: editingReviewId || Date.now().toString(),
+      name: reviewForm.name,
+      project: reviewForm.project,
+      review: reviewForm.review,
+      rating: reviewForm.rating,
+      photos: reviewForm.photoPreviews,
     };
-    setFormData((prev: Record<string, any>) => ({ ...prev, googleReview: newReview }));
-    try {
-      localStorage.setItem("hsk_review", JSON.stringify(newReview));
-    } catch (e) {
-      // ignore
+    let updatedReviews: any[];
+    if (editingReviewId) {
+      updatedReviews = (formData.googleReviews || []).map((r: any) => r.id === editingReviewId ? newReview : r);
+    } else {
+      updatedReviews = [newReview, ...(formData.googleReviews || [])];
     }
-    setIsEditing(false);
-    alert("Ulasan berhasil disimpan!");
+    setFormData((prev) => ({ ...prev, googleReviews: updatedReviews }));
+    try {
+      localStorage.setItem("hsk_reviews", JSON.stringify(updatedReviews));
+    } catch { /* ignore */ }
+    setReviewForm({ name: "", project: "", review: "", rating: 5, photoPreviews: [] });
+    setEditingReviewId(null);
+    alert(editingReviewId ? "Ulasan berhasil diperbarui!" : "Ulasan berhasil ditambahkan!");
+  };
+
+  const handleEditReview = (review: any) => {
+    setReviewForm({
+      name: review.name,
+      project: review.project || "",
+      review: review.review,
+      rating: review.rating || 5,
+      photoPreviews: review.photos || [],
+    });
+    setEditingReviewId(review.id);
+  };
+
+  const handleDeleteReview = (id: string) => {
+    if (!confirm("Hapus ulasan ini?")) return;
+    const updatedReviews = (formData.googleReviews || []).filter((r: any) => r.id !== id);
+    setFormData((prev) => ({ ...prev, googleReviews: updatedReviews }));
+    try {
+      localStorage.setItem("hsk_reviews", JSON.stringify(updatedReviews));
+    } catch { /* ignore */ }
+    if (editingReviewId === id) {
+      setReviewForm({ name: "", project: "", review: "", rating: 5, photoPreviews: [] });
+      setEditingReviewId(null);
+    }
+    alert("Ulasan berhasil dihapus!");
+  };
+
+  const handleCancelReviewForm = () => {
+    setReviewForm({ name: "", project: "", review: "", rating: 5, photoPreviews: [] });
+    setEditingReviewId(null);
   };
 
   const sections = [
@@ -218,10 +232,7 @@ const AdminPerusahaan: React.FC = () => {
             <p className="text-sm text-slate-500 mt-1">Edit konten halaman perusahaan</p>
           </div>
           {!isEditing && (
-            <button
-              onClick={() => setIsEditing(true)}
-              className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium"
-            >
+            <button onClick={() => setIsEditing(true)} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">
               Edit Konten
             </button>
           )}
@@ -278,14 +289,18 @@ const AdminPerusahaan: React.FC = () => {
                 onSave={handleSave}
                 onCancel={() => setIsEditing(false)}
                 onEdit={() => setIsEditing(true)}
-                googleReviewForm={googleReviewForm}
-                setGoogleReviewForm={setGoogleReviewForm}
-                googleFileInputRef={googleFileInputRef}
-                handleGooglePhotoChange={handleGooglePhotoChange}
-                removeGooglePhoto={removeGooglePhoto}
-                handleGoogleReviewSubmit={handleGoogleReviewSubmit}
                 handleAddNilaiInti={handleAddNilaiInti}
                 handleDeleteNilaiInti={handleDeleteNilaiInti}
+                reviewForm={reviewForm}
+                setReviewForm={setReviewForm}
+                fileInputRef={fileInputRef}
+                handlePhotoChange={handlePhotoChange}
+                removePhoto={removePhoto}
+                handleSubmitReview={handleSubmitReview}
+                handleEditReview={handleEditReview}
+                handleDeleteReview={handleDeleteReview}
+                editingReviewId={editingReviewId}
+                handleCancelReviewForm={handleCancelReviewForm}
               />
             )}
 
@@ -337,38 +352,19 @@ const ProfilSection: React.FC<SectionProps> = ({ isEditing, formData, setFormDat
       <div className="space-y-4">
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-2">Judul</label>
-          <input
-            type="text"
-            value={formData.judul || ""}
-            onChange={(e) => setFormData((prev) => ({ ...prev, judul: e.target.value }))}
-            className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500"
-          />
+          <input type="text" value={formData.judul || ""} onChange={(e) => setFormData((prev) => ({ ...prev, judul: e.target.value }))} className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500" />
         </div>
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-2">Subtitle</label>
-          <textarea
-            value={formData.subtitle || ""}
-            onChange={(e) => setFormData((prev) => ({ ...prev, subtitle: e.target.value }))}
-            rows={3}
-            className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 resize-none"
-          />
+          <textarea value={formData.subtitle || ""} onChange={(e) => setFormData((prev) => ({ ...prev, subtitle: e.target.value }))} rows={3} className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 resize-none" />
         </div>
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-2">Konten Sejarah</label>
-          <textarea
-            value={formData.konten || ""}
-            onChange={(e) => setFormData((prev) => ({ ...prev, konten: e.target.value }))}
-            rows={5}
-            className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 resize-none"
-          />
+          <textarea value={formData.konten || ""} onChange={(e) => setFormData((prev) => ({ ...prev, konten: e.target.value }))} rows={5} className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 resize-none" />
         </div>
         <div className="flex justify-end space-x-3">
-          <button onClick={onSave} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">
-            Simpan Perubahan
-          </button>
-          <button onClick={onCancel} className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium">
-            Batal
-          </button>
+          <button onClick={onSave} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">Simpan Perubahan</button>
+          <button onClick={onCancel} className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium">Batal</button>
         </div>
       </div>
     ) : (
@@ -381,15 +377,13 @@ const ProfilSection: React.FC<SectionProps> = ({ isEditing, formData, setFormDat
           </div>
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-2">Subtitle</label>
-            <p className="text-slate-600">{formData.subtitle || "Mengenal lebih dekat sejarah, visi misi, struktur organisasi, dan pencapaian CV Hanya Satu Kata."}</p>
+            <p className="text-slate-600">{formData.subtitle || "Mengenal lebih dekat sejarah, visi misi, struktur organisasi."}</p>
           </div>
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-2">Konten Sejarah</label>
-            <p className="text-slate-600">{formData.konten || "CV HANYA SATU KATA didirikan dengan tekad sederhana namun besar."}</p>
+            <p className="text-slate-600">{formData.konten || "CV HANYA SATU KATA didirikan dengan tekad sederhana."}</p>
           </div>
-          <button onClick={onEdit} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">
-            Edit Konten
-          </button>
+          <button onClick={onEdit} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">Edit Konten</button>
         </div>
       </div>
     )}
@@ -403,29 +397,15 @@ const VisiMisiSection: React.FC<SectionProps> = ({ isEditing, formData, setFormD
       <div className="space-y-4">
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-2">Visi</label>
-          <textarea
-            value={formData.visi || ""}
-            onChange={(e) => setFormData((prev) => ({ ...prev, visi: e.target.value }))}
-            rows={3}
-            className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 resize-none"
-          />
+          <textarea value={formData.visi || ""} onChange={(e) => setFormData((prev) => ({ ...prev, visi: e.target.value }))} rows={3} className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 resize-none" />
         </div>
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-2">Misi</label>
-          <textarea
-            value={formData.misi || ""}
-            onChange={(e) => setFormData((prev) => ({ ...prev, misi: e.target.value }))}
-            rows={4}
-            className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 resize-none"
-          />
+          <textarea value={formData.misi || ""} onChange={(e) => setFormData((prev) => ({ ...prev, misi: e.target.value }))} rows={4} className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 resize-none" />
         </div>
         <div className="flex justify-end space-x-3">
-          <button onClick={onSave} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">
-            Simpan Perubahan
-          </button>
-          <button onClick={onCancel} className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium">
-            Batal
-          </button>
+          <button onClick={onSave} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">Simpan Perubahan</button>
+          <button onClick={onCancel} className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium">Batal</button>
         </div>
       </div>
     ) : (
@@ -440,9 +420,7 @@ const VisiMisiSection: React.FC<SectionProps> = ({ isEditing, formData, setFormD
             <label className="block text-sm font-medium text-slate-700 mb-2">Misi</label>
             <p className="text-slate-600">{formData.misi || "1. Konsistensi Janji Teknis"}</p>
           </div>
-          <button onClick={onEdit} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">
-            Edit Konten
-          </button>
+          <button onClick={onEdit} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">Edit Konten</button>
         </div>
       </div>
     )}
@@ -450,200 +428,250 @@ const VisiMisiSection: React.FC<SectionProps> = ({ isEditing, formData, setFormD
 );
 
 interface NilaiIntiSectionProps extends SectionProps {
-  googleReviewForm: { name: string; project: string; review: string; rating: number; photoPreviews: string[] };
-  setGoogleReviewForm: React.Dispatch<React.SetStateAction<{ name: string; project: string; review: string; rating: number; photoPreviews: string[] }>>;
-  googleFileInputRef: React.RefObject<HTMLInputElement>;
-  handleGooglePhotoChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  removeGooglePhoto: (index: number) => void;
-  handleGoogleReviewSubmit: (e: React.FormEvent) => void;
   handleAddNilaiInti: () => void;
   handleDeleteNilaiInti: (id: number) => void;
+  reviewForm: { name: string; project: string; review: string; rating: number; photoPreviews: string[] };
+  setReviewForm: React.Dispatch<React.SetStateAction<{ name: string; project: string; review: string; rating: number; photoPreviews: string[] }>>;
+  fileInputRef: React.RefObject<HTMLInputElement>;
+  handlePhotoChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  removePhoto: (index: number) => void;
+  handleSubmitReview: (e: React.FormEvent) => void;
+  handleEditReview: (review: any) => void;
+  handleDeleteReview: (id: string) => void;
+  editingReviewId: string | null;
+  handleCancelReviewForm: () => void;
 }
 
 const NilaiIntiSection: React.FC<NilaiIntiSectionProps> = ({
   isEditing, formData, setFormData, onSave, onCancel, onEdit,
-  googleReviewForm, setGoogleReviewForm, googleFileInputRef,
-  handleGooglePhotoChange, removeGooglePhoto, handleGoogleReviewSubmit,
-  handleAddNilaiInti, handleDeleteNilaiInti
-}) => (
-  <div className="space-y-4">
-    <h2 className="text-lg font-bold text-slate-900">Nilai Inti</h2>
-    {isEditing ? (
-      <div className="space-y-4">
-        <div className="mb-4">
-          <button onClick={handleAddNilaiInti} className="bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 rounded-lg text-sm font-medium">
-            Tambah Nilai Inti
-          </button>
-        </div>
-        {formData.nilaiInti && formData.nilaiInti.map((item: any) => (
-          <div key={item.id} className="bg-slate-50 p-4 rounded-lg mb-3">
-            <div className="flex justify-between items-start mb-2">
-              <div className="flex-1">
-                <label className="block text-sm font-medium text-slate-700">Judul</label>
-                <input
-                  type="text"
-                  value={item.title || ""}
-                  onChange={(e) => {
-                    setFormData((prev) => ({
-                      ...prev,
-                      nilaiInti: prev.nilaiInti.map((i: any) => i.id === item.id ? { ...i, title: e.target.value } : i)
-                    }));
-                  }}
-                  className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500"
-                />
-              </div>
-              <button onClick={() => handleDeleteNilaiInti(item.id)} className="text-red-500 hover:text-red-700 hover:underline ml-4 mt-5">
-                Hapus
-              </button>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Deskripsi</label>
-              <textarea
-                value={item.desc || ""}
-                onChange={(e) => {
-                  setFormData((prev) => ({
-                    ...prev,
-                    nilaiInti: prev.nilaiInti.map((i: any) => i.id === item.id ? { ...i, desc: e.target.value } : i)
-                  }));
-                }}
-                rows={3}
-                className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 resize-none"
-              />
-            </div>
-          </div>
-        ))}
+  handleAddNilaiInti, handleDeleteNilaiInti,
+  reviewForm, setReviewForm, fileInputRef, handlePhotoChange, removePhoto,
+  handleSubmitReview, handleEditReview, handleDeleteReview, editingReviewId, handleCancelReviewForm
+}) => {
+  const reviews: any[] = formData.googleReviews || [];
 
-        {/* Google Review editable form */}
-        <div className="mt-6 pt-4 border-t border-slate-200">
-          <h3 className="font-bold text-slate-900 mb-4">Ulasan Google (Sinkron dengan Halaman Publik)</h3>
-          <form onSubmit={handleGoogleReviewSubmit} className="space-y-4">
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-2">Penilaian</label>
-              <div className="flex items-center gap-1">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <button key={star} type="button" onClick={() => setGoogleReviewForm((p) => ({ ...p, rating: star }))} className="transition-transform hover:scale-110">
-                    <Star className={`w-5 h-5 ${star <= googleReviewForm.rating ? "fill-yellow-400 text-yellow-400" : "text-slate-300"}`} />
-                  </button>
-                ))}
-                <span className="ml-2 text-xs font-bold text-sky-600">{googleReviewForm.rating}.0 / 5.0</span>
-              </div>
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-2">Nama Lengkap *</label>
-              <input type="text" required value={googleReviewForm.name} onChange={(e) => setGoogleReviewForm((p) => ({ ...p, name: e.target.value }))} placeholder="Masukkan nama Anda" className="w-full px-4 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500" />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-2">Proyek / Layanan</label>
-              <input type="text" value={googleReviewForm.project} onChange={(e) => setGoogleReviewForm((p) => ({ ...p, project: e.target.value }))} placeholder="Cth: Pembangunan Gedung" className="w-full px-4 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500" />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-2">Ulasan Anda *</label>
-              <textarea required rows={4} value={googleReviewForm.review} onChange={(e) => setGoogleReviewForm((p) => ({ ...p, review: e.target.value }))} placeholder="Ceritakan pengalaman Anda..." className="w-full px-4 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 resize-none" />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-2">Lampirkan Foto (Maks. 5)</label>
-              <input ref={googleFileInputRef} type="file" accept="image/*" multiple onChange={handleGooglePhotoChange} className="hidden" />
-              {googleReviewForm.photoPreviews.length > 0 && (
-                <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 mb-3">
-                  {googleReviewForm.photoPreviews.map((src, i) => (
-                    <div key={i} className="relative group aspect-square rounded-lg overflow-hidden border-2 border-sky-200 bg-slate-100">
-                      <img src={src} alt={`Preview ${i + 1}`} className="w-full h-full object-cover" />
-                      <button type="button" onClick={() => removeGooglePhoto(i)} className="absolute top-1 right-1 bg-red-500 hover:bg-red-600 text-white rounded-full p-1 shadow-md">
-                        <X className="w-3 h-3" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
-              {googleReviewForm.photoPreviews.length < 5 && (
-                <button type="button" onClick={() => googleFileInputRef.current?.click()} className="w-full border-2 border-dashed border-sky-300 hover:border-sky-500 bg-sky-50/50 rounded-lg p-4 flex flex-col items-center justify-center gap-2">
-                  <div className="w-10 h-10 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center">
-                    <Camera className="w-5 h-5" />
-                  </div>
-                  <div className="text-center">
-                    <p className="text-xs font-bold text-sky-700">Klik untuk upload foto</p>
-                    <p className="text-[10px] text-slate-500 mt-0.5">JPG, PNG (Maks. 5 foto)</p>
-                  </div>
-                </button>
-              )}
-            </div>
-            <button type="submit" className="w-full bg-gradient-to-r from-sky-600 to-blue-700 text-white font-bold text-sm py-3 rounded-lg flex items-center justify-center gap-2">
-              <Send className="w-4 h-4" /> Kirim Ulasan {googleReviewForm.photoPreviews.length > 0 && `(${googleReviewForm.photoPreviews.length} foto)`}
+  return (
+    <div className="space-y-4">
+      <h2 className="text-lg font-bold text-slate-900">Nilai Inti</h2>
+      {isEditing ? (
+        <div className="space-y-4">
+          {/* Nilai Inti List */}
+          <div className="mb-4">
+            <button onClick={handleAddNilaiInti} className="bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 rounded-lg text-sm font-medium">
+              + Tambah Nilai Inti
             </button>
-          </form>
-        </div>
+          </div>
+          {formData.nilaiInti && formData.nilaiInti.map((item: any) => (
+            <div key={item.id} className="bg-slate-50 p-4 rounded-lg mb-3">
+              <div className="flex justify-between items-start mb-2">
+                <div className="flex-1">
+                  <label className="block text-sm font-medium text-slate-700">Judul</label>
+                  <input type="text" value={item.title || ""} onChange={(e) => { setFormData((prev) => ({ ...prev, nilaiInti: prev.nilaiInti.map((i: any) => i.id === item.id ? { ...i, title: e.target.value } : i) })); }} className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500" />
+                </div>
+                <button onClick={() => handleDeleteNilaiInti(item.id)} className="text-red-500 hover:text-red-700 hover:underline ml-4 mt-5">Hapus</button>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">Deskripsi</label>
+                <textarea value={item.desc || ""} onChange={(e) => { setFormData((prev) => ({ ...prev, nilaiInti: prev.nilaiInti.map((i: any) => i.id === item.id ? { ...i, desc: e.target.value } : i) })); }} rows={3} className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 resize-none" />
+              </div>
+            </div>
+          ))}
 
-        <div className="flex justify-end space-x-3 mt-4">
-          <button onClick={onSave} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">
-            Simpan Perubahan
-          </button>
-          <button onClick={onCancel} className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium">
-            Batal
-          </button>
-        </div>
-      </div>
-    ) : (
-      <div className="space-y-6">
-        <div className="bg-slate-50 rounded-lg p-6 border border-slate-200">
-          <h3 className="font-bold text-slate-900 mb-4">Preview Konten Nilai Inti</h3>
-          <p className="text-sm text-slate-600">Enam nilai inti: Integritas Mutlak, Mutu Tanpa Tawar, Tepat Waktu, Kepercayaan, Inovasi Berkelanjutan, Tim yang Solid</p>
-        </div>
+          {/* Google Reviews Management */}
+          <div className="mt-6 pt-4 border-t border-slate-200">
+            <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+              Google Reviews ({reviews.length} ulasan)
+            </h3>
 
-        {/* Google Review Preview */}
-        <div className="bg-slate-50 rounded-lg p-6 border border-slate-200">
-          <h3 className="font-bold text-slate-900 mb-4">Ulasan Google (Sinkron dengan Halaman Publik)</h3>
-          {formData.googleReview ? (
-            <div className="bg-white border-2 border-sky-200 rounded-2xl p-6 shadow-lg">
-              <div className="flex items-center justify-between mb-4 pb-4 border-b border-slate-200">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center font-bold flex-shrink-0">
-                    {(formData.googleReview.name || "?").charAt(0).toUpperCase()}
+            {/* Review Form */}
+            <div className="bg-gradient-to-br from-sky-50 to-white border-2 border-sky-200 rounded-xl p-5 mb-6">
+              <div className="flex items-center gap-2 mb-4">
+                <div className="w-8 h-8 rounded-lg bg-sky-600 text-white flex items-center justify-center">
+                  {editingReviewId ? <MessageSquare className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                </div>
+                <h4 className="font-bold text-slate-900">{editingReviewId ? "Edit Ulasan" : "Tambah Ulasan Baru"}</h4>
+                {editingReviewId && (
+                  <button onClick={handleCancelReviewForm} className="ml-auto text-xs text-slate-500 hover:text-red-500">Batal edit</button>
+                )}
+              </div>
+              <form onSubmit={handleSubmitReview} className="space-y-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Penilaian Bintang</label>
+                  <div className="flex items-center gap-1">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <button key={star} type="button" onClick={() => setReviewForm((p) => ({ ...p, rating: star }))} className="transition-transform hover:scale-110">
+                        <Star className={`w-5 h-5 ${star <= reviewForm.rating ? "fill-yellow-400 text-yellow-400" : "text-slate-300"}`} />
+                      </button>
+                    ))}
+                    <span className="ml-2 text-xs font-bold text-sky-600">{reviewForm.rating}.0 / 5.0</span>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap *</label>
+                    <input type="text" required value={reviewForm.name} onChange={(e) => setReviewForm((p) => ({ ...p, name: e.target.value }))} placeholder="Nama pengulas" className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-base text-slate-900">{formData.googleReview.name}</h3>
-                    {formData.googleReview.project && (
-                      <p className="text-xs text-sky-600 font-semibold">{formData.googleReview.project}</p>
-                    )}
+                    <label className="block text-xs font-bold text-slate-700 mb-1">Proyek / Layanan</label>
+                    <input type="text" value={reviewForm.project} onChange={(e) => setReviewForm((p) => ({ ...p, project: e.target.value }))} placeholder="Contoh: Pembangunan Gedung" className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500" />
                   </div>
                 </div>
-                <div className="flex gap-0.5">
-                  {[1, 2, 3, 4, 5].map((s) => (
-                    <Star key={s} className={`w-4 h-4 ${s <= formData.googleReview.rating ? "fill-yellow-400 text-yellow-400" : "text-slate-300"}`} />
-                  ))}
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Ulasan *</label>
+                  <textarea required rows={3} value={reviewForm.review} onChange={(e) => setReviewForm((p) => ({ ...p, review: e.target.value }))} placeholder="Ceritakan pengalaman..." className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 resize-none" />
                 </div>
-              </div>
-              <p className="text-sm text-slate-700 leading-relaxed">{formData.googleReview.review}</p>
-              {formData.googleReview.photos && formData.googleReview.photos.length > 0 && (
-                <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 mt-4">
-                  {formData.googleReview.photos.map((photo: string, idx: number) => (
-                    <img key={idx} src={photo} alt={`Foto ${idx + 1}`} className="w-full aspect-square object-cover rounded-lg border border-slate-200" />
-                  ))}
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Foto (Maks. 5)</label>
+                  <input ref={fileInputRef} type="file" accept="image/*" multiple onChange={handlePhotoChange} className="hidden" />
+                  {reviewForm.photoPreviews.length > 0 && (
+                    <div className="grid grid-cols-5 gap-2 mb-2">
+                      {reviewForm.photoPreviews.map((src, i) => (
+                        <div key={i} className="relative group aspect-square rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
+                          <img src={src} alt={`Preview ${i + 1}`} className="w-full h-full object-cover" />
+                          <button type="button" onClick={() => removePhoto(i)} className="absolute top-0.5 right-0.5 bg-red-500 text-white rounded-full p-0.5 opacity-80 hover:opacity-100">
+                            <X className="w-3 h-3" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {reviewForm.photoPreviews.length < 5 && (
+                    <button type="button" onClick={() => fileInputRef.current?.click()} className="w-full border-2 border-dashed border-slate-300 hover:border-sky-400 rounded-lg py-2 flex items-center justify-center gap-2 text-xs text-slate-500 hover:text-sky-600 transition-colors">
+                      <Camera className="w-4 h-4" /> Upload Foto
+                    </button>
+                  )}
                 </div>
-              )}
-              <div className="mt-6 pt-4 border-t border-slate-200 flex items-center gap-2 text-xs text-slate-500">
-                <ThumbsUp className="w-3.5 h-3.5 text-sky-600" />
-                <span>Ulasan ini tampil di halaman publik</span>
-              </div>
+                <button type="submit" className="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm py-2.5 rounded-lg flex items-center justify-center gap-2">
+                  <Send className="w-3.5 h-3.5" />
+                  {editingReviewId ? "Perbarui Ulasan" : "Tambah Ulasan"}
+                </button>
+              </form>
             </div>
-          ) : (
-            <div className="bg-gradient-to-br from-slate-50 to-white border-2 border-sky-200 rounded-2xl p-6 shadow-lg">
-              <div className="flex items-center gap-2 mb-2">
-                <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center">
-                  <MessageSquare className="w-5 h-5" />
-                </div>
-                <h3 className="font-bold text-lg text-slate-900">Belum Ada Ulasan Google</h3>
+
+            {/* Reviews List */}
+            {reviews.length > 0 ? (
+              <div className="space-y-3">
+                <h4 className="text-sm font-bold text-slate-700">Daftar Ulasan ({reviews.length})</h4>
+                {reviews.map((r) => (
+                  <div key={r.id} className="bg-white border border-slate-200 rounded-xl p-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center font-bold flex-shrink-0 text-sm">
+                          {(r.name || "?").charAt(0).toUpperCase()}
+                        </div>
+                        <div>
+                          <p className="font-bold text-sm text-slate-900">{r.name}</p>
+                          <p className="text-xs text-sky-600 font-medium">{r.project || "-"}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="flex gap-0.5">
+                          {[1, 2, 3, 4, 5].map((s) => (
+                            <Star key={s} className={`w-3.5 h-3.5 ${s <= (r.rating || 5) ? "fill-yellow-400 text-yellow-400" : "text-slate-300"}`} />
+                          ))}
+                        </div>
+                        <div className="flex gap-1">
+                          <button onClick={() => handleEditReview(r)} className="text-xs text-sky-600 hover:text-sky-800 hover:underline px-2 py-1 rounded border border-sky-200 hover:bg-sky-50">Edit</button>
+                          <button onClick={() => handleDeleteReview(r.id)} className="text-xs text-red-500 hover:text-red-700 hover:underline px-2 py-1 rounded border border-red-200 hover:bg-red-50">Hapus</button>
+                        </div>
+                      </div>
+                    </div>
+                    <p className="text-xs text-slate-600 leading-relaxed mt-2 ml-13">{r.review}</p>
+                    {r.photos && r.photos.length > 0 && (
+                      <div className="flex gap-1.5 mt-2 ml-13">
+                        {r.photos.map((photo: string, idx: number) => (
+                          <img key={idx} src={photo} alt={`Foto ${idx + 1}`} className="w-12 h-12 object-cover rounded-lg border border-slate-200" />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
               </div>
-              <p className="text-xs text-slate-500 mb-6">Klik Edit Konten untuk menambahkan ulasan, atau ulasan akan muncul di sini setelah dikirim melalui halaman publik.</p>
-            </div>
-          )}
-          <button onClick={onEdit} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium mt-4">
-            Edit Konten
-          </button>
+            ) : (
+              <div className="bg-slate-50 border border-dashed border-slate-300 rounded-xl p-6 text-center">
+                <MessageSquare className="w-8 h-8 text-slate-300 mx-auto mb-2" />
+                <p className="text-sm text-slate-500">Belum ada ulasan. Tambahkan ulasan pertama di atas.</p>
+              </div>
+            )}
+          </div>
+
+          <div className="flex justify-end space-x-3 mt-4 pt-4 border-t">
+            <button onClick={onSave} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">Simpan Perubahan</button>
+            <button onClick={onCancel} className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium">Batal</button>
+          </div>
         </div>
-      </div>
-    )}
-  </div>
-);
+      ) : (
+        <div className="space-y-6">
+          <div className="bg-slate-50 rounded-lg p-6 border border-slate-200">
+            <h3 className="font-bold text-slate-900 mb-4">Preview Konten Nilai Inti</h3>
+            <p className="text-sm text-slate-600">Enam nilai inti: Integritas Mutlak, Mutu Tanpa Tawar, Tepat Waktu, Kepercayaan, Inovasi Berkelanjutan, Tim yang Solid</p>
+          </div>
+
+          {/* Google Reviews Preview */}
+          <div className="bg-slate-50 rounded-lg p-6 border border-slate-200">
+            <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+              Google Reviews — {reviews.length} Ulasan
+            </h3>
+            {reviews.length > 0 ? (
+              <div className="space-y-4">
+                {reviews.slice(0, 3).map((r) => (
+                  <div key={r.id} className="bg-white border-2 border-sky-200 rounded-xl p-5 shadow-sm">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center font-bold flex-shrink-0">
+                          {(r.name || "?").charAt(0).toUpperCase()}
+                        </div>
+                        <div>
+                          <p className="font-bold text-sm text-slate-900">{r.name}</p>
+                          {r.project && <p className="text-xs text-sky-600 font-medium">{r.project}</p>}
+                        </div>
+                      </div>
+                      <div className="flex gap-0.5">
+                        {[1, 2, 3, 4, 5].map((s) => (
+                          <Star key={s} className={`w-4 h-4 ${s <= (r.rating || 5) ? "fill-yellow-400 text-yellow-400" : "text-slate-300"}`} />
+                        ))}
+                      </div>
+                    </div>
+                    <p className="text-sm text-slate-700 leading-relaxed">{r.review}</p>
+                    {r.photos && r.photos.length > 0 && (
+                      <div className="flex gap-2 mt-3">
+                        {r.photos.map((photo: string, idx: number) => (
+                          <img key={idx} src={photo} alt={`Foto ${idx + 1}`} className="w-16 h-16 object-cover rounded-lg border border-slate-200" />
+                        ))}
+                      </div>
+                    )}
+                    <div className="mt-3 pt-3 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
+                      <ThumbsUp className="w-3 h-3 text-sky-600" />
+                      <span>Ulasan tampil di halaman publik</span>
+                    </div>
+                  </div>
+                ))}
+                {reviews.length > 3 && (
+                  <p className="text-center text-sm text-slate-500">+ {reviews.length - 3} ulasan lainnya</p>
+                )}
+              </div>
+            ) : (
+              <div className="bg-gradient-to-br from-slate-50 to-white border-2 border-sky-200 rounded-2xl p-6 shadow-lg">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center">
+                    <MessageSquare className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-bold text-lg text-slate-900">Belum Ada Ulasan Google</h3>
+                </div>
+                <p className="text-xs text-slate-500 mb-4">Klik Edit Konten untuk menambahkan ulasan, atau ulasan akan muncul di sini setelah dikirim melalui halaman publik.</p>
+              </div>
+            )}
+            <button onClick={onEdit} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium mt-4">
+              Edit Konten
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
 
 const StrukturSection: React.FC<SectionProps> = ({ isEditing, formData, setFormData, onSave, onCancel, onEdit }) => (
   <div className="space-y-4">
@@ -652,7 +680,7 @@ const StrukturSection: React.FC<SectionProps> = ({ isEditing, formData, setFormD
       <div className="space-y-4">
         <div className="mb-4">
           <button onClick={() => alert("Fitur tambah posisi struktur akan segera tersedia")} className="bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 rounded-lg text-sm font-medium">
-            Tambah Posisi
+            + Tambah Posisi
           </button>
         </div>
         {formData.struktur && formData.struktur.map((item: any) => (
@@ -660,42 +688,18 @@ const StrukturSection: React.FC<SectionProps> = ({ isEditing, formData, setFormD
             <div className="flex justify-between items-start mb-2 gap-4">
               <div className="flex-1">
                 <label className="block text-sm font-medium text-slate-700">Jabatan</label>
-                <input
-                  type="text"
-                  value={item.title || ""}
-                  onChange={(e) => {
-                    setFormData((prev) => ({
-                      ...prev,
-                      struktur: prev.struktur.map((i: any) => i.id === item.id ? { ...i, title: e.target.value } : i)
-                    }));
-                  }}
-                  className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500"
-                />
+                <input type="text" value={item.title || ""} onChange={(e) => { setFormData((prev) => ({ ...prev, struktur: prev.struktur.map((i: any) => i.id === item.id ? { ...i, title: e.target.value } : i) })); }} className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500" />
               </div>
               <div className="flex-1">
                 <label className="block text-sm font-medium text-slate-700">Nama</label>
-                <input
-                  type="text"
-                  value={item.name || ""}
-                  onChange={(e) => {
-                    setFormData((prev) => ({
-                      ...prev,
-                      struktur: prev.struktur.map((i: any) => i.id === item.id ? { ...i, name: e.target.value } : i)
-                    }));
-                  }}
-                  className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500"
-                />
+                <input type="text" value={item.name || ""} onChange={(e) => { setFormData((prev) => ({ ...prev, struktur: prev.struktur.map((i: any) => i.id === item.id ? { ...i, name: e.target.value } : i) })); }} className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500" />
               </div>
             </div>
           </div>
         ))}
         <div className="flex justify-end space-x-3 mt-4">
-          <button onClick={onSave} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">
-            Simpan Perubahan
-          </button>
-          <button onClick={onCancel} className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium">
-            Batal
-          </button>
+          <button onClick={onSave} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">Simpan Perubahan</button>
+          <button onClick={onCancel} className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium">Batal</button>
         </div>
       </div>
     ) : (
@@ -709,9 +713,7 @@ const StrukturSection: React.FC<SectionProps> = ({ isEditing, formData, setFormD
             </div>
           ))}
         </div>
-        <button onClick={onEdit} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium mt-4">
-          Edit Struktur
-        </button>
+        <button onClick={onEdit} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium mt-4">Edit Struktur</button>
       </div>
     )}
   </div>
@@ -729,7 +731,7 @@ const StrategiSection: React.FC<StrategiSectionProps> = ({ isEditing, formData, 
       <div className="space-y-4">
         <div className="mb-4">
           <button onClick={handleAddStrategi} className="bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 rounded-lg text-sm font-medium">
-            Tambah Strategi
+            + Tambah Strategi
           </button>
         </div>
         {formData.strategi && formData.strategi.map((item: any) => (
@@ -737,54 +739,26 @@ const StrategiSection: React.FC<StrategiSectionProps> = ({ isEditing, formData, 
             <div className="flex justify-between items-start mb-2 gap-4">
               <div className="flex-1">
                 <label className="block text-sm font-medium text-slate-700">Judul Strategi</label>
-                <input
-                  type="text"
-                  value={item.title || ""}
-                  onChange={(e) => {
-                    setFormData((prev) => ({
-                      ...prev,
-                      strategi: prev.strategi.map((i: any) => i.id === item.id ? { ...i, title: e.target.value } : i)
-                    }));
-                  }}
-                  className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500"
-                />
+                <input type="text" value={item.title || ""} onChange={(e) => { setFormData((prev) => ({ ...prev, strategi: prev.strategi.map((i: any) => i.id === item.id ? { ...i, title: e.target.value } : i) })); }} className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500" />
               </div>
               <div className="flex-1">
                 <label className="block text-sm font-medium text-slate-700">Deskripsi</label>
-                <textarea
-                  value={item.desc || ""}
-                  onChange={(e) => {
-                    setFormData((prev) => ({
-                      ...prev,
-                      strategi: prev.strategi.map((i: any) => i.id === item.id ? { ...i, desc: e.target.value } : i)
-                    }));
-                  }}
-                  rows={3}
-                  className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 resize-none"
-                />
+                <textarea value={item.desc || ""} onChange={(e) => { setFormData((prev) => ({ ...prev, strategi: prev.strategi.map((i: any) => i.id === item.id ? { ...i, desc: e.target.value } : i) })); }} rows={3} className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 resize-none" />
               </div>
             </div>
-            <button onClick={() => handleDeleteStrategi(item.id)} className="text-red-500 hover:text-red-700 hover:underline mt-2">
-              Hapus
-            </button>
+            <button onClick={() => handleDeleteStrategi(item.id)} className="text-red-500 hover:text-red-700 hover:underline mt-2">Hapus</button>
           </div>
         ))}
         <div className="flex justify-end space-x-3 mt-4">
-          <button onClick={onSave} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">
-            Simpan Perubahan
-          </button>
-          <button onClick={onCancel} className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium">
-            Batal
-          </button>
+          <button onClick={onSave} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">Simpan Perubahan</button>
+          <button onClick={onCancel} className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium">Batal</button>
         </div>
       </div>
     ) : (
       <div className="bg-slate-50 rounded-lg p-6 border border-slate-200">
         <h3 className="font-bold text-slate-900 mb-4">Preview Konten Strategi Bisnis</h3>
         <p className="text-sm text-slate-600 mb-4">Tiga strategi: Kualitas Tanpa Kompromi, Efisiensi Biaya Proyek, Pengembangan SDM Berkelanjutan</p>
-        <button onClick={onEdit} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">
-          Edit Strategi
-        </button>
+        <button onClick={onEdit} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">Edit Strategi</button>
       </div>
     )}
   </div>

@@ -10,24 +10,29 @@ const Perusahaan: React.FC = () => {
   const [reviewForm, setReviewForm] = useState({ name: "", project: "", review: "", rating: 5 });
   const [photos, setPhotos] = useState<File[]>([]);
   const [photoPreviews, setPhotoPreviews] = useState<string[]>([]);
-  const [submittedReview, setSubmittedReview] = useState<{ name: string; project: string; review: string; rating: number; photos: string[] } | null>(() => {
-    if (typeof window === "undefined") return null;
-    try {
-      const saved = localStorage.getItem("hsk_review");
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
+  const [reviews, setReviews] = useState<{ id: string; name: string; project: string; review: string; rating: number; photos: string[] }[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  // Load existing reviews from localStorage on mount
   useEffect(() => {
-    if (submittedReview) {
+    if (typeof window !== "undefined") {
       try {
-        localStorage.setItem("hsk_review", JSON.stringify(submittedReview));
+        const saved = localStorage.getItem("hsk_reviews");
+        if (saved) {
+          setReviews(JSON.parse(saved));
+        }
       } catch {}
     }
-  }, [submittedReview]);
+  }, []);
+
+  // Save reviews to localStorage whenever they change
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.setItem("hsk_reviews", JSON.stringify(reviews));
+      } catch {}
+    }
+  }, [reviews]);
 
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files) return;
@@ -46,8 +51,15 @@ const Perusahaan: React.FC = () => {
   const handleReviewSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!reviewForm.name || !reviewForm.review) { showSuccess("Mohon isi nama dan ulasan Anda"); return; }
-    const newReview = { ...reviewForm, photos: photoPreviews };
-    setSubmittedReview(newReview);
+    const newReview = {
+      id: Date.now().toString(),
+      name: reviewForm.name,
+      project: reviewForm.project,
+      review: reviewForm.review,
+      rating: reviewForm.rating,
+      photos: photoPreviews
+    };
+    setReviews(prev => [newReview, ...prev]);
     setReviewForm({ name: "", project: "", review: "", rating: 5 });
     setPhotos([]); setPhotoPreviews([]);
     showSuccess("Terima kasih! Ulasan Anda telah berhasil ditampilkan");
@@ -211,45 +223,50 @@ const Perusahaan: React.FC = () => {
                 <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
               </div>
             </div>
-            <div className="max-w-2xl mx-auto">
-                {submittedReview ? (
-                /* TAMPILKAN REVIEW YANG SUDAH DI-INPUT */
-                <div className="bg-white border-2 border-sky-200 rounded-2xl p-6 sm:p-8 shadow-lg">
-                  <div className="flex items-center justify-between mb-4 pb-4 border-b border-slate-200">
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center font-bold flex-shrink-0">
-                        {submittedReview.name.charAt(0).toUpperCase()}
+            <div className="max-w-2xl mx-auto space-y-6">
+              {/* TAMPILKAN SEMUA REVIEW */}
+              {reviews.length > 0 ? (
+                <div className="space-y-4 mb-8">
+                  {reviews.map((r) => (
+                    <div key={r.id} className="bg-white border-2 border-sky-200 rounded-2xl p-6 sm:p-8 shadow-lg">
+                      <div className="flex items-center justify-between mb-4 pb-4 border-b border-slate-200">
+                        <div className="flex items-center gap-3">
+                          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center font-bold flex-shrink-0">
+                            {r.name.charAt(0).toUpperCase()}
+                          </div>
+                          <div>
+                            <h3 className="font-bold text-base text-slate-900">{r.name}</h3>
+                            {r.project && (
+                              <p className="text-xs text-sky-600 font-semibold">{r.project}</p>
+                            )}
+                          </div>
+                        </div>
+                        <div className="flex gap-0.5">
+                          {[1, 2, 3, 4, 5].map((s) => (
+                            <Star key={s} className={`w-4 h-4 ${s <= r.rating ? "fill-yellow-400 text-yellow-400" : "text-slate-300"}`} />
+                          ))}
+                        </div>
                       </div>
-                      <div>
-                        <h3 className="font-bold text-base text-slate-900">{submittedReview.name}</h3>
-                        {submittedReview.project && (
-                          <p className="text-xs text-sky-600 font-semibold">{submittedReview.project}</p>
-                        )}
+                      <p className="text-sm text-slate-700 leading-relaxed">{r.review}</p>
+                      {r.photos && r.photos.length > 0 && (
+                        <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 mt-4">
+                          {r.photos.map((photo, idx) => (
+                            <img key={idx} src={photo} alt={`Foto ${idx + 1}`} className="w-full aspect-square object-cover rounded-lg border border-slate-200" />
+                          ))}
+                        </div>
+                      )}
+                      <div className="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
+                        <div className="flex items-center gap-2 text-xs text-slate-500">
+                          <ThumbsUp className="w-3.5 h-3.5 text-sky-600" />
+                          <span>Ulasan telah dipublikasikan</span>
+                        </div>
                       </div>
                     </div>
-                    <div className="flex gap-0.5">
-                      {[1, 2, 3, 4, 5].map((s) => (
-                        <Star key={s} className={`w-4 h-4 ${s <= submittedReview.rating ? "fill-yellow-400 text-yellow-400" : "text-slate-300"}`} />
-                      ))}
-                    </div>
-                  </div>
-                  <p className="text-sm text-slate-700 leading-relaxed">{submittedReview.review}</p>
-                  {submittedReview.photos.length > 0 && (
-                    <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 mt-4">
-                      {submittedReview.photos.map((photo, idx) => (
-                        <img key={idx} src={photo} alt={`Foto ${idx + 1}`} className="w-full aspect-square object-cover rounded-lg border border-slate-200" />
-                      ))}
-                    </div>
-                  )}
-                  <div className="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-xs text-slate-500">
-                      <ThumbsUp className="w-3.5 h-3.5 text-sky-600" />
-                      <span>Ulasan Anda telah dipublikasikan</span>
-                    </div>
-                  </div>
+                  ))}
                 </div>
-              ) : (
-              /* TAMPILKAN FORM JIKA BELUM ADA REVIEW */
+              ) : null}
+
+              {/* FORM TAMBAH REVIEW BARU */}
               <div className="bg-gradient-to-br from-slate-50 to-white border-2 border-sky-200 rounded-2xl p-6 sm:p-8 shadow-lg">
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center">
@@ -315,11 +332,10 @@ const Perusahaan: React.FC = () => {
                   </button>
                   <div className="flex items-center justify-center gap-2 pt-2 text-xs text-slate-500">
                     <ThumbsUp className="w-3 h-3" />
-                    <span>Ulasan dan foto akan ditinjau sebelum dipublikasikan</span>
+                    <span>Ulasan dan foto akan langsung dipublikasikan</span>
                   </div>
                 </form>
               </div>
-              )}
             </div>
           </div>
         </section>
