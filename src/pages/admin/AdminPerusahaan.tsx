@@ -111,20 +111,6 @@ const AdminPerusahaan: React.FC = () => {
     alert("Perubahan berhasil disimpan!");
   };
 
-  const handleAddNilaiInti = () => {
-    setFormData((prev) => ({
-      ...prev,
-      nilaiInti: [...(prev.nilaiInti || []), { id: Date.now(), title: "Nilai Inti Baru", desc: "Deskripsi nilai inti baru" }],
-    }));
-  };
-
-  const handleDeleteNilaiInti = (id: number) => {
-    setFormData((prev) => ({
-      ...prev,
-      nilaiInti: (prev.nilaiInti || []).filter((item: any) => item.id !== id),
-    }));
-  };
-
   const handleAddStrategi = () => {
     setFormData((prev) => ({
       ...prev,
@@ -232,7 +218,7 @@ const AdminPerusahaan: React.FC = () => {
   const sections = [
     { id: "profil", label: "Profil Perusahaan" },
     { id: "visi-misi", label: "Visi & Misi" },
-    { id: "nilai-inti", label: "Nilai Inti" },
+    { id: "nilai-inti", label: "Google Reviews" },
     { id: "struktur", label: "Struktur Organisasi" },
     { id: "strategi", label: "Strategi Bisnis" },
   ];
@@ -303,8 +289,6 @@ const AdminPerusahaan: React.FC = () => {
                 onSave={handleSave}
                 onCancel={() => setIsEditing(false)}
                 onEdit={() => setIsEditing(true)}
-                handleAddNilaiInti={handleAddNilaiInti}
-                handleDeleteNilaiInti={handleDeleteNilaiInti}
                 reviewForm={reviewForm}
                 setReviewForm={setReviewForm}
                 fileInputRef={fileInputRef}
@@ -442,8 +426,6 @@ const VisiMisiSection: React.FC<SectionProps> = ({ isEditing, formData, setFormD
 );
 
 interface NilaiIntiSectionProps extends SectionProps {
-  handleAddNilaiInti: () => void;
-  handleDeleteNilaiInti: (id: number) => void;
   reviewForm: { name: string; project: string; review: string; rating: number; photoPreviews: string[] };
   setReviewForm: React.Dispatch<React.SetStateAction<{ name: string; project: string; review: string; rating: number; photoPreviews: string[] }>>;
   fileInputRef: React.RefObject<HTMLInputElement>;
@@ -458,7 +440,6 @@ interface NilaiIntiSectionProps extends SectionProps {
 
 const NilaiIntiSection: React.FC<NilaiIntiSectionProps> = ({
   isEditing, formData, setFormData, onSave, onCancel, onEdit,
-  handleAddNilaiInti, handleDeleteNilaiInti,
   reviewForm, setReviewForm, fileInputRef, handlePhotoChange, removePhoto,
   handleSubmitReview, handleEditReview, handleDeleteReview, editingReviewId, handleCancelReviewForm
 }) => {
@@ -466,33 +447,18 @@ const NilaiIntiSection: React.FC<NilaiIntiSectionProps> = ({
 
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-bold text-slate-900">Nilai Inti</h2>
+      <h2 className="text-lg font-bold text-slate-900">Google Reviews</h2>
       {isEditing ? (
         <div className="space-y-4">
-          {/* Nilai Inti List */}
-          <div className="mb-4">
-            <button onClick={handleAddNilaiInti} className="bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 rounded-lg text-sm font-medium">
-              + Tambah Nilai Inti
-            </button>
+          {/* Info: 6 Nilai Inti statis */}
+          <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
+            <p className="text-sm text-amber-800">
+              <strong>Catatan:</strong> Enam nilai inti (Integritas Mutlak, Mutu Tanpa Tawar, Tepat Waktu, Kepercayaan, Inovasi Berkelanjutan, Tim yang Solid) bersifat <strong>statis</strong> dan tidak dapat diubah dari panel ini. Hanya ulasan Google yang dapat dikelola di sini.
+            </p>
           </div>
-          {formData.nilaiInti && formData.nilaiInti.map((item: any) => (
-            <div key={item.id} className="bg-slate-50 p-4 rounded-lg mb-3">
-              <div className="flex justify-between items-start mb-2">
-                <div className="flex-1">
-                  <label className="block text-sm font-medium text-slate-700">Judul</label>
-                  <input type="text" value={item.title || ""} onChange={(e) => { setFormData((prev) => ({ ...prev, nilaiInti: prev.nilaiInti.map((i: any) => i.id === item.id ? { ...i, title: e.target.value } : i) })); }} className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500" />
-                </div>
-                <button onClick={() => handleDeleteNilaiInti(item.id)} className="text-red-500 hover:text-red-700 hover:underline ml-4 mt-5">Hapus</button>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Deskripsi</label>
-                <textarea value={item.desc || ""} onChange={(e) => { setFormData((prev) => ({ ...prev, nilaiInti: prev.nilaiInti.map((i: any) => i.id === item.id ? { ...i, desc: e.target.value } : i) })); }} rows={3} className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 resize-none" />
-              </div>
-            </div>
-          ))}
 
           {/* Google Reviews Management */}
-          <div className="mt-6 pt-4 border-t border-slate-200">
+          <div className="mt-2 pt-4 border-t border-slate-200">
             <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
               <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
               Google Reviews ({reviews.length} ulasan)
@@ -617,9 +583,18 @@ const NilaiIntiSection: React.FC<NilaiIntiSectionProps> = ({
         </div>
       ) : (
         <div className="space-y-6">
+          {/* Info bahwa 6 nilai inti statis */}
           <div className="bg-slate-50 rounded-lg p-6 border border-slate-200">
-            <h3 className="font-bold text-slate-900 mb-4">Preview Konten Nilai Inti</h3>
-            <p className="text-sm text-slate-600">Enam nilai inti: Integritas Mutlak, Mutu Tanpa Tawar, Tepat Waktu, Kepercayaan, Inovasi Berkelanjutan, Tim yang Solid</p>
+            <h3 className="font-bold text-slate-900 mb-3">Nilai Inti Perusahaan</h3>
+            <p className="text-sm text-slate-600 mb-3">Enam nilai inti berikut bersifat tetap dan menjadi fondasi perusahaan:</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+              <div className="flex items-start gap-2"><span className="text-sky-600 font-bold">1.</span><span className="text-slate-700"><strong>Integritas Mutlak</strong></span></div>
+              <div className="flex items-start gap-2"><span className="text-sky-600 font-bold">2.</span><span className="text-slate-700"><strong>Mutu Tanpa Tawar</strong></span></div>
+              <div className="flex items-start gap-2"><span className="text-sky-600 font-bold">3.</span><span className="text-slate-700"><strong>Tepat Waktu</strong></span></div>
+              <div className="flex items-start gap-2"><span className="text-sky-600 font-bold">4.</span><span className="text-slate-700"><strong>Kepercayaan</strong></span></div>
+              <div className="flex items-start gap-2"><span className="text-sky-600 font-bold">5.</span><span className="text-slate-700"><strong>Inovasi Berkelanjutan</strong></span></div>
+              <div className="flex items-start gap-2"><span className="text-sky-600 font-bold">6.</span><span className="text-slate-700"><strong>Tim yang Solid</strong></span></div>
+            </div>
           </div>
 
           {/* Google Reviews Preview */}
