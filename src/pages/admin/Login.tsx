@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Eye, EyeOff, Lock, User, AlertCircle, CheckCircle } from "lucide-react";
+import { Eye, EyeOff, Lock, User, AlertCircle } from "lucide-react";
 import { HskLogo } from "@/components/landing/HskLogo";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -21,16 +21,13 @@ const AdminLogin: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [dbUsers, setDbUsers] = useState<{ email: string; password: string }[]>([]);
 
-  // Redirect if already logged in
+  // Clear login flag on mount — user MUST enter credentials every time
   useEffect(() => {
-    try {
-      if (localStorage.getItem("adminLoggedIn") === "true") {
-        navigate("/admin/dashboard", { replace: true });
-      }
-    } catch { /* ignore */ }
-  }, [navigate]);
+    localStorage.removeItem("adminLoggedIn");
+    localStorage.removeItem("adminUsername");
+  }, []);
 
-  // Load all admin users from DB on mount for reference
+  // Load admin users from DB on mount
   useEffect(() => {
     const loadUsers = async () => {
       try {
@@ -61,13 +58,13 @@ const AdminLogin: React.FC = () => {
     setLoading(true);
 
     try {
-      // Try ALL known credentials:
-      // 1. Hardcoded correct credentials (always works)
       const trimmedEmail = email.trim().toLowerCase();
+
+      // Step 1: Verify against hardcoded credentials
       const isHardcodedMatch =
         trimmedEmail === ADMIN_EMAIL.toLowerCase() && password === ADMIN_PASSWORD;
 
-      // 2. Check against DB-loaded users
+      // Step 2: Verify against DB-loaded users
       const isDbMatch = dbUsers.some(
         (u) => u.email?.toLowerCase() === trimmedEmail && u.password === password
       );
@@ -75,12 +72,11 @@ const AdminLogin: React.FC = () => {
       if (isHardcodedMatch || isDbMatch) {
         localStorage.setItem("adminLoggedIn", "true");
         localStorage.setItem("adminUsername", trimmedEmail);
-        setLoading(false);
-        setTimeout(() => navigate("/admin/dashboard", { replace: true }), 200);
+        navigate("/admin/dashboard", { replace: true });
         return;
       }
 
-      // 3. If nothing matched, try one final DB query
+      // Step 3: Final DB query as fallback
       const { data: dbData } = await supabase
         .from("admin_users")
         .select("email, password");
@@ -92,25 +88,23 @@ const AdminLogin: React.FC = () => {
         if (found) {
           localStorage.setItem("adminLoggedIn", "true");
           localStorage.setItem("adminUsername", trimmedEmail);
-          setLoading(false);
-          setTimeout(() => navigate("/admin/dashboard", { replace: true }), 200);
+          navigate("/admin/dashboard", { replace: true });
           return;
         }
       }
 
       // No match found
-      setError("Email atau password salah. Gunakan tombol ISI OTOMATIS di bawah.");
+      setError("Email atau password SALAH. Gunakan tombol ISI OTOMATIS di bawah.");
     } catch (err) {
-      // Even if DB fails, try hardcoded credentials
+      // Last resort: hardcoded credentials even if DB fails
       const trimmedEmail = email.trim().toLowerCase();
       if (trimmedEmail === ADMIN_EMAIL.toLowerCase() && password === ADMIN_PASSWORD) {
         localStorage.setItem("adminLoggedIn", "true");
         localStorage.setItem("adminUsername", trimmedEmail);
-        setLoading(false);
-        setTimeout(() => navigate("/admin/dashboard", { replace: true }), 200);
+        navigate("/admin/dashboard", { replace: true });
         return;
       }
-      setError("Tidak bisa terhubung ke server. Gunakan tombol ISI OTOMATIS di bawah.");
+      setError("Tidak bisa terhubung ke server. Gunakan tombol ISI OTOMATIS.");
     } finally {
       setLoading(false);
     }
@@ -135,9 +129,9 @@ const AdminLogin: React.FC = () => {
             <p className="text-slate-400 text-xs mt-1">CV HANYA SATU KATA</p>
           </div>
 
-          {/* Form */}
+          {/* Form - NO autofill to prevent browser auto-fill confusion */}
           <div className="px-8 py-8">
-            <form onSubmit={handleLogin} className="space-y-5">
+            <form onSubmit={handleLogin} autoComplete="off" className="space-y-5">
               {error && (
                 <div className="flex items-start gap-2 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
                   <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
@@ -147,40 +141,40 @@ const AdminLogin: React.FC = () => {
 
               <div className="space-y-2">
                 <Label htmlFor="email" className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                  Email Admin
+                  Email Admin *
                 </Label>
                 <div className="relative">
                   <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                   <Input
                     id="email"
                     type="email"
-                    placeholder="email@admin.com"
+                    placeholder="Ketik email admin di sini"
                     value={email}
                     onChange={(e) => { setEmail(e.target.value); setError(""); }}
                     required
                     disabled={loading}
                     className="pl-10 h-11 text-sm"
-                    autoComplete="username"
+                    autoComplete="off"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="password" className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                  Password
+                  Password *
                 </Label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                   <Input
                     id="password"
                     type={showPassword ? "text" : "password"}
-                    placeholder="Masukkan password"
+                    placeholder="Ketik password di sini"
                     value={password}
                     onChange={(e) => { setPassword(e.target.value); setError(""); }}
                     required
                     disabled={loading}
                     className="pl-10 pr-10 h-11 text-sm"
-                    autoComplete="current-password"
+                    autoComplete="new-password"
                   />
                   <button
                     type="button"
@@ -198,23 +192,22 @@ const AdminLogin: React.FC = () => {
                 disabled={loading}
                 className="w-full h-11 bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {loading ? "Memproses..." : "MASUK PANEL ADMIN"}
+                {loading ? "Memverifikasi..." : "MASUK PANEL ADMIN"}
               </Button>
             </form>
 
-            {/* Auto-fill Button - PROMINENT */}
+            {/* Auto-fill helper */}
             <button
               type="button"
               onClick={autoFill}
               disabled={loading}
-              className="w-full mt-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 px-4 rounded-lg flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="w-full mt-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors"
             >
-              <CheckCircle className="w-4 h-4" />
               ISI OTOMATIS KREDENSIAL ADMIN
             </button>
 
             <p className="text-[11px] text-slate-400 text-center mt-3 leading-relaxed">
-              Tekan tombol hijau di atas untuk mengisi email &amp; password secara otomatis, lalu klik MASUK.
+              Tekan tombol hijau di atas, lalu klik <strong>"MASUK PANEL ADMIN"</strong> untuk login.
             </p>
           </div>
 
