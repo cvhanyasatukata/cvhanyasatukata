@@ -1,8 +1,18 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import AdminLayout from "./AdminLayout";
 
 const AdminPerusahaan: React.FC = () => {
+  const [searchParams] = useSearchParams();
   const [activeSection, setActiveSection] = useState<string>("profil");
+
+  // Baca section dari query string, misal /admin/perusahaan?section=visi-misi
+  useEffect(() => {
+    const sectionFromUrl = searchParams.get("section");
+    if (sectionFromUrl) {
+      setActiveSection(sectionFromUrl);
+    }
+  }, [searchParams]);
 
   const sections = [
     { id: "profil", label: "Profil Perusahaan" },
