@@ -5,12 +5,9 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Eye, EyeOff, Lock, User, AlertCircle } from "lucide-react";
+import { Eye, EyeOff, Lock, User, AlertCircle, ShieldAlert } from "lucide-react";
 import { HskLogo } from "@/components/landing/HskLogo";
 import { supabase } from "@/integrations/supabase/client";
-
-const ADMIN_EMAIL = "cvhanyasatukata@gmail.com";
-const ADMIN_PASSWORD = "Hanyasatukata@2026";
 
 const AdminLogin: React.FC = () => {
   const navigate = useNavigate();
@@ -19,7 +16,8 @@ const AdminLogin: React.FC = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [dbUsers, setDbUsers] = useState<{ email: string; password: string }[]>([]);
+  const [attempts, setAttempts] = useState(0);
+  const [lockedUntil, setLockedUntil] = useState<number | null>(null);
 
   // Clear login flag on mount — user MUST enter credentials every time
   useEffect(() => {
@@ -27,24 +25,32 @@ const AdminLogin: React.FC = () => {
     localStorage.removeItem("adminUsername");
   }, []);
 
-  // Load admin users from DB on mount
+  // Lockout timer
   useEffect(() => {
-    const loadUsers = async () => {
-      try {
-        const { data } = await supabase
-          .from("admin_users")
-          .select("email, password");
-        if (data && data.length > 0) {
-          setDbUsers(data);
-        }
-      } catch { /* ignore */ }
-    };
-    loadUsers();
-  }, []);
+    if (lockedUntil) {
+      const remaining = Math.ceil((lockedUntil - Date.now()) / 1000);
+      if (remaining > 0) {
+        const timer = setTimeout(() => {
+          setLockedUntil(null);
+          setAttempts(0);
+        }, remaining * 1000);
+        return () => clearTimeout(timer);
+      } else {
+        setLockedUntil(null);
+        setAttempts(0);
+      }
+    }
+  }, [lockedUntil]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+
+    if (lockedUntil && Date.now() < lockedUntil) {
+      const remaining = Math.ceil((lockedUntil - Date.now()) / 1000);
+      setError(`Terlalu banyak percobaan gagal. Coba lagi dalam ${remaining} detik.`);
+      return;
+    }
 
     if (!email.trim()) {
       setError("Email harus diisi!");
@@ -59,62 +65,44 @@ const AdminLogin: React.FC = () => {
 
     try {
       const trimmedEmail = email.trim().toLowerCase();
+      let isValid = false;
 
-      // Step 1: Verify against hardcoded credentials
-      const isHardcodedMatch =
-        trimmedEmail === ADMIN_EMAIL.toLowerCase() && password === ADMIN_PASSWORD;
-
-      // Step 2: Verify against DB-loaded users
-      const isDbMatch = dbUsers.some(
-        (u) => u.email?.toLowerCase() === trimmedEmail && u.password === password
-      );
-
-      if (isHardcodedMatch || isDbMatch) {
-        localStorage.setItem("adminLoggedIn", "true");
-        localStorage.setItem("adminUsername", trimmedEmail);
-        navigate("/admin/dashboard", { replace: true });
-        return;
-      }
-
-      // Step 3: Final DB query as fallback
-      const { data: dbData } = await supabase
+      // Verify against Supabase admin_users table (single source of truth)
+      const { data: dbData, error: dbError } = await supabase
         .from("admin_users")
-        .select("email, password");
+        .select("email, password")
+        .eq("email", trimmedEmail)
+        .maybeSingle();
 
-      if (dbData) {
-        const found = dbData.find(
-          (u) => u.email?.toLowerCase() === trimmedEmail && u.password === password
-        );
-        if (found) {
-          localStorage.setItem("adminLoggedIn", "true");
-          localStorage.setItem("adminUsername", trimmedEmail);
-          navigate("/admin/dashboard", { replace: true });
-          return;
-        }
+      if (!dbError && dbData && dbData.password === password) {
+        isValid = true;
       }
 
-      // No match found
-      setError("Email atau password SALAH. Gunakan tombol ISI OTOMATIS di bawah.");
-    } catch (err) {
-      // Last resort: hardcoded credentials even if DB fails
-      const trimmedEmail = email.trim().toLowerCase();
-      if (trimmedEmail === ADMIN_EMAIL.toLowerCase() && password === ADMIN_PASSWORD) {
+      if (isValid) {
         localStorage.setItem("adminLoggedIn", "true");
         localStorage.setItem("adminUsername", trimmedEmail);
+        setAttempts(0);
         navigate("/admin/dashboard", { replace: true });
         return;
       }
-      setError("Tidak bisa terhubung ke server. Gunakan tombol ISI OTOMATIS.");
+
+      // Wrong credentials
+      const newAttempts = attempts + 1;
+      setAttempts(newAttempts);
+      if (newAttempts >= 5) {
+        setLockedUntil(Date.now() + 60000); // Lock for 60 seconds
+        setError("Terlalu banyak percobaan gagal. Login dikunci selama 60 detik.");
+      } else {
+        setError(`Email atau password salah. Sisa percobaan: ${5 - newAttempts} kali.`);
+      }
+    } catch (err) {
+      setError("Tidak bisa terhubung ke server. Coba lagi nanti.");
     } finally {
       setLoading(false);
     }
   };
 
-  const autoFill = () => {
-    setEmail(ADMIN_EMAIL);
-    setPassword(ADMIN_PASSWORD);
-    setError("");
-  };
+  const isLocked = lockedUntil !== null && Date.now() < lockedUntil;
 
   return (
     <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
@@ -129,7 +117,13 @@ const AdminLogin: React.FC = () => {
             <p className="text-slate-400 text-xs mt-1">CV HANYA SATU KATA</p>
           </div>
 
-          {/* Form - NO autofill to prevent browser auto-fill confusion */}
+          {/* Security Notice */}
+          <div className="bg-amber-50 border-b border-amber-200 px-6 py-3 flex items-center gap-2 text-xs text-amber-800">
+            <ShieldAlert className="w-4 h-4 flex-shrink-0" />
+            <span><strong>Akses terbatas.</strong> Hanya admin yang berwenang.</span>
+          </div>
+
+          {/* Form */}
           <div className="px-8 py-8">
             <form onSubmit={handleLogin} autoComplete="off" className="space-y-5">
               {error && (
@@ -141,18 +135,18 @@ const AdminLogin: React.FC = () => {
 
               <div className="space-y-2">
                 <Label htmlFor="email" className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                  Email Admin *
+                  Email Admin
                 </Label>
                 <div className="relative">
                   <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                   <Input
                     id="email"
                     type="email"
-                    placeholder="Ketik email admin di sini"
+                    placeholder="Masukkan email admin"
                     value={email}
                     onChange={(e) => { setEmail(e.target.value); setError(""); }}
                     required
-                    disabled={loading}
+                    disabled={loading || isLocked}
                     className="pl-10 h-11 text-sm"
                     autoComplete="off"
                   />
@@ -161,18 +155,18 @@ const AdminLogin: React.FC = () => {
 
               <div className="space-y-2">
                 <Label htmlFor="password" className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                  Password *
+                  Password
                 </Label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                   <Input
                     id="password"
                     type={showPassword ? "text" : "password"}
-                    placeholder="Ketik password di sini"
+                    placeholder="Masukkan password"
                     value={password}
                     onChange={(e) => { setPassword(e.target.value); setError(""); }}
                     required
-                    disabled={loading}
+                    disabled={loading || isLocked}
                     className="pl-10 pr-10 h-11 text-sm"
                     autoComplete="new-password"
                   />
@@ -180,7 +174,7 @@ const AdminLogin: React.FC = () => {
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
-                    disabled={loading}
+                    disabled={loading || isLocked}
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -189,26 +183,18 @@ const AdminLogin: React.FC = () => {
 
               <Button
                 type="submit"
-                disabled={loading}
+                disabled={loading || isLocked}
                 className="w-full h-11 bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {loading ? "Memverifikasi..." : "MASUK PANEL ADMIN"}
+                {loading ? "Memverifikasi..." : isLocked ? "Login Dikunci" : "MASUK PANEL ADMIN"}
               </Button>
             </form>
 
-            {/* Auto-fill helper */}
-            <button
-              type="button"
-              onClick={autoFill}
-              disabled={loading}
-              className="w-full mt-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors"
-            >
-              ISI OTOMATIS KREDENSIAL ADMIN
-            </button>
-
-            <p className="text-[11px] text-slate-400 text-center mt-3 leading-relaxed">
-              Tekan tombol hijau di atas, lalu klik <strong>"MASUK PANEL ADMIN"</strong> untuk login.
-            </p>
+            {isLocked && (
+              <p className="text-[11px] text-red-600 text-center mt-3 font-medium">
+                ⚠️ Login dikunci karena terlalu banyak percobaan gagal. Tunggu 60 detik.
+              </p>
+            )}
           </div>
 
           <div className="px-8 py-4 bg-slate-50 border-t border-slate-200 text-center">
