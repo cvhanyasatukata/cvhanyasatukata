@@ -470,6 +470,7 @@ const Perusahaan: React.FC = () => {
             </div>
           </div>
         </section>
+      )}
 
       {/* PENGHARGAAN */}
       {/* PENGHARGAAN removed */}
