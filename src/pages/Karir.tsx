@@ -1,14 +1,16 @@
 "use client";
 
 import React from "react";
+import { useState } from "react";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
-import { Briefcase, MapPin, Clock, Heart, GraduationCap, Users, Trophy, DollarSign, Shield, ArrowRight } from "lucide-react";
+import { Briefcase, MapPin, Clock, Heart, GraduationCap, Users, Trophy, DollarSign, Shield, ArrowRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { dataStore, useSupabaseData, JobPosition } from "@/lib/dataStore";
 
 const Karir: React.FC = () => {
   const { data: jobs, loading } = useSupabaseData<JobPosition>(() => dataStore.getJobs(), ["job_positions"]);
+  const [showMessage, setShowMessage] = useState(false);
 
   const availableJobs = jobs.filter((j) => j.available);
   const comingSoonJobs = jobs.filter((j) => !j.available);
@@ -29,6 +31,16 @@ const Karir: React.FC = () => {
         subtitle="Bergabunglah bersama tim profesional kami. Bangun masa depan karier Anda di industri konstruksi dan leveransier Indonesia."
         breadcrumb="KARIR"
       />
+
+      {showMessage && (
+        <div className="bg-sky-50 border border-sky-200 border-l-4 border-l-sky-500 rounded-lg p-4 max-w-3xl mx-auto mb-8 text-sm text-slate-700">
+          <p className="font-bold text-slate-900 mb-1">📢 Lowongan Belum Dibuka</p>
+          <p>Maaf, saat ini belum ada lowongan kerja yang dibuka. Namun, Anda tetap dapat mengirimkan lamaran umum Anda. Tim HR kami akan menghubungi Anda kembali jika ada posisi yang sesuai dengan kualifikasi Anda.</p>
+          <button onClick={() => setShowMessage(false)} className="mt-3 flex items-center gap-1 text-xs text-sky-600 font-bold hover:text-sky-700">
+            <X className="w-3.5 h-3.5" /> Tutup
+          </button>
+        </div>
+      )}
 
       <section className="py-16 sm:py-20 bg-slate-50">
         <div className="container mx-auto max-w-7xl px-4">
@@ -125,8 +137,8 @@ const Karir: React.FC = () => {
           <div className="mt-14 bg-slate-900 rounded-2xl p-6 sm:p-10 text-center max-w-3xl mx-auto text-white shadow-xl border border-slate-700">
             <h3 className="text-xl sm:text-2xl font-sans font-black">Belum Ada Posisi yang Cocok?</h3>
             <p className="text-slate-300 text-sm mt-2">Kirimkan CV dan surat lamaran Anda. Tim HR kami akan mempertimbangkannya untuk posisi yang relevan di masa depan.</p>
-            <Button asChild className="mt-5 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs uppercase px-6 h-11">
-              <a href="mailto:hr@cvhanyasatukata.co.id">Kirim Lamaran Umum</a>
+            <Button onClick={() => setShowMessage(true)} className="mt-5 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs uppercase px-6 h-11">
+              Kirim Lamaran Umum
             </Button>
           </div>
         </div>
