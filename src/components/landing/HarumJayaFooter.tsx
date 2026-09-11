@@ -122,22 +122,10 @@ export const HarumJayaFooter: React.FC = () => {
 
         </div>
 
-        <div className="mt-10 pt-6 border-t border-slate-800 text-center text-slate-500 text-[11px] flex flex-col sm:flex-row justify-between items-center gap-2">
+        <div className="mt-10 pt-6 border-t border-slate-800 text-center text-slate-500 text-[11px] flex flex-col sm:flex-row justify-center items-center gap-2">
                   <p>© {new Date().getFullYear()} CV HANYA SATU KATA. All Rights Reserved.</p>
-                  <div className="flex items-center gap-3">
-                    <a href="/admin/login" className="text-sky-400 hover:text-sky-300 font-medium hover:underline">
-                      Login Panel Admin
-                    </a>
-                    <span className="text-slate-700">|</span>
-                    <p className="text-sky-400 font-medium">Banda Aceh, Aceh - 23320</p>
-                  </div>
-                  <button
-                    onClick={() => window.location.href = "/admin/login"}
-                    className="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold uppercase tracking-wider px-4 py-2 rounded transition-colors"
-                    aria-label="Login Panel Admin"
-                  >
-                    Panel Admin
-                  </button>
+                  <span className="hidden sm:inline text-slate-700">|</span>
+                  <p className="text-sky-400 font-medium">Banda Aceh, Aceh - 23320</p>
                 </div>
       </div>
     </footer>
