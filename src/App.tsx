@@ -31,7 +31,6 @@ function App() {
         {/* Admin Pages */}
         <Route path="/panel-admin" element={<PanelAdmin />} />
         <Route path="/admin/login" element={<AdminLogin />} />
-        <Route path="/loginadmincvhanyasatukata" element={<AdminLogin />} />
         <Route path="/admin/dashboard" element={<AdminDashboard />} />
         <Route path="/admin/proyek" element={<AdminProyek />} />
         <Route path="/admin/pelayanan" element={<AdminPelayanan />} />
