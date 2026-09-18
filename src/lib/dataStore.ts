@@ -197,46 +197,46 @@ const defaultProjects: Omit<ProjectRow, never>[] = [
 ];
 
 const defaultServices: Omit<ServiceRow, never>[] = [
-  { icon: "Building2", title: "Kontraktor Gedung", description: "Pelayanan konstruksi umum yang mencakup pembangunan, perbaikan, dan pemeliharaan berbagai jenis proyek bangunan dengan standar mutu tinggi dan tepat waktu.", features: [\"Manajemen Proyek Terpadu\", \"Pelaksanaan Sesuai Standar SNI\", \"Pengawasan Mutu & Waktu\"], sort_order: 1, is_active: true },
-  { icon: \"PencilRuler\", title: \"Rancang dan Bangun\", description: \"Layanan desain dan konstruksi terintegrasi dari konsep gambar kerja hingga pelaksanaan pembangunan, memberikan solusi efisien dengan satu pintu koordinasi.\", features: [\"Desain Arsitektur & Struktur\", \"Gambar Kerja (DED) & RAB\", \"Eksekusi Pembangunan Terkoordinasi\"], sort_order: 2, is_active: true },
-  { icon: \"HardHat\", title: \"Pekerjaan Sipil\", description: \"Spesialisasi pekerjaan infrastruktur sipil seperti jalan, jembatan, drainase, dan pekerjaan tanah dengan tenaga ahli berpengalaman dan peralatan modern.\", features: [\"Pekerjaan Jalan & Jembatan\", \"Saluran Drainase & Irigasi\", \"Pekerjaan Tanah & Pondasi\"], sort_order: 3, is_active: true },
-  { icon: \"GraduationCap\", title: \"Program Magang\", description: \"Program magang bagi mahasiswa dan fresh graduate untuk mendapatkan pengalaman kerja nyata di bidang konstruksi, didukung bimbingan dari praktisi profesional.\", features: [\"Bimbingan Praktisi Profesional\", \"Pengalaman Kerja Lapangan\", \"Sertifikat & Portofolio Proyek\"], sort_order: 4, is_active: true },
+  { icon: "Building2", title: "Kontraktor Gedung", description: "Pelayanan konstruksi umum yang mencakup pembangunan, perbaikan, dan pemeliharaan berbagai jenis proyek bangunan dengan standar mutu tinggi dan tepat waktu.", features: ["Manajemen Proyek Terpadu", "Pelaksanaan Sesuai Standar SNI", "Pengawasan Mutu & Waktu"], sort_order: 1, is_active: true },
+  { icon: "PencilRuler", title: "Rancang dan Bangun", description: "Layanan desain dan konstruksi terintegrasi dari konsep gambar kerja hingga pelaksanaan pembangunan, memberikan solusi efisien dengan satu pintu koordinasi.", features: ["Desain Arsitektur & Struktur", "Gambar Kerja (DED) & RAB", "Eksekusi Pembangunan Terkoordinasi"], sort_order: 2, is_active: true },
+  { icon: "HardHat", title: "Pekerjaan Sipil", description: "Spesialisasi pekerjaan infrastruktur sipil seperti jalan, jembatan, drainase, dan pekerjaan tanah dengan tenaga ahli berpengalaman dan peralatan modern.", features: ["Pekerjaan Jalan & Jembatan", "Saluran Drainase & Irigasi", "Pekerjaan Tanah & Pondasi"], sort_order: 3, is_active: true },
+  { icon: "GraduationCap", title: "Program Magang", description: "Program magang bagi mahasiswa dan fresh graduate untuk mendapatkan pengalaman kerja nyata di bidang konstruksi, didukung bimbingan dari praktisi profesional.", features: ["Bimbingan Praktisi Profesional", "Pengalaman Kerja Lapangan", "Sertifikat & Portofolio Proyek"], sort_order: 4, is_active: true },
 ];
 
 const defaultJobs: Omit<JobRow, never>[] = [
-  { slug: \"project-manager\", title: \"Project Manager\", type: \"Full Time\", location: \"Banda Aceh\", description: \"Memimpin dan mengelola proyek konstruksi dari awal hingga selesai.\", requirements: [\"S1 Teknik Sipil/Arsitektur\", \"Min. 5 tahun pengalaman\", \"Memahami K3 Konstruksi\"], available: false, sort_order: 1, is_active: true },
-  { slug: \"site-manager\", title: \"Site Manager\", type: \"Full Time\", location: \"Banda Aceh\", description: \"Mengelola operasional lapangan dan mengkoordinasikan tim proyek.\", requirements: [\"S1 Teknik Sipil\", \"Min. 3 tahun pengalaman\", \"Menguasai Ms. Project & AutoCAD\"], available: false, sort_order: 2, is_active: true },
-  { slug: \"drafter\", title: \"Drafter / Juru Gambar\", type: \"Full Time\", location: \"Banda Aceh\", description: \"Membuat gambar kerja teknis untuk proyek konstruksi.\", requirements: [\"D3/S1 Teknik Sipil/Arsitektur\", \"Menguasai AutoCAD & SketchUp\"], available: false, sort_order: 3, is_active: true },
-  { slug: \"estimator\", title: \"Estimator / Quantity Surveyor\", type: \"Full Time\", location: \"Banda Aceh\", description: \"Menyusun RAB dan melakukan estimasi biaya proyek.\", requirements: [\"S1 Teknik Sipil\", \"Menguasai RAB & Analisa Harga Satuan\"], available: false, sort_order: 4, is_active: true },
-  { slug: \"site-engineer\", title: \"Site Engineer\", type: \"Full Time\", location: \"Site Project\", description: \"Mengawasi pelaksanaan teknis di lapangan.\", requirements: [\"S1 Teknik Sipil\", \"Min. 2 tahun pengalaman\"], available: false, sort_order: 5, is_active: true },
-  { slug: \"qc\", title: \"Quality Control (QC)\", type: \"Full Time\", location: \"Banda Aceh\", description: \"Mengawasi dan memastikan mutu pekerjaan sesuai standar.\", requirements: [\"S1 Teknik Sipil\", \"Menguasai standar mutu SNI\"], available: false, sort_order: 6, is_active: true },
-  { slug: \"hse\", title: \"HSE Officer\", type: \"Full Time\", location: \"Banda Aceh\", description: \"Memastikan standar K3 dan keselamatan kerja di lapangan.\", requirements: [\"S1 Teknik/Kesehatan Masyarakat\", \"Sertifikat AK3 Umum\"], available: false, sort_order: 7, is_active: true },
-  { slug: \"logistik\", title: \"Staff Logistik & Pengadaan\", type: \"Full Time\", location: \"Banda Aceh\", description: \"Mengelola logistik material dan pengadaan barang proyek.\", requirements: [\"D3/S1 Manajemen/Teknik\", \"Memahami supply chain\"], available: false, sort_order: 8, is_active: true },
-  { slug: \"admin-proyek\", title: \"Admin Proyek\", type: \"Full Time\", location: \"Banda Aceh\", description: \"Mengelola administrasi dan dokumentasi proyek.\", requirements: [\"D3/S1 Administrasi\", \"Menguasai Ms. Office\"], available: false, sort_order: 9, is_active: true },
-  { slug: \"finance\", title: \"Staff Finance & Accounting\", type: \"Full Time\", location: \"Banda Aceh\", description: \"Mengelola keuangan dan pembukuan perusahaan.\", requirements: [\"S1 Akuntansi/Keuangan\", \"Menguasai software akuntansi\"], available: false, sort_order: 10, is_active: true },
-  { slug: \"marketing\", title: \"Marketing & Business Development\", type: \"Full Time\", location: \"Banda Aceh\", description: \"Mengembangkan bisnis dan mencari peluang proyek baru.\", requirements: [\"S1 Marketing/Manajemen/Teknik\", \"Komunikatif\"], available: false, sort_order: 11, is_active: true },
-  { slug: \"operator\", title: \"Operator Alat Berat\", type: \"Kontrak\", location: \"Site Project\", description: \"Mengoperasikan alat berat untuk proyek konstruksi.\", requirements: [\"Sertifikat Operator Alat Berat\", \"Pengalaman 3 tahun\"], available: false, sort_order: 12, is_active: true },
-  { slug: \"mekanik\", title: \"Mekanik Alat Berat\", type: \"Kontrak\", location: \"Banda Aceh\", description: \"Melakukan pemeliharaan dan perbaikan alat berat.\", requirements: [\"SMK/D3 Teknik Mesin\", \"Pengalaman 3 tahun\"], available: false, sort_order: 13, is_active: true },
-  { slug: \"teknisi-listrik\", title: \"Teknisi Listrik\", type: \"Kontrak\", location: \"Banda Aceh\", description: \"Melakukan instalasi dan pemeliharaan sistem kelistrikan.\", requirements: [\"SMK/D3 Teknik Elektro\", \"Sertifikat kelistrikan\"], available: false, sort_order: 14, is_active: true },
-  { slug: \"tukang\", title: \"Tukang Bangunan\", type: \"Harian Lepas\", location: \"Banda Aceh\", description: \"Melakukan pekerjaan konstruksi fisik di lapangan.\", requirements: [\"Pengalaman 2 tahun\", \"Mampu bekerja tim\"], available: false, sort_order: 15, is_active: true },
-  { slug: \"supervisor\", title: \"Supervisor Lapangan\", type: \"Full Time\", location: \"Banda Aceh\", description: \"Mengawasi dan mengarahkan tim kerja di lapangan.\", requirements: [\"D3/S1 Teknik Sipil\", \"Pengalaman 3 tahun\"], available: false, sort_order: 16, is_active: true },
-  { slug: \"magang\", title: \"Program Magang Mahasiswa\", type: \"Magang\", location: \"Banda Aceh\", description: \"Program magang untuk mahasiswa teknik.\", requirements: [\"Mahasiswa aktif D3/S1 Teknik\", \"Semester 5 ke atas\"], available: false, sort_order: 17, is_active: true },
-  { slug: \"driver\", title: \"Driver / Sopir\", type: \"Full Time\", location: \"Banda Aceh\", description: \"Mengemudikan kendaraan operasional perusahaan.\", requirements: [\"SIM A/B1\", \"Pengalaman 3 tahun\"], available: false, sort_order: 18, is_active: true },
+  { slug: "project-manager", title: "Project Manager", type: "Full Time", location: "Banda Aceh", description: "Memimpin dan mengelola proyek konstruksi dari awal hingga selesai.", requirements: ["S1 Teknik Sipil/Arsitektur", "Min. 5 tahun pengalaman", "Memahami K3 Konstruksi"], available: false, sort_order: 1, is_active: true },
+  { slug: "site-manager", title: "Site Manager", type: "Full Time", location: "Banda Aceh", description: "Mengelola operasional lapangan dan mengkoordinasikan tim proyek.", requirements: ["S1 Teknik Sipil", "Min. 3 tahun pengalaman", "Menguasai Ms. Project & AutoCAD"], available: false, sort_order: 2, is_active: true },
+  { slug: "drafter", title: "Drafter / Juru Gambar", type: "Full Time", location: "Banda Aceh", description: "Membuat gambar kerja teknis untuk proyek konstruksi.", requirements: ["D3/S1 Teknik Sipil/Arsitektur", "Menguasai AutoCAD & SketchUp"], available: false, sort_order: 3, is_active: true },
+  { slug: "estimator", title: "Estimator / Quantity Surveyor", type: "Full Time", location: "Banda Aceh", description: "Menyusun RAB dan melakukan estimasi biaya proyek.", requirements: ["S1 Teknik Sipil", "Menguasai RAB & Analisa Harga Satuan"], available: false, sort_order: 4, is_active: true },
+  { slug: "site-engineer", title: "Site Engineer", type: "Full Time", location: "Site Project", description: "Mengawasi pelaksanaan teknis di lapangan.", requirements: ["S1 Teknik Sipil", "Min. 2 tahun pengalaman"], available: false, sort_order: 5, is_active: true },
+  { slug: "qc", title: "Quality Control (QC)", type: "Full Time", location: "Banda Aceh", description: "Mengawasi dan memastikan mutu pekerjaan sesuai standar.", requirements: ["S1 Teknik Sipil", "Menguasai standar mutu SNI"], available: false, sort_order: 6, is_active: true },
+  { slug: "hse", title: "HSE Officer", type: "Full Time", location: "Banda Aceh", description: "Memastikan standar K3 dan keselamatan kerja di lapangan.", requirements: ["S1 Teknik/Kesehatan Masyarakat", "Sertifikat AK3 Umum"], available: false, sort_order: 7, is_active: true },
+  { slug: "logistik", title: "Staff Logistik & Pengadaan", type: "Full Time", location: "Banda Aceh", description: "Mengelola logistik material dan pengadaan barang proyek.", requirements: ["D3/S1 Manajemen/Teknik", "Memahami supply chain"], available: false, sort_order: 8, is_active: true },
+  { slug: "admin-proyek", title: "Admin Proyek", type: "Full Time", location: "Banda Aceh", description: "Mengelola administrasi dan dokumentasi proyek.", requirements: ["D3/S1 Administrasi", "Menguasai Ms. Office"], available: false, sort_order: 9, is_active: true },
+  { slug: "finance", title: "Staff Finance & Accounting", type: "Full Time", location: "Banda Aceh", description: "Mengelola keuangan dan pembukuan perusahaan.", requirements: ["S1 Akuntansi/Keuangan", "Menguasai software akuntansi"], available: false, sort_order: 10, is_active: true },
+  { slug: "marketing", title: "Marketing & Business Development", type: "Full Time", location: "Banda Aceh", description: "Mengembangkan bisnis dan mencari peluang proyek baru.", requirements: ["S1 Marketing/Manajemen/Teknik", "Komunikatif"], available: false, sort_order: 11, is_active: true },
+  { slug: "operator", title: "Operator Alat Berat", type: "Kontrak", location: "Site Project", description: "Mengoperasikan alat berat untuk proyek konstruksi.", requirements: ["Sertifikat Operator Alat Berat", "Pengalaman 3 tahun"], available: false, sort_order: 12, is_active: true },
+  { slug: "mekanik", title: "Mekanik Alat Berat", type: "Kontrak", location: "Banda Aceh", description: "Melakukan pemeliharaan dan perbaikan alat berat.", requirements: ["SMK/D3 Teknik Mesin", "Pengalaman 3 tahun"], available: false, sort_order: 13, is_active: true },
+  { slug: "teknisi-listrik", title: "Teknisi Listrik", type: "Kontrak", location: "Banda Aceh", description: "Melakukan instalasi dan pemeliharaan sistem kelistrikan.", requirements: ["SMK/D3 Teknik Elektro", "Sertifikat kelistrikan"], available: false, sort_order: 14, is_active: true },
+  { slug: "tukang", title: "Tukang Bangunan", type: "Harian Lepas", location: "Banda Aceh", description: "Melakukan pekerjaan konstruksi fisik di lapangan.", requirements: ["Pengalaman 2 tahun", "Mampu bekerja tim"], available: false, sort_order: 15, is_active: true },
+  { slug: "supervisor", title: "Supervisor Lapangan", type: "Full Time", location: "Banda Aceh", description: "Mengawasi dan mengarahkan tim kerja di lapangan.", requirements: ["D3/S1 Teknik Sipil", "Pengalaman 3 tahun"], available: false, sort_order: 16, is_active: true },
+  { slug: "magang", title: "Program Magang Mahasiswa", type: "Magang", location: "Banda Aceh", description: "Program magang untuk mahasiswa teknik.", requirements: ["Mahasiswa aktif D3/S1 Teknik", "Semester 5 ke atas"], available: false, sort_order: 17, is_active: true },
+  { slug: "driver", title: "Driver / Sopir", type: "Full Time", location: "Banda Aceh", description: "Mengemudikan kendaraan operasional perusahaan.", requirements: ["SIM A/B1", "Pengalaman 3 tahun"], available: false, sort_order: 18, is_active: true },
 ];
 
 const defaultBarePajak: Omit<BarePajakRow, never>[] = [
-  { title: \"Pajak Bumi dan Bangunan (PBB)\", description: \"Pajak yang dikenakan atas bumi dan/atau bangunan yang dimiliki, dikuasai, dan/atau dimanfaatkan oleh orang pribadi atau badan.\", content: \"Pajak Bumi dan Bangunan (PBB) adalah pajak yang dikenakan atas bumi dan/atau bangunan yang dimiliki, dikuasai, dan/atau dimanfaatkan oleh orang pribadi atau badan. PBB merupakan pajak daerah yang menjadi sumber pendapatan asli daerah (PAD).\", category: \"Pajak Daerah\", location: \"Seluruh Indonesia\", year: \"2024\", status: \"Aktif\", icon_type: \"sd\", icon_bg: \"bg-gradient-to-br from-emerald-500 to-teal-800\", sort_order: 1, is_active: true },
-  { title: \"Pajak Penghasilan (PPh) Pasal 22\", description: \"Pajak penghasilan yang dipungut oleh pihak ketiga (pemungut) dari pembeli barang atau penerima jasa.\", content: \"PPh Pasal 22 adalah pajak penghasilan yang dipungut oleh pihak ketiga (pemungut) dari pembeli barang atau penerima jasa. Pemungut PPh Pasal 22 adalah instansi pemerintah, badan usaha, atau orang pribadi yang ditunjuk untuk memungut pajak.\", category: \"Pajak Pusat\", location: \"Seluruh Indonesia\", year: \"2024\", status: \"Aktif\", icon_type: \"rektorat\", icon_bg: \"bg-gradient-to-br from-sky-500 to-blue-800\", sort_order: 2, is_active: true },
-  { title: \"Pajak Pertambahan Nilai (PPN)\", description: \"Pajak yang dikenakan atas penyerahan Barang Kena Pajak (BKP) dan/atau Jasa Kena Pajak (JKP) di dalam Daerah Pabean.\", content: \"Pajak Pertambahan Nilai (PPN) adalah pajak yang dikenakan atas penyerahan Barang Kena Pajak (BKP) dan/atau Jasa Kena Pajak (JKP) di dalam Daerah Pabean. PPN merupakan pajak tidak langsung yang dibebankan kepada konsumen.\", category: \"Pajak Pusat\", location: \"Seluruh Indonesia\", year: \"2024\", status: \"Aktif\", icon_type: \"pertanian\", icon_bg: \"bg-gradient-to-br from-amber-500 to-orange-600\", sort_order: 3, is_active: true },
-  { title: \"Pajak Kendaraan Bermotor (PKB)\", description: \"Pajak yang dikenakan atas kepemilikan kendaraan bermotor yang dikuasai dan/atau dimanfaatkan oleh orang pribadi atau badan.\", content: \"Pajak Kendaraan Bermotor (PKB) adalah pajak yang dikenakan atas kepemilikan kendaraan bermotor yang dikuasai dan/atau dimanfaatkan oleh orang pribadi atau badan. PKB merupakan pajak daerah yang dikelola oleh Dinas Pendapatan Daerah.\", category: \"Pajak Daerah\", location: \"Seluruh Indonesia\", year: \"2024\", status: \"Aktif\", icon_type: \"nikah\", icon_bg: \"bg-gradient-to-br from-violet-500 to-purple-800\", sort_order: 4, is_active: true },
-  { title: \"Bea Perolehan Hak Atas Tanah dan Bangunan (BPHTB)\", description: \"Pajak yang dikenakan atas perolehan hak atas tanah dan/atau bangunan.\", content: \"Bea Perolehan Hak Atas Tanah dan Bangunan (BPHTB) adalah pajak yang dikenakan atas perolehan hak atas tanah dan/atau bangunan. BPHTB dibayar oleh pihak yang memperoleh hak atas tanah dan/atau bangunan.\", category: \"Pajak Daerah\", location: \"Seluruh Indonesia\", year: \"2024\", status: \"Aktif\", icon_type: \"ponpes\", icon_bg: \"bg-gradient-to-br from-rose-500 to-pink-800\", sort_order: 5, is_active: true },
+  { title: "Pajak Bumi dan Bangunan (PBB)", description: "Pajak yang dikenakan atas bumi dan/atau bangunan yang dimiliki, dikuasai, dan/atau dimanfaatkan oleh orang pribadi atau badan.", content: "Pajak Bumi dan Bangunan (PBB) adalah pajak yang dikenakan atas bumi dan/atau bangunan yang dimiliki, dikuasai, dan/atau dimanfaatkan oleh orang pribadi atau badan. PBB merupakan pajak daerah yang menjadi sumber pendapatan asli daerah (PAD).", category: "Pajak Daerah", location: "Seluruh Indonesia", year: "2024", status: "Aktif", icon_type: "sd", icon_bg: "bg-gradient-to-br from-emerald-500 to-teal-800", sort_order: 1, is_active: true },
+  { title: "Pajak Penghasilan (PPh) Pasal 22", description: "Pajak penghasilan yang dipungut oleh pihak ketiga (pemungut) dari pembeli barang atau penerima jasa.", content: "PPh Pasal 22 adalah pajak penghasilan yang dipungut oleh pihak ketiga (pemungut) dari pembeli barang atau penerima jasa. Pemungut PPh Pasal 22 adalah instansi pemerintah, badan usaha, atau orang pribadi yang ditunjuk untuk memungut pajak.", category: "Pajak Pusat", location: "Seluruh Indonesia", year: "2024", status: "Aktif", icon_type: "rektorat", icon_bg: "bg-gradient-to-br from-sky-500 to-blue-800", sort_order: 2, is_active: true },
+  { title: "Pajak Pertambahan Nilai (PPN)", description: "Pajak yang dikenakan atas penyerahan Barang Kena Pajak (BKP) dan/atau Jasa Kena Pajak (JKP) di dalam Daerah Pabean.", content: "Pajak Pertambahan Nilai (PPN) adalah pajak yang dikenakan atas penyerahan Barang Kena Pajak (BKP) dan/atau Jasa Kena Pajak (JKP) di dalam Daerah Pabean. PPN merupakan pajak tidak langsung yang dibebankan kepada konsumen.", category: "Pajak Pusat", location: "Seluruh Indonesia", year: "2024", status: "Aktif", icon_type: "pertanian", icon_bg: "bg-gradient-to-br from-amber-500 to-orange-600", sort_order: 3, is_active: true },
+  { title: "Pajak Kendaraan Bermotor (PKB)", description: "Pajak yang dikenakan atas kepemilikan kendaraan bermotor yang dikuasai dan/atau dimanfaatkan oleh orang pribadi atau badan.", content: "Pajak Kendaraan Bermotor (PKB) adalah pajak yang dikenakan atas kepemilikan kendaraan bermotor yang dikuasai dan/atau dimanfaatkan oleh orang pribadi atau badan. PKB merupakan pajak daerah yang dikelola oleh Dinas Pendapatan Daerah.", category: "Pajak Daerah", location: "Seluruh Indonesia", year: "2024", status: "Aktif", icon_type: "nikah", icon_bg: "bg-gradient-to-br from-violet-500 to-purple-800", sort_order: 4, is_active: true },
+  { title: "Bea Perolehan Hak Atas Tanah dan Bangunan (BPHTB)", description: "Pajak yang dikenakan atas perolehan hak atas tanah dan/atau bangunan.", content: "Bea Perolehan Hak Atas Tanah dan Bangunan (BPHTB) adalah pajak yang dikenakan atas perolehan hak atas tanah dan/atau bangunan. BPHTB dibayar oleh pihak yang memperoleh hak atas tanah dan/atau bangunan.", category: "Pajak Daerah", location: "Seluruh Indonesia", year: "2024", status: "Aktif", icon_type: "ponpes", icon_bg: "bg-gradient-to-br from-rose-500 to-pink-800", sort_order: 5, is_active: true },
 ];
 
 // === API ===
-async function fetchAll<T>(table: string, orderBy = \"sort_order\"): Promise<T[]> {
+async function fetchAll<T>(table: string, orderBy = "sort_order"): Promise<T[]> {
   const { data, error } = await supabase
     .from(table)
-    .select(\"*\")
+    .select("*")
     .order(orderBy, { ascending: true });
   if (error) {
     console.error(`[dataStore] fetch ${table} error:`, error);
@@ -247,33 +247,33 @@ async function fetchAll<T>(table: string, orderBy = \"sort_order\"): Promise<T[]
 
 async function seedIfEmpty() {
   const [p, s, j, bp] = await Promise.all([
-    fetchAll<ProjectRow>(\"projects\"),
-    fetchAll<ServiceRow>(\"services\"),
-    fetchAll<JobRow>(\"job_positions\"),
-    fetchAll<BarePajakRow>(\"bare_pajak\"),
+    fetchAll<ProjectRow>("projects"),
+    fetchAll<ServiceRow>("services"),
+    fetchAll<JobRow>("job_positions"),
+    fetchAll<BarePajakRow>("bare_pajak"),
   ]);
   if (p.length === 0) {
-    await supabase.from(\"projects\").insert(defaultProjects);
+    await supabase.from("projects").insert(defaultProjects);
   }
   if (s.length === 0) {
-    await supabase.from(\"services\").insert(defaultServices);
+    await supabase.from("services").insert(defaultServices);
   }
   if (j.length === 0) {
-    await supabase.from(\"job_positions\").insert(defaultJobs);
+    await supabase.from("job_positions").insert(defaultJobs);
   }
   if (bp.length === 0) {
-    await supabase.from(\"bare_pajak\").insert(defaultBarePajak);
+    await supabase.from("bare_pajak").insert(defaultBarePajak);
   }
   // News: seed 1 default jika kosong
-  const n = await fetchAll<NewsRow>(\"news\");
+  const n = await fetchAll<NewsRow>("news");
   if (n.length === 0) {
-    await supabase.from(\"news\").insert([{
-      title: \"Warta & Kabar Terbaru Sedang Disiapkan\",
-      category: \"Pengumuman\",
-      date: new Date().toISOString().split(\"T\")[0],
-      author: \"Admin HSK\",
-      excerpt: \"Tim kami sedang menyiapkan konten berita dan pengumuman terbaru untuk Anda.\",
-      content: \"Nantikan update terbaru dari kami terkait proyek, pencapaian, dan pengumuman resmi CV Hanya Satu Kata.\",
+    await supabase.from("news").insert([{
+      title: "Warta & Kabar Terbaru Sedang Disiapkan",
+      category: "Pengumuman",
+      date: new Date().toISOString().split("T")[0],
+      author: "Admin HSK",
+      excerpt: "Tim kami sedang menyiapkan konten berita dan pengumuman terbaru untuk Anda.",
+      content: "Nantikan update terbaru dari kami terkait proyek, pencapaian, dan pengumuman resmi CV Hanya Satu Kata.",
       published: true,
       sort_order: 1,
       is_active: true,
@@ -288,7 +288,7 @@ export async function ensureSeeded() {
   try {
     await seedIfEmpty();
   } catch (e) {
-    console.error(\"[dataStore] seed error\", e);
+    console.error("[dataStore] seed error", e);
   }
 }
 
@@ -297,7 +297,7 @@ export const dataStore = {
   // Projects
   async getProjects(): Promise<Project[]> {
     await ensureSeeded();
-    const rows = await fetchAll<ProjectRow>(\"projects\");
+    const rows = await fetchAll<ProjectRow>("projects");
     return rows.map(projectFromRow);
   },
   async upsertProject(p: Project) {
@@ -311,22 +311,22 @@ export const dataStore = {
       icon_type: p.iconType,
       icon_bg: p.iconBg,
     };
-    const { error } = await supabase.from(\"projects\").upsert([row]);
+    const { error } = await supabase.from("projects").upsert([row]);
     if (error) throw error;
   },
   async deleteProject(id: string) {
-    const { error } = await supabase.from(\"projects\").delete().eq(\"id\", id);
+    const { error } = await supabase.from("projects").delete().eq("id", id);
     if (error) throw error;
   },
   async resetProjects() {
-    await supabase.from(\"projects\").delete().neq(\"id\", \"00000000-0000-0000-0000-000000000000\");
-    await supabase.from(\"projects\").insert(defaultProjects);
+    await supabase.from("projects").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+    await supabase.from("projects").insert(defaultProjects);
   },
 
   // Services
   async getServices(): Promise<Service[]> {
     await ensureSeeded();
-    const rows = await fetchAll<ServiceRow>(\"services\");
+    const rows = await fetchAll<ServiceRow>("services");
     return rows.map(serviceFromRow);
   },
   async upsertService(s: Service) {
@@ -337,22 +337,22 @@ export const dataStore = {
       description: s.description,
       features: s.features,
     };
-    const { error } = await supabase.from(\"services\").upsert([row]);
+    const { error } = await supabase.from("services").upsert([row]);
     if (error) throw error;
   },
   async deleteService(id: string) {
-    const { error } = await supabase.from(\"services\").delete().eq(\"id\", id);
+    const { error } = await supabase.from("services").delete().eq("id", id);
     if (error) throw error;
   },
   async resetServices() {
-    await supabase.from(\"services\").delete().neq(\"id\", \"00000000-0000-0000-0000-000000000000\");
-    await supabase.from(\"services\").insert(defaultServices);
+    await supabase.from("services").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+    await supabase.from("services").insert(defaultServices);
   },
 
   // Jobs
   async getJobs(): Promise<JobPosition[]> {
     await ensureSeeded();
-    const rows = await fetchAll<JobRow>(\"job_positions\");
+    const rows = await fetchAll<JobRow>("job_positions");
     return rows.map(jobFromRow);
   },
   async upsertJob(j: JobPosition) {
@@ -366,22 +366,22 @@ export const dataStore = {
       requirements: j.requirements,
       available: j.available,
     };
-    const { error } = await supabase.from(\"job_positions\").upsert([row]);
+    const { error } = await supabase.from("job_positions").upsert([row]);
     if (error) throw error;
   },
   async deleteJob(id: string) {
-    const { error } = await supabase.from(\"job_positions\").delete().eq(\"id\", id);
+    const { error } = await supabase.from("job_positions").delete().eq("id", id);
     if (error) throw error;
   },
   async resetJobs() {
-    await supabase.from(\"job_positions\").delete().neq(\"id\", \"00000000-0000-0000-0000-000000000000\");
-    await supabase.from(\"job_positions\").insert(defaultJobs);
+    await supabase.from("job_positions").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+    await supabase.from("job_positions").insert(defaultJobs);
   },
 
   // News
   async getNews(): Promise<NewsItem[]> {
     await ensureSeeded();
-    const rows = await fetchAll<NewsRow>(\"news\");
+    const rows = await fetchAll<NewsRow>("news");
     return rows.map(newsFromRow);
   },
   async upsertNews(n: NewsItem) {
@@ -395,22 +395,22 @@ export const dataStore = {
       content: n.content,
       published: n.published,
     };
-    const { error } = await supabase.from(\"news\").upsert([row]);
+    const { error } = await supabase.from("news").upsert([row]);
     if (error) throw error;
   },
   async deleteNews(id: string) {
-    const { error } = await supabase.from(\"news\").delete().eq(\"id\", id);
+    const { error } = await supabase.from("news").delete().eq("id", id);
     if (error) throw error;
   },
   async resetNews() {
-      await supabase.from(\"news\").delete().neq(\"id\", \"00000000-0000-0000-0000-000000000000\");
-      await supabase.from(\"news\").insert([{
-        title: \"Warta & Kabar Terbaru Sedang Disiapkan\",
-        category: \"Pengumuman\",
-        date: new Date().toISOString().split(\"T\")[0],
-        author: \"Admin HSK\",
-        excerpt: \"Tim kami sedang menyiapkan konten berita dan pengumuman terbaru untuk Anda.\",
-        content: \"Nantikan update terbaru dari kami terkait proyek, pencapaian, dan pengumuman resmi CV Hanya Satu Kata.\",
+      await supabase.from("news").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+      await supabase.from("news").insert([{
+        title: "Warta & Kabar Terbaru Sedang Disiapkan",
+        category: "Pengumuman",
+        date: new Date().toISOString().split("T")[0],
+        author: "Admin HSK",
+        excerpt: "Tim kami sedang menyiapkan konten berita dan pengumuman terbaru untuk Anda.",
+        content: "Nantikan update terbaru dari kami terkait proyek, pencapaian, dan pengumuman resmi CV Hanya Satu Kata.",
         published: true,
         sort_order: 1,
         is_active: true,
@@ -420,8 +420,8 @@ export const dataStore = {
   // Bare Pajak
   async getBarePajak(): Promise<BarePajakItem[]> {
     await ensureSeeded();
-    const rows = await fetchAll<BarePajakRow>(\"bare_pajak\");
-    console.log(\"[dataStore] getBarePajak rows:\", rows);
+    const rows = await fetchAll<BarePajakRow>("bare_pajak");
+    console.log("[dataStore] getBarePajak rows:", rows);
     return rows.map(barePajakFromRow);
   },
   async upsertBarePajak(b: BarePajakItem) {
@@ -437,16 +437,16 @@ export const dataStore = {
       icon_type: b.iconType,
       icon_bg: b.iconBg,
     };
-    const { error } = await supabase.from(\"bare_pajak\").upsert([row]);
+    const { error } = await supabase.from("bare_pajak").upsert([row]);
     if (error) throw error;
   },
   async deleteBarePajak(id: string) {
-    const { error } = await supabase.from(\"bare_pajak\").delete().eq(\"id\", id);
+    const { error } = await supabase.from("bare_pajak").delete().eq("id", id);
     if (error) throw error;
   },
   async resetBarePajak() {
-    await supabase.from(\"bare_pajak\").delete().neq(\"id\", \"00000000-0000-0000-0000-000000000000\");
-    await supabase.from(\"bare_pajak\").insert(defaultBarePajak);
+    await supabase.from("bare_pajak").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+    await supabase.from("bare_pajak").insert(defaultBarePajak);
   },
 };
 
@@ -462,10 +462,10 @@ export function useSupabaseData<T>(
     setLoading(true);
     try {
       const result = await fetcher();
-      console.log(\"[useSupabaseData] result:\", result);
+      console.log("[useSupabaseData] result:", result);
       setData(result);
     } catch (e) {
-      console.error(\"[useSupabaseData] error:\", e);
+      console.error("[useSupabaseData] error:", e);
     } finally {
       setLoading(false);
     }
@@ -475,8 +475,8 @@ export function useSupabaseData<T>(
     refresh();
     // Real-time subscription
     const channel = supabase
-      .channel(\"hsk-data-changes\")
-      .on(\"postgres_changes\", { event: \"*\", schema: \"public\" }, () => {
+      .channel("hsk-data-changes")
+      .on("postgres_changes", { event: "*", schema: "public" }, () => {
         refresh();
       })
       .subscribe();
