@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import AdminLayout from "./AdminLayout";
-import { Newspaper, Plus, Edit2, Trash2, Eye, Save, X, RotateCcw } from "lucide-react";
+import { Plus, Edit2, Trash2, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
