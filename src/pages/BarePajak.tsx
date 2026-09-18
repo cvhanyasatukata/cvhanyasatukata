@@ -153,7 +153,7 @@ const BarePajak: React.FC = () => {
               <div className="w-14 h-14 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-3 text-slate-400">
                 <Info className="w-7 h-7" />
               </div>
-              <h3 className="text-base font-bold text-slate-800 mb-1">Data Tidak Ditemukan</h3>
+              <h3 className="text-base font-bold text-slate-800 mb-1">Data Tidak Tersedia</h3>
               <p className="text-slate-500 text-xs sm:text-sm max-w-md mx-auto">
                 {search
                   ? `Tidak ada data pajak yang cocok dengan kata kunci "${search}".`
