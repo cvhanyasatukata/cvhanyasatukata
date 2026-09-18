@@ -15,6 +15,7 @@ import {
   Truck,
   GraduationCap,
   Newspaper,
+  FileText,
   X,
   Award,
   Phone,
@@ -44,7 +45,8 @@ export const HskSidebar: React.FC<SidebarProps> = ({
     { path: "/pelayanan", label: "LEVERANSIER & JASA", icon: Truck, color: "text-sky-400" },
     { path: "/karir", label: "KARIR", icon: GraduationCap, color: "text-sky-400" },
     { path: "/news", label: "NEWS", icon: Newspaper, color: "text-sky-400" },
-  ];
+        { path: "/bare-pajak", label: "PAJAK", icon: FileText, color: "text-sky-400" },
+      ];
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>

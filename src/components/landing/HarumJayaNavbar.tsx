@@ -8,6 +8,7 @@ import {
   FolderKanban,
   Truck,
   Newspaper,
+  FileText,
   ChevronDown,
   Search,
   Menu,
@@ -21,7 +22,6 @@ import {
   Building2,
   Cog,
   ClipboardList,
-  FileText,
   UserCog,
   ShieldCheck,
   Wallet,
@@ -184,17 +184,28 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
           </Link>
 
           {/* NEWS - Direct Link */}
-          <Link
-            to="/news"
-            className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
-              isActive("/news") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
-            }`}
-          >
-            <span>NEWS</span>
-            <Newspaper className="w-3.5 h-3.5 text-sky-400" />
-          </Link>
-
-        </div>
+                    <Link
+                      to="/news"
+                      className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
+                        isActive("/news") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
+                      }`}
+                    >
+                      <span>NEWS</span>
+                      <Newspaper className="w-3.5 h-3.5 text-sky-400" />
+                    </Link>
+          
+                    {/* PAJAK - Direct Link */}
+                                        <Link
+                                          to="/bare-pajak"
+                                          className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
+                                            isActive("/bare-pajak") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
+                                          }`}
+                                        >
+                                          <span>PAJAK</span>
+                                          <FileText className="w-3.5 h-3.5 text-sky-400" />
+                                        </Link>
+          
+                  </div>
 
         {/* Right Search Input */}
         <div className="flex items-center gap-1 ml-auto">
@@ -261,6 +272,7 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
           <Link to="/pelayanan" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">PELAYANAN</Link>
           <Link to="/karir" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">KARIR</Link>
           <Link to="/news" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">NEWS</Link>
+                    <Link to="/bare-pajak" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">PAJAK</Link>
 
           <form onSubmit={handleSearch} className="relative pt-2 border-t border-slate-800 mt-2">
             <input

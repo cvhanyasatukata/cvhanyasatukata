@@ -55,6 +55,21 @@ export interface NewsItem {
   is_active?: boolean;
 }
 
+export interface BarePajakItem {
+  id: string;
+  title: string;
+  description: string;
+  content: string;
+  category: string;
+  location: string;
+  year: string;
+  status: string;
+  iconType: ProjectIconKey;
+  iconBg: string;
+  sort_order?: number;
+  is_active?: boolean;
+}
+
 // === DB row types (snake_case) ===
 interface ProjectRow {
   id: string;
@@ -101,6 +116,20 @@ interface NewsRow {
   sort_order: number;
   is_active: boolean;
 }
+interface BarePajakRow {
+  id: string;
+  title: string;
+  description: string;
+  content: string;
+  category: string;
+  location: string;
+  year: string;
+  status: string;
+  icon_type: ProjectIconKey;
+  icon_bg: string;
+  sort_order: number;
+  is_active: boolean;
+}
 
 // === Mappers ===
 const projectFromRow = (r: ProjectRow): Project => ({
@@ -144,6 +173,19 @@ const newsFromRow = (r: NewsRow): NewsItem => ({
   published: r.published,
 });
 
+const barePajakFromRow = (r: BarePajakRow): BarePajakItem => ({
+  id: r.id,
+  title: r.title,
+  description: r.description,
+  content: r.content,
+  category: r.category,
+  location: r.location,
+  year: r.year,
+  status: r.status,
+  iconType: r.icon_type,
+  iconBg: r.icon_bg,
+});
+
 // === Default data (untuk seed) ===
 const defaultProjects: Omit<ProjectRow, never>[] = [
   { title: "Revitasi SD Negeri 1 Calang", category: "Kontraktor", location: "Calang", year: "2024", status: "Selesai", icon_type: "sd", icon_bg: "bg-gradient-to-br from-amber-400 to-orange-600", sort_order: 1, is_active: true },
@@ -182,6 +224,14 @@ const defaultJobs: Omit<JobRow, never>[] = [
   { slug: "driver", title: "Driver / Sopir", type: "Full Time", location: "Banda Aceh", description: "Mengemudikan kendaraan operasional perusahaan.", requirements: ["SIM A/B1", "Pengalaman 3 tahun"], available: false, sort_order: 18, is_active: true },
 ];
 
+const defaultBarePajak: Omit<BarePajakRow, never>[] = [
+  { title: "Pajak Bumi dan Bangunan (PBB)", description: "Pajak yang dikenakan atas bumi dan/atau bangunan yang dimiliki, dikuasai, dan/atau dimanfaatkan oleh orang pribadi atau badan.", content: "Pajak Bumi dan Bangunan (PBB) adalah pajak yang dikenakan atas bumi dan/atau bangunan yang dimiliki, dikuasai, dan/atau dimanfaatkan oleh orang pribadi atau badan. PBB merupakan pajak daerah yang menjadi sumber pendapatan asli daerah (PAD).", category: "Pajak Daerah", location: "Seluruh Indonesia", year: "2024", status: "Aktif", icon_type: "sd", icon_bg: "bg-gradient-to-br from-emerald-500 to-teal-800", sort_order: 1, is_active: true },
+  { title: "Pajak Penghasilan (PPh) Pasal 22", description: "Pajak penghasilan yang dipungut oleh pihak ketiga (pemungut) dari pembeli barang atau penerima jasa.", content: "PPh Pasal 22 adalah pajak penghasilan yang dipungut oleh pihak ketiga (pemungut) dari pembeli barang atau penerima jasa. Pemungut PPh Pasal 22 adalah instansi pemerintah, badan usaha, atau orang pribadi yang ditunjuk untuk memungut pajak.", category: "Pajak Pusat", location: "Seluruh Indonesia", year: "2024", status: "Aktif", icon_type: "rektorat", icon_bg: "bg-gradient-to-br from-sky-500 to-blue-800", sort_order: 2, is_active: true },
+  { title: "Pajak Pertambahan Nilai (PPN)", description: "Pajak yang dikenakan atas penyerahan Barang Kena Pajak (BKP) dan/atau Jasa Kena Pajak (JKP) di dalam Daerah Pabean.", content: "Pajak Pertambahan Nilai (PPN) adalah pajak yang dikenakan atas penyerahan Barang Kena Pajak (BKP) dan/atau Jasa Kena Pajak (JKP) di dalam Daerah Pabean. PPN merupakan pajak tidak langsung yang dibebankan kepada konsumen.", category: "Pajak Pusat", location: "Seluruh Indonesia", year: "2024", status: "Aktif", icon_type: "pertanian", icon_bg: "bg-gradient-to-br from-amber-500 to-orange-600", sort_order: 3, is_active: true },
+  { title: "Pajak Kendaraan Bermotor (PKB)", description: "Pajak yang dikenakan atas kepemilikan kendaraan bermotor yang dikuasai dan/atau dimanfaatkan oleh orang pribadi atau badan.", content: "Pajak Kendaraan Bermotor (PKB) adalah pajak yang dikenakan atas kepemilikan kendaraan bermotor yang dikuasai dan/atau dimanfaatkan oleh orang pribadi atau badan. PKB merupakan pajak daerah yang dikelola oleh Dinas Pendapatan Daerah.", category: "Pajak Daerah", location: "Seluruh Indonesia", year: "2024", status: "Aktif", icon_type: "nikah", icon_bg: "bg-gradient-to-br from-violet-500 to-purple-800", sort_order: 4, is_active: true },
+  { title: "Bea Perolehan Hak Atas Tanah dan Bangunan (BPHTB)", description: "Pajak yang dikenakan atas perolehan hak atas tanah dan/atau bangunan.", content: "Bea Perolehan Hak Atas Tanah dan Bangunan (BPHTB) adalah pajak yang dikenakan atas perolehan hak atas tanah dan/atau bangunan. BPHTB dibayar oleh pihak yang memperoleh hak atas tanah dan/atau bangunan.", category: "Pajak Daerah", location: "Seluruh Indonesia", year: "2024", status: "Aktif", icon_type: "ponpes", icon_bg: "bg-gradient-to-br from-rose-500 to-pink-800", sort_order: 5, is_active: true },
+];
+
 // === API ===
 async function fetchAll<T>(table: string, orderBy = "sort_order"): Promise<T[]> {
   const { data, error } = await supabase
@@ -196,10 +246,11 @@ async function fetchAll<T>(table: string, orderBy = "sort_order"): Promise<T[]> 
 }
 
 async function seedIfEmpty() {
-  const [p, s, j] = await Promise.all([
+  const [p, s, j, bp] = await Promise.all([
     fetchAll<ProjectRow>("projects"),
     fetchAll<ServiceRow>("services"),
     fetchAll<JobRow>("job_positions"),
+    fetchAll<BarePajakRow>("bare_pajak"),
   ]);
   if (p.length === 0) {
     await supabase.from("projects").insert(defaultProjects);
@@ -209,6 +260,9 @@ async function seedIfEmpty() {
   }
   if (j.length === 0) {
     await supabase.from("job_positions").insert(defaultJobs);
+  }
+  if (bp.length === 0) {
+    await supabase.from("bare_pajak").insert(defaultBarePajak);
   }
   // News: seed 1 default jika kosong
   const n = await fetchAll<NewsRow>("news");
@@ -349,20 +403,51 @@ export const dataStore = {
     if (error) throw error;
   },
   async resetNews() {
-    await supabase.from("news").delete().neq("id", "00000000-0000-0000-0000-000000000000");
-    await supabase.from("news").insert([{
-      title: "Warta & Kabar Terbaru Sedang Disiapkan",
-      category: "Pengumuman",
-      date: new Date().toISOString().split("T")[0],
-      author: "Admin HSK",
-      excerpt: "Tim kami sedang menyiapkan konten berita dan pengumuman terbaru untuk Anda.",
-      content: "Nantikan update terbaru dari kami terkait proyek, pencapaian, dan pengumuman resmi CV Hanya Satu Kata.",
-      published: true,
-      sort_order: 1,
-      is_active: true,
-    }]);
-  },
-};
+      await supabase.from("news").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+      await supabase.from("news").insert([{
+        title: "Warta & Kabar Terbaru Sedang Disiapkan",
+        category: "Pengumuman",
+        date: new Date().toISOString().split("T")[0],
+        author: "Admin HSK",
+        excerpt: "Tim kami sedang menyiapkan konten berita dan pengumuman terbaru untuk Anda.",
+        content: "Nantikan update terbaru dari kami terkait proyek, pencapaian, dan pengumuman resmi CV Hanya Satu Kata.",
+        published: true,
+        sort_order: 1,
+        is_active: true,
+      }]);
+    },
+  
+    // Bare Pajak
+    async getBarePajak(): Promise<BarePajakItem[]> {
+      await ensureSeeded();
+      const rows = await fetchAll<BarePajakRow>("bare_pajak");
+      return rows.map(barePajakFromRow);
+    },
+    async upsertBarePajak(b: BarePajakItem) {
+      const row = {
+        id: b.id,
+        title: b.title,
+        description: b.description,
+        content: b.content,
+        category: b.category,
+        location: b.location,
+        year: b.year,
+        status: b.status,
+        icon_type: b.iconType,
+        icon_bg: b.iconBg,
+      };
+      const { error } = await supabase.from("bare_pajak").upsert([row]);
+      if (error) throw error;
+    },
+    async deleteBarePajak(id: string) {
+      const { error } = await supabase.from("bare_pajak").delete().eq("id", id);
+      if (error) throw error;
+    },
+    async resetBarePajak() {
+      await supabase.from("bare_pajak").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+      await supabase.from("bare_pajak").insert(defaultBarePajak);
+    },
+  };
 
 // === React hook untuk sinkronisasi ===
 export function useSupabaseData<T>(

@@ -5,6 +5,7 @@ import Proyek from "./pages/Proyek";
 import Pelayanan from "./pages/Pelayanan";
 import Karir from "./pages/Karir";
 import News from "./pages/News";
+import BarePajak from "./pages/BarePajak";
 import NotFound from "./pages/NotFound";
 import PanelAdmin from "./pages/PanelAdmin";
 import AdminLogin from "./pages/admin/Login";
@@ -13,6 +14,7 @@ import AdminProyek from "./pages/admin/AdminProyek";
 import AdminPelayanan from "./pages/admin/AdminPelayanan";
 import AdminKarir from "./pages/admin/AdminKarir";
 import AdminNews from "./pages/admin/AdminNews";
+import AdminBarePajak from "./pages/admin/AdminBarePajak";
 import AdminPerusahaan from "./pages/admin/AdminPerusahaan";
 import AdminHome from "./pages/admin/AdminHome";
 
@@ -27,8 +29,9 @@ function App() {
         <Route path="/pelayanan" element={<Pelayanan />} />
         <Route path="/karir" element={<Karir />} />
         <Route path="/news" element={<News />} />
-
-        {/* Admin Pages */}
+                <Route path="/bare-pajak" element={<BarePajak />} />
+        
+                {/* Admin Pages */}
         <Route path="/panel-admin" element={<PanelAdmin />} />
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/admin/dashboard" element={<AdminDashboard />} />
@@ -36,7 +39,8 @@ function App() {
         <Route path="/admin/pelayanan" element={<AdminPelayanan />} />
         <Route path="/admin/karir" element={<AdminKarir />} />
         <Route path="/admin/news" element={<AdminNews />} />
-        <Route path="/admin/perusahaan" element={<AdminPerusahaan />} />
+                <Route path="/admin/bare-pajak" element={<AdminBarePajak />} />
+                <Route path="/admin/perusahaan" element={<AdminPerusahaan />} />
         <Route path="/admin/home" element={<AdminHome />} />
 
         {/* 404 */}
