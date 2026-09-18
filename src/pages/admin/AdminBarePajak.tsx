@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import AdminLayout from "./AdminLayout";
-import { Newspaper, Plus, Edit2, Trash2, Eye, Save, X, RotateCcw } from "lucide-react";
+import { Plus, Edit2, Trash2, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -122,7 +122,6 @@ const AdminBarePajak: React.FC = () => {
           </div>
         </div>
 
-        {/* Tabel data pajak */}
         <div className="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
           <table className="min-w-full">
             <thead>
@@ -176,7 +175,6 @@ const AdminBarePajak: React.FC = () => {
           </table>
         </div>
 
-        {/* Form Tambah/Edit */}
         {showForm && (
           <div className="mt-6 bg-slate-50 rounded-lg p-6 border border-slate-200">
             <h3 className="text-xl font-bold text-slate-800 mb-4">
