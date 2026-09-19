@@ -492,8 +492,9 @@ const AdminBarePajak: React.FC = () => {
             </div>
           </div>
         )}
-      </AdminLayout>
-  );
-};
-
-export default AdminBarePajak;
+              </div>
+              </AdminLayout>
+          );
+        };
+        
+        export default AdminBarePajak;
