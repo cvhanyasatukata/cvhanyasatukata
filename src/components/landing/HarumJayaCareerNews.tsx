@@ -2,6 +2,10 @@
 
 import React from "react";
 
-export const HarumJayaCareerNews: React.FC = () => {
+interface HarumJayaCareerNewsProps {
+  onOpenRegister?: () => void;
+}
+
+export const HarumJayaCareerNews: React.FC<HarumJayaCareerNewsProps> = () => {
   return <></>;
 };

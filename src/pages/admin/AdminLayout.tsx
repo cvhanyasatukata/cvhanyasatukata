@@ -29,12 +29,14 @@ interface AdminLayoutProps {
 }
 
 interface MenuItem {
-  path: string;
-  label: string;
-  icon: React.ElementType;
+  path?: string;
+  label?: string;
+  icon?: React.ElementType;
   badge?: number;
   external?: boolean;
   children?: MenuItem[];
+  title?: string;
+  items?: MenuItem[];
 }
 
 const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {

@@ -282,21 +282,22 @@ const AdminPerusahaan: React.FC = () => {
             )}
 
             {activeSection === "nilai-inti" && (
-              <NilaiIntiSection
-                formData={formData}
-                setFormData={setFormData}
-                reviewForm={reviewForm}
-                setReviewForm={setReviewForm}
-                fileInputRef={fileInputRef}
-                handlePhotoChange={handlePhotoChange}
-                removePhoto={removePhoto}
-                handleSubmitReview={handleSubmitReview}
-                handleEditReview={handleEditReview}
-                handleDeleteReview={handleDeleteReview}
-                editingReviewId={editingReviewId}
-                handleCancelReviewForm={handleCancelReviewForm}
-              />
-            )}
+                          <NilaiIntiSection
+                            formData={formData}
+                            setFormData={setFormData}
+                            reviewForm={reviewForm}
+                            setReviewForm={setReviewForm}
+                            fileInputRef={fileInputRef}
+                            handlePhotoChange={handlePhotoChange}
+                            removePhoto={removePhoto}
+                            handleSubmitReview={handleSubmitReview}
+                            handleEditReview={handleEditReview}
+                            handleDeleteReview={handleDeleteReview}
+                            editingReviewId={editingReviewId}
+                            setEditingReviewId={setEditingReviewId}
+                            handleCancelReviewForm={handleCancelReviewForm}
+                          />
+                        )}
 
             {activeSection === "struktur" && (
               <StrukturSection
@@ -433,13 +434,14 @@ interface NilaiIntiSectionProps {
   handleEditReview: (review: any) => void;
   handleDeleteReview: (id: string) => void;
   editingReviewId: string | null;
+  setEditingReviewId: React.Dispatch<React.SetStateAction<string | null>>;
   handleCancelReviewForm: () => void;
 }
 
 const NilaiIntiSection: React.FC<NilaiIntiSectionProps> = ({
   formData, setFormData,
   reviewForm, setReviewForm, fileInputRef, handlePhotoChange, removePhoto,
-  handleSubmitReview, handleEditReview, handleDeleteReview, editingReviewId, handleCancelReviewForm
+  handleSubmitReview, handleEditReview, handleDeleteReview, editingReviewId, setEditingReviewId, handleCancelReviewForm
 }) => {
   const reviews: any[] = formData.googleReviews || [];
 

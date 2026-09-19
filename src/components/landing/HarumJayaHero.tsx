@@ -3,7 +3,11 @@
 import React from "react";
 import { useHeroContent } from "@/hooks/useHomeContent";
 
-export const HarumJayaHero: React.FC = () => {
+interface HarumJayaHeroProps {
+  onOpenRegister?: () => void;
+}
+
+export const HarumJayaHero: React.FC<HarumJayaHeroProps> = () => {
   const hero = useHeroContent();
 
   return (
