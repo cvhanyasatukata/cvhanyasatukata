@@ -418,12 +418,11 @@ export const dataStore = {
   },
 
   // Bare Pajak
-  async getBarePajak(): Promise<BarePajakItem[]> {
-    await ensureSeeded();
-    const rows = await fetchAll<BarePajakRow>("bare_pajak");
-    console.log("[dataStore] getBarePajak rows:", rows);
-    return rows.map(barePajakFromRow);
-  },
+    async getBarePajak(): Promise<BarePajakItem[]> {
+      await ensureSeeded();
+      const rows = await fetchAll<BarePajakRow>("bare_pajak");
+      return rows.map(barePajakFromRow);
+    },
   async upsertBarePajak(b: BarePajakItem) {
     const row = {
       id: b.id,
@@ -459,8 +458,10 @@ export function useSupabaseData<T>(
   const [loading, setLoading] = useState(true);
 
   const fetcherRef = useRef(fetcher);
+  const depsRef = useRef(deps);
   useEffect(() => {
     fetcherRef.current = fetcher;
+    depsRef.current = deps;
   });
 
   const refresh = useCallback(async () => {
@@ -475,15 +476,15 @@ export function useSupabaseData<T>(
     }
   }, []);
 
-  const depsKey = deps.join(",");
+  const depsKey = deps.join("-");
 
   useEffect(() => {
     refresh();
     // Real-time subscription
-    const channelName = `hsk-data-changes-${Math.random().toString(36).substring(2, 9)}`;
+    const channelName = `hsk-data-changes-${depsKey}`;
     const channel = supabase
       .channel(channelName)
-      .on("postgres_changes", { event: "*", schema: "public" }, () => {
+      .on("postgres_changes", { event: "*", schema: "public", table: depsRef.current[0] || "" }, () => {
         refresh();
       })
       .subscribe();
