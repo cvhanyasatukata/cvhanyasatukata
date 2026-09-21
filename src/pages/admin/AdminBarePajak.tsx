@@ -11,12 +11,11 @@ import {
   Info,
   MapPin,
   Calendar,
-  Landmark,
-  Building2,
   ChevronRight,
   Sparkles,
   CheckCircle2,
   X,
+  FileText,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -53,8 +52,6 @@ const AdminBarePajak: React.FC = () => {
     iconType: "sd",
     iconBg: "bg-gradient-to-br from-emerald-500 to-teal-800",
   });
-
-  const categories = ["Semua", "Pajak Pusat", "Pajak Daerah"];
 
   const startCreate = () => {
     setForm({
@@ -140,10 +137,7 @@ const AdminBarePajak: React.FC = () => {
       (item.description && item.description.toLowerCase().includes(search.toLowerCase())) ||
       (item.location && item.location.toLowerCase().includes(search.toLowerCase()));
 
-    const matchesCategory =
-      selectedCategory === "Semua" || item.category === selectedCategory;
-
-    return matchesSearch && matchesCategory;
+    return matchesSearch;
   });
 
   return (
@@ -168,25 +162,8 @@ const AdminBarePajak: React.FC = () => {
         <section className="py-12 sm:py-16 bg-slate-50 min-h-[500px]">
           <div className="container mx-auto max-w-7xl px-4">
 
-            {/* Controls: Search and Filters */}
+            {/* Controls: Search */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-              {/* Category tabs */}
-              <div className="flex items-center gap-1.5 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
-                {categories.map((cat) => (
-                  <button
-                    key={cat}
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
-                      selectedCategory === cat
-                        ? "bg-sky-600 text-white shadow-sm"
-                        : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
-
               {/* Search Input */}
               <div className="relative w-full sm:w-72">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -214,14 +191,14 @@ const AdminBarePajak: React.FC = () => {
                 <h3 className="text-base font-bold text-slate-800 mb-1">Data Tidak Tersedia</h3>
                 <p className="text-slate-500 text-xs sm:text-sm max-w-md mx-auto">
                   {search
-                    ? `Tidak ada data pajak yang cocok dengan kata kunci "${search}".`
-                    : "Belum ada data pajak yang tersedia untuk kategori ini."}
+                                      ? `Tidak ada data pajak yang cocok dengan kata kunci "${search}".`
+                                      : "Belum ada data pajak yang tersedia."}
                 </p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filteredTaxes.map((item) => {
-                  const IconComponent = item.category === "Pajak Pusat" ? Landmark : Building2;
+                  const IconComponent = FileText;
                   return (
                     <div
                       key={item.id}
