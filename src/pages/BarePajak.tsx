@@ -34,22 +34,16 @@ const BarePajak: React.FC = () => {
   );
 
   const [search, setSearch] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<string>("Semua");
-  const [selectedTax, setSelectedTax] = useState<BarePajakItem | null>(null);
-
-  const categories = ["Semua", "Pajak Pusat", "Pajak Daerah"];
-
-  const filteredTaxes = taxList.filter((item) => {
-    const matchesSearch =
-      item.title.toLowerCase().includes(search.toLowerCase()) ||
-      (item.description && item.description.toLowerCase().includes(search.toLowerCase())) ||
-      (item.location && item.location.toLowerCase().includes(search.toLowerCase()));
-
-    const matchesCategory =
-      selectedCategory === "Semua" || item.category === selectedCategory;
-
-    return matchesSearch && matchesCategory;
-  });
+    const [selectedTax, setSelectedTax] = useState<BarePajakItem | null>(null);
+  
+    const filteredTaxes = taxList.filter((item) => {
+      const matchesSearch =
+        item.title.toLowerCase().includes(search.toLowerCase()) ||
+        (item.description && item.description.toLowerCase().includes(search.toLowerCase())) ||
+        (item.location && item.location.toLowerCase().includes(search.toLowerCase()));
+  
+      return matchesSearch;
+    });
 
   return (
     <PageLayout>
@@ -110,36 +104,16 @@ const BarePajak: React.FC = () => {
       <section className="py-12 sm:py-16 bg-slate-50 min-h-[500px]">
         <div className="container mx-auto max-w-7xl px-4">
 
-          {/* Controls: Search and Filters */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-            {/* Category tabs */}
-            <div className="flex items-center gap-1.5 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
-                    selectedCategory === cat
-                      ? "bg-sky-600 text-white shadow-sm"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-
-            {/* Search Input */}
-            <div className="relative w-full sm:w-72">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Cari jenis pajak..."
-                className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-all"
-              />
-            </div>
+          {/* Search Input */}
+          <div className="relative w-full max-w-md mx-auto mb-8">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Cari jenis pajak..."
+              className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-all"
+            />
           </div>
 
           {/* Cards Grid / Empty State */}
