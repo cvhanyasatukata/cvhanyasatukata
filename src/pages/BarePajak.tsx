@@ -142,22 +142,22 @@ const BarePajak: React.FC = () => {
             </div>
           </div>
 
-          {/* Cards Grid */}
+          {/* Cards Grid / Empty State */}
           {loading && taxList.length === 0 ? (
-            <div className="text-center py-20">
-              <div className="w-10 h-10 border-4 border-sky-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-              <p className="text-slate-600 font-medium text-sm">Memuat data perpajakan...</p>
+            <div className="text-center py-16 bg-white rounded-2xl border border-slate-200 p-8 shadow-sm">
+              <div className="w-8 h-8 border-3 border-sky-500 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+              <p className="text-slate-500 text-xs sm:text-sm">Memeriksa ketersediaan data...</p>
             </div>
           ) : filteredTaxes.length === 0 ? (
             <div className="text-center py-16 bg-white rounded-2xl border border-slate-200 p-8 shadow-sm">
-              <div className="w-14 h-14 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-3 text-slate-400">
+              <div className="w-14 h-14 bg-amber-50 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-3 border border-amber-100">
                 <Info className="w-7 h-7" />
               </div>
-              <h3 className="text-base font-bold text-slate-800 mb-1">Data Tidak Tersedia</h3>
-              <p className="text-slate-500 text-xs sm:text-sm max-w-md mx-auto">
+              <h3 className="text-base sm:text-lg font-bold text-slate-800 mb-1.5">Data Belum Tersedia</h3>
+              <p className="text-slate-500 text-xs sm:text-sm max-w-md mx-auto leading-relaxed">
                 {search
                   ? `Tidak ada data pajak yang cocok dengan kata kunci "${search}".`
-                  : "Belum ada data pajak yang tersedia untuk kategori ini."}
+                  : "Saat ini informasi rincian pajak belum tersedia atau sedang dalam proses pembaruan."}
               </p>
             </div>
           ) : (

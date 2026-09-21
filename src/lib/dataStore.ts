@@ -2,7 +2,7 @@
 // Data disimpan di Supabase (cloud, permanen, multi-device)
 
 import { supabase } from "@/integrations/supabase/client";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 
 export type ProjectIconKey = "sd" | "rektorat" | "pertanian" | "nikah" | "ponpes";
 
@@ -458,24 +458,31 @@ export function useSupabaseData<T>(
   const [data, setData] = useState<T[]>([]);
   const [loading, setLoading] = useState(true);
 
+  const fetcherRef = useRef(fetcher);
+  useEffect(() => {
+    fetcherRef.current = fetcher;
+  });
+
   const refresh = useCallback(async () => {
     setLoading(true);
     try {
-      const result = await fetcher();
-      console.log("[useSupabaseData] result:", result);
+      const result = await fetcherRef.current();
       setData(result);
     } catch (e) {
       console.error("[useSupabaseData] error:", e);
     } finally {
       setLoading(false);
     }
-  }, [fetcher]);
+  }, []);
+
+  const depsKey = deps.join(",");
 
   useEffect(() => {
     refresh();
     // Real-time subscription
+    const channelName = `hsk-data-changes-${Math.random().toString(36).substring(2, 9)}`;
     const channel = supabase
-      .channel("hsk-data-changes")
+      .channel(channelName)
       .on("postgres_changes", { event: "*", schema: "public" }, () => {
         refresh();
       })
@@ -484,7 +491,7 @@ export function useSupabaseData<T>(
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [refresh, ...deps]);
+  }, [refresh, depsKey]);
 
   return { data, loading, refresh };
 }
