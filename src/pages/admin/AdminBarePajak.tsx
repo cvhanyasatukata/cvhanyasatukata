@@ -38,8 +38,7 @@ const AdminBarePajak: React.FC = () => {
   );
 
   const [search, setSearch] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<string>("Semua");
-  const [selectedTax, setSelectedTax] = useState<BarePajakItem | null>(null);
+    const [selectedTax, setSelectedTax] = useState<BarePajakItem | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
