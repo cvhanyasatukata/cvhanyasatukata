@@ -77,16 +77,26 @@ const AdminPerusahaan: React.FC = () => {
         setFormData(baseData);
         break;
       }
-      case "struktur":
-        setFormData({
-          struktur: [
-            { id: 1, title: "Direktur", name: "Mustafa Hamid", photo: "" },
-            { id: 2, title: "Wakil Direktur I", name: "Mansur, S", photo: "" },
-            { id: 3, title: "Wakil Direktur II", name: "Rieja Alfath Ramadhan", photo: "" },
-            { id: 4, title: "Komanditer", name: "Maulana Fajri", photo: "" },
-          ],
-        });
-        break;
+      case "struktur": {
+            let savedStruktur: any[] = [];
+            if (typeof window !== "undefined") {
+              try {
+                const saved = localStorage.getItem("hsk_struktur");
+                if (saved) {
+                  savedStruktur = JSON.parse(saved);
+                }
+              } catch { /* ignore */ }
+            }
+            setFormData({
+              struktur: savedStruktur.length > 0 ? savedStruktur : [
+                { id: 1, title: "Direktur", name: "Mustafa Hamid", photo: "" },
+                { id: 2, title: "Wakil Direktur I", name: "Mansur, S", photo: "" },
+                { id: 3, title: "Wakil Direktur II", name: "Rieja Alfath Ramadhan", photo: "" },
+                { id: 4, title: "Komanditer", name: "Maulana Fajri", photo: "" },
+              ],
+            });
+            break;
+          }
       case "strategi":
         setFormData({
           strategi: [
@@ -835,12 +845,11 @@ const StrukturSection: React.FC<SectionProps> = ({ isEditing, formData, setFormD
   };
 
   const handleRemovePosition = (id: number) => {
-    if (!confirm("Hapus posisi struktur ini?")) return;
-    setFormData((prev) => ({
-      ...prev,
-      struktur: (prev.struktur || []).filter((item: any) => item.id !== id)
-    }));
-  };
+      setFormData((prev) => ({
+        ...prev,
+        struktur: (prev.struktur || []).filter((item: any) => item.id !== id)
+      }));
+    };
 
   const handleFieldChange = (id: number, field: string, value: string) => {
     setFormData((prev) => ({
