@@ -120,6 +120,12 @@ const AdminPerusahaan: React.FC = () => {
     if (activeSection === "struktur" && Array.isArray(formData.struktur)) {
       try {
         localStorage.setItem("hsk_struktur", JSON.stringify(formData.struktur));
+        window.dispatchEvent(new CustomEvent("hsk_struktur_updated", { detail: formData.struktur }));
+        // Trigger storage event manual untuk preview yang berada di window yang sama
+        window.dispatchEvent(new StorageEvent("storage", {
+          key: "hsk_struktur",
+          newValue: JSON.stringify(formData.struktur)
+        }));
       } catch { /* ignore */ }
     }
     setIsEditing(false);

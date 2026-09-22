@@ -104,6 +104,15 @@ const Perusahaan: React.FC = () => {
 
   // Listen for changes from admin panel (cross-tab sync)
   useEffect(() => {
+    const loadStrukturData = () => {
+      try {
+        const saved = localStorage.getItem("hsk_struktur");
+        if (saved) {
+          setStrukturData(JSON.parse(saved));
+        }
+      } catch {}
+    };
+
     const handleStorageChange = (e: StorageEvent) => {
       if (e.key === "hsk_struktur") {
         try {
@@ -112,8 +121,30 @@ const Perusahaan: React.FC = () => {
         } catch {}
       }
     };
+
+    const handleCustomUpdate = (e: Event) => {
+      const customEvent = e as CustomEvent<any[]>;
+      if (customEvent.detail) {
+        setStrukturData(customEvent.detail);
+      } else {
+        loadStrukturData();
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        loadStrukturData();
+      }
+    };
+
     window.addEventListener("storage", handleStorageChange);
-    return () => window.removeEventListener("storage", handleStorageChange);
+    window.addEventListener("hsk_struktur_updated", handleCustomUpdate);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+      window.removeEventListener("hsk_struktur_updated", handleCustomUpdate);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
   }, []);
 
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
