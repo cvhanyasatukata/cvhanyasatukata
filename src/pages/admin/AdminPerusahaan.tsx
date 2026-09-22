@@ -78,25 +78,39 @@ const AdminPerusahaan: React.FC = () => {
         break;
       }
       case "struktur": {
-            let savedStruktur: any[] = [];
-            if (typeof window !== "undefined") {
-              try {
-                const saved = localStorage.getItem("hsk_struktur");
-                if (saved) {
-                  savedStruktur = JSON.parse(saved);
-                }
-              } catch { /* ignore */ }
+        let savedStruktur: any = null;
+        if (typeof window !== "undefined") {
+          try {
+            const saved = localStorage.getItem("hsk_struktur");
+            if (saved) {
+              savedStruktur = JSON.parse(saved);
             }
-            setFormData({
-              struktur: savedStruktur.length > 0 ? savedStruktur : [
-                { id: 1, title: "Direktur", name: "Mustafa Hamid", photo: "" },
-                { id: 2, title: "Wakil Direktur I", name: "Mansur, S", photo: "" },
-                { id: 3, title: "Wakil Direktur II", name: "Rieja Alfath Ramadhan", photo: "" },
-                { id: 4, title: "Komanditer", name: "Maulana Fajri", photo: "" },
-              ],
-            });
-            break;
-          }
+          } catch { /* ignore */ }
+        }
+        
+        // Handle format baik objek { title, subtitle, image, positions } maupun array lama
+        if (savedStruktur && typeof savedStruktur === "object" && !Array.isArray(savedStruktur)) {
+          setFormData({
+            strukturImage: savedStruktur.image || "",
+            strukturTitle: savedStruktur.title || "SUSUNAN PENGURUS",
+            strukturSubtitle: savedStruktur.subtitle || "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata",
+          });
+        } else if (Array.isArray(savedStruktur) && savedStruktur.length > 0) {
+          // Jika data lama array, kita tetap support
+          setFormData({
+            strukturImage: "",
+            strukturTitle: "SUSUNAN PENGURUS",
+            strukturSubtitle: "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata",
+          });
+        } else {
+          setFormData({
+            strukturImage: "",
+            strukturTitle: "SUSUNAN PENGURUS",
+            strukturSubtitle: "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata",
+          });
+        }
+        break;
+      }
       case "strategi":
         setFormData({
           strategi: [
@@ -117,14 +131,20 @@ const AdminPerusahaan: React.FC = () => {
         localStorage.setItem("hsk_reviews", JSON.stringify(formData.googleReviews));
       } catch { /* ignore */ }
     }
-    if (activeSection === "struktur" && Array.isArray(formData.struktur)) {
+    if (activeSection === "struktur") {
       try {
-        localStorage.setItem("hsk_struktur", JSON.stringify(formData.struktur));
-        window.dispatchEvent(new CustomEvent("hsk_struktur_updated", { detail: formData.struktur }));
+        const payload = {
+          image: formData.strukturImage || "",
+          title: formData.strukturTitle || "SUSUNAN PENGURUS",
+          subtitle: formData.strukturSubtitle || "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata",
+          updatedAt: new Date().toISOString(),
+        };
+        localStorage.setItem("hsk_struktur", JSON.stringify(payload));
+        window.dispatchEvent(new CustomEvent("hsk_struktur_updated", { detail: payload }));
         // Trigger storage event manual untuk preview yang berada di window yang sama
         window.dispatchEvent(new StorageEvent("storage", {
           key: "hsk_struktur",
-          newValue: JSON.stringify(formData.struktur)
+          newValue: JSON.stringify(payload)
         }));
       } catch { /* ignore */ }
     }
@@ -814,142 +834,196 @@ const NilaiIntiSection: React.FC<NilaiIntiSectionProps> = ({
 };
 
 const StrukturSection: React.FC<SectionProps> = ({ isEditing, formData, setFormData, onSave, onCancel, onEdit }) => {
-  const fileInputRefs = useRef<Record<number, HTMLInputElement | null>>({});
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const handleImageUpload = (id: number, e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    
+    // Check file size (recommend under 5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      alert("Ukuran file terlalu besar. Maksimal 5MB.");
+      return;
+    }
+
     const reader = new FileReader();
     reader.onload = (event) => {
       const base64 = event.target?.result as string;
       setFormData((prev) => ({
         ...prev,
-        struktur: (prev.struktur || []).map((item: any) =>
-          item.id === id ? { ...item, photo: base64 } : item
-        )
+        strukturImage: base64,
       }));
     };
     reader.readAsDataURL(file);
   };
 
-  const removeImage = (id: number) => {
+  const removeImage = () => {
     setFormData((prev) => ({
       ...prev,
-      struktur: (prev.struktur || []).map((item: any) =>
-        item.id === id ? { ...item, photo: "" } : item
-      )
+      strukturImage: "",
     }));
-  };
-
-  const handleAddPosition = () => {
-    const current = formData.struktur || [];
-    const newId = current.length > 0 ? Math.max(...current.map((item: any) => item.id)) + 1 : 1;
-    setFormData((prev) => ({
-      ...prev,
-      struktur: [...(prev.struktur || []), { id: newId, title: "", name: "", photo: "" }]
-    }));
-  };
-
-  const handleRemovePosition = (id: number) => {
-      setFormData((prev) => ({
-        ...prev,
-        struktur: (prev.struktur || []).filter((item: any) => item.id !== id)
-      }));
-    };
-
-  const handleFieldChange = (id: number, field: string, value: string) => {
-    setFormData((prev) => ({
-      ...prev,
-      struktur: (prev.struktur || []).map((item: any) =>
-        item.id === id ? { ...item, [field]: value } : item
-      )
-    }));
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
   };
 
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-bold text-slate-900">Struktur Organisasi</h2>
-      {isEditing ? (
-        <div className="space-y-4">
-          <div className="mb-4 flex items-center justify-between">
-            <p className="text-sm text-slate-500">Tambahkan atau unggah gambar untuk setiap posisi pengurus.</p>
-            <button onClick={handleAddPosition} className="bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
-              <Plus className="w-4 h-4" /> Tambah Posisi
-            </button>
-          </div>
-          {formData.struktur && formData.struktur.map((item: any) => (
-            <div key={item.id} className="bg-slate-50 p-4 rounded-lg mb-3">
-              <div className="flex justify-between items-start mb-3 gap-4">
-                <div className="flex-1">
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Jabatan</label>
-                  <input type="text" value={item.title || ""} onChange={(e) => handleFieldChange(item.id, "title", e.target.value)} className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500" />
-                </div>
-                <div className="flex-1">
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Nama</label>
-                  <input type="text" value={item.name || ""} onChange={(e) => handleFieldChange(item.id, "name", e.target.value)} className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500" />
-                </div>
-              </div>
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-lg font-bold text-slate-900">Upload Gambar Bagan Struktur Organisasi</h2>
+          <p className="text-xs text-slate-500 mt-1">
+            Unggah gambar bagan struktur/susunan pengurus lengkap. Gambar ini akan langsung tampil di halaman publik.
+          </p>
+        </div>
+        {!isEditing && (
+          <button onClick={onEdit} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium text-sm">
+            Edit / Ganti Gambar
+          </button>
+        )}
+      </div>
 
-              <label className="block text-sm font-medium text-slate-700 mb-2">Gambar / Ikon Posisi</label>
-              <div className="flex items-center gap-4 mb-3">
-                {item.photo ? (
-                  <div className="relative w-20 h-20 flex-shrink-0">
-                    <img src={item.photo} alt={`Gambar ${item.title}`} className="w-full h-full object-cover rounded-lg border border-slate-300" />
-                    <button type="button" onClick={() => removeImage(item.id)} className="absolute top-0.5 right-0.5 bg-red-500 text-white rounded-full p-0.5 hover:bg-red-600">
-                      <X className="w-3 h-3" />
+      {isEditing ? (
+        <div className="space-y-5 bg-white border border-slate-200 rounded-xl p-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-semibold text-slate-700 mb-1">Judul Bagian</label>
+              <input
+                type="text"
+                value={formData.strukturTitle || ""}
+                onChange={(e) => setFormData((prev) => ({ ...prev, strukturTitle: e.target.value }))}
+                placeholder="SUSUNAN PENGURUS"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 text-sm font-medium"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-semibold text-slate-700 mb-1">Sub Judul / Keterangan</label>
+              <input
+                type="text"
+                value={formData.strukturSubtitle || ""}
+                onChange={(e) => setFormData((prev) => ({ ...prev, strukturSubtitle: e.target.value }))}
+                placeholder="Struktur Kepengurusan & Organisasi CV Hanya Satu Kata"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 text-sm"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold text-slate-700 mb-2">
+              File Gambar Bagan Struktur (PNG, JPG, WEBP)
+            </label>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              onChange={handleImageUpload}
+              className="hidden"
+            />
+
+            {formData.strukturImage ? (
+              <div className="space-y-4">
+                <div className="relative border-2 border-dashed border-sky-300 rounded-xl p-3 bg-slate-50 overflow-hidden flex flex-col items-center">
+                  <img
+                    src={formData.strukturImage}
+                    alt="Bagan Struktur Organisasi"
+                    className="max-h-[500px] w-auto max-w-full object-contain rounded-lg shadow-sm"
+                  />
+                  <div className="mt-3 flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="bg-sky-600 hover:bg-sky-700 text-white px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5"
+                    >
+                      <Camera className="w-3.5 h-3.5" /> Ganti Gambar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={removeImage}
+                      className="bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" /> Hapus Gambar
                     </button>
                   </div>
-                ) : (
-                  <div className="w-20 h-20 flex-shrink-0 border-2 border-dashed border-slate-300 rounded-lg flex items-center justify-center text-slate-400">
-                    <Camera className="w-6 h-6" />
-                  </div>
-                )}
-                <input
-                  ref={(el) => fileInputRefs.current[item.id] = el}
-                  type="file"
-                  accept="image/*"
-                  onChange={(e) => handleImageUpload(item.id, e)}
-                  className="hidden"
-                />
+                </div>
+              </div>
+            ) : (
+              <div
+                onClick={() => fileInputRef.current?.click()}
+                className="border-2 border-dashed border-slate-300 hover:border-sky-500 rounded-xl p-10 flex flex-col items-center justify-center cursor-pointer bg-slate-50/60 hover:bg-sky-50/40 transition-colors"
+              >
+                <div className="w-16 h-16 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center mb-3">
+                  <Camera className="w-8 h-8" />
+                </div>
+                <p className="text-sm font-bold text-slate-800">Klik di sini untuk upload gambar struktur organisasi</p>
+                <p className="text-xs text-slate-500 mt-1">Mendukung format PNG, JPG, JPEG, WEBP (Maksimal 5MB)</p>
                 <button
                   type="button"
-                  onClick={() => fileInputRefs.current[item.id]?.click()}
-                  className="bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 rounded-lg text-sm font-medium"
+                  className="mt-4 bg-sky-600 text-white px-4 py-2 rounded-lg text-xs font-bold hover:bg-sky-700 flex items-center gap-2"
                 >
-                  <Camera className="w-4 h-4 inline-block mr-1" /> Upload Gambar
+                  <Plus className="w-4 h-4" /> Pilih File Gambar
                 </button>
               </div>
+            )}
+          </div>
 
-              <button onClick={() => handleRemovePosition(item.id)} className="text-red-500 hover:text-red-700 hover:underline text-xs flex items-center gap-1">
-                <Trash2 className="w-3 h-3" /> Hapus Posisi
-              </button>
-            </div>
-          ))}
-          <div className="flex justify-end space-x-3 mt-4">
-            <button onClick={onSave} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">Simpan Perubahan</button>
-            <button onClick={onCancel} className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium">Batal</button>
+          <div className="flex justify-end space-x-3 pt-4 border-t border-slate-200">
+            <button
+              onClick={onSave}
+              className="bg-sky-600 hover:bg-sky-700 text-white px-5 py-2.5 rounded-lg font-medium text-sm flex items-center gap-2 shadow-sm"
+            >
+              Simpan Perubahan
+            </button>
+            <button
+              onClick={onCancel}
+              className="bg-slate-200 hover:bg-slate-300 text-slate-700 px-4 py-2.5 rounded-lg font-medium text-sm"
+            >
+              Batal
+            </button>
           </div>
         </div>
       ) : (
-        <div className="bg-slate-50 rounded-lg p-6 border border-slate-200">
-          <h3 className="font-bold text-slate-900 mb-4">Preview Susunan Pengurus</h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {formData.struktur && formData.struktur.map((item: any) => (
-              <div key={item.id} className="flex flex-col items-center text-center">
-                {item.photo ? (
-                  <img src={item.photo} alt={item.title} className="w-20 h-20 rounded-full object-cover border-2 border-sky-200 mb-3" />
-                ) : (
-                  <div className="w-20 h-20 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center mb-3">
-                    <Camera className="w-8 h-8" />
-                  </div>
-                )}
-                <p className="font-bold text-slate-900 text-sm uppercase">{item.title || "-"}</p>
-                <p className="text-slate-600 text-sm mt-1">{item.name || "-"}</p>
-                <div className="w-16 h-0.5 bg-sky-500 mt-4"></div>
-              </div>
-            ))}
+        <div className="bg-slate-50 rounded-xl p-6 border border-slate-200">
+          <div className="mb-4">
+            <h3 className="font-bold text-slate-900 text-base">{formData.strukturTitle || "SUSUNAN PENGURUS"}</h3>
+            <p className="text-xs text-slate-500 mt-0.5">{formData.strukturSubtitle || "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata"}</p>
           </div>
-          <button onClick={onEdit} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium mt-4">Edit Struktur</button>
+
+          {formData.strukturImage ? (
+            <div className="bg-white p-4 rounded-xl border border-slate-200 flex flex-col items-center shadow-sm">
+              <img
+                src={formData.strukturImage}
+                alt="Bagan Struktur Organisasi"
+                className="max-h-[600px] w-auto max-w-full object-contain rounded-lg"
+              />
+              <div className="w-full mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <span className="text-emerald-600 font-semibold flex items-center gap-1">
+                  ✓ Gambar struktur organisasi aktif dan ditampilkan di panel publik
+                </span>
+                <button
+                  onClick={onEdit}
+                  className="text-sky-600 hover:text-sky-700 font-medium hover:underline flex items-center gap-1"
+                >
+                  <Camera className="w-3.5 h-3.5" /> Ganti Gambar
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="bg-white border-2 border-dashed border-slate-200 rounded-xl p-10 text-center">
+              <div className="w-14 h-14 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                <Camera className="w-7 h-7" />
+              </div>
+              <h4 className="font-bold text-slate-700 text-sm">Belum Ada Gambar Struktur</h4>
+              <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
+                Halaman publik saat ini menampilkan bagan default. Silakan klik tombol "Edit / Ganti Gambar" untuk mengunggah gambar bagan struktur resmi perusahaan Anda.
+              </p>
+              <button
+                onClick={onEdit}
+                className="mt-4 bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg text-xs font-semibold"
+              >
+                Upload Gambar Sekarang
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>

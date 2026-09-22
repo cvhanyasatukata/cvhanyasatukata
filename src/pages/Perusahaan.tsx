@@ -51,7 +51,9 @@ const Perusahaan: React.FC = () => {
   const [photos, setPhotos] = useState<File[]>([]);
   const [photoPreviews, setPhotoPreviews] = useState<string[]>([]);
   const [reviews, setReviews] = useState<{ id: string; name: string; project: string; review: string; rating: number; photos: string[] }[]>([]);
-  const [strukturData, setStrukturData] = useState<any[]>([]);
+  const [strukturImage, setStrukturImage] = useState<string>("");
+  const [strukturTitle, setStrukturTitle] = useState<string>("SUSUNAN PENGURUS");
+  const [strukturSubtitle, setStrukturSubtitle] = useState<string>("Struktur Kepengurusan & Organisasi CV Hanya Satu Kata");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Load existing reviews from localStorage on mount
@@ -75,30 +77,20 @@ const Perusahaan: React.FC = () => {
     }
   }, [reviews]);
 
-  // Load struktur data from localStorage on mount
+  // Load struktur image data from localStorage on mount
   useEffect(() => {
     if (typeof window !== "undefined") {
       try {
         const saved = localStorage.getItem("hsk_struktur");
         if (saved) {
-          setStrukturData(JSON.parse(saved));
-        } else {
-          // Default data jika belum ada di localStorage
-          setStrukturData([
-            { id: 1, title: "Direktur", name: "Mustafa Hamid", photo: "" },
-            { id: 2, title: "Wakil Direktur I", name: "Mansur, S", photo: "" },
-            { id: 3, title: "Wakil Direktur II", name: "Rieja Alfath Ramadhan", photo: "" },
-            { id: 4, title: "Komanditer", name: "Maulana Fajri", photo: "" },
-          ]);
+          const parsed = JSON.parse(saved);
+          if (typeof parsed === "object" && !Array.isArray(parsed)) {
+            setStrukturImage(parsed.image || "");
+            setStrukturTitle(parsed.title || "SUSUNAN PENGURUS");
+            setStrukturSubtitle(parsed.subtitle || "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata");
+          }
         }
-      } catch {
-        setStrukturData([
-          { id: 1, title: "Direktur", name: "Mustafa Hamid", photo: "" },
-          { id: 2, title: "Wakil Direktur I", name: "Mansur, S", photo: "" },
-          { id: 3, title: "Wakil Direktur II", name: "Rieja Alfath Ramadhan", photo: "" },
-          { id: 4, title: "Komanditer", name: "Maulana Fajri", photo: "" },
-        ]);
-      }
+      } catch {}
     }
   }, []);
 
@@ -108,24 +100,28 @@ const Perusahaan: React.FC = () => {
       try {
         const saved = localStorage.getItem("hsk_struktur");
         if (saved) {
-          setStrukturData(JSON.parse(saved));
+          const parsed = JSON.parse(saved);
+          if (typeof parsed === "object" && !Array.isArray(parsed)) {
+            setStrukturImage(parsed.image || "");
+            setStrukturTitle(parsed.title || "SUSUNAN PENGURUS");
+            setStrukturSubtitle(parsed.subtitle || "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata");
+          }
         }
       } catch {}
     };
 
     const handleStorageChange = (e: StorageEvent) => {
       if (e.key === "hsk_struktur") {
-        try {
-          const saved = e.newValue ? JSON.parse(e.newValue) : [];
-          setStrukturData(saved);
-        } catch {}
+        loadStrukturData();
       }
     };
 
     const handleCustomUpdate = (e: Event) => {
-      const customEvent = e as CustomEvent<any[]>;
-      if (customEvent.detail) {
-        setStrukturData(customEvent.detail);
+      const customEvent = e as CustomEvent<any>;
+      if (customEvent.detail && typeof customEvent.detail === "object" && !Array.isArray(customEvent.detail)) {
+        setStrukturImage(customEvent.detail.image || "");
+        setStrukturTitle(customEvent.detail.title || "SUSUNAN PENGURUS");
+        setStrukturSubtitle(customEvent.detail.subtitle || "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata");
       } else {
         loadStrukturData();
       }
@@ -485,58 +481,25 @@ const Perusahaan: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Management grid */}
+                {/* Management image */}
                 <div className="bg-white py-10 sm:py-14">
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-10 px-4 sm:px-8">
-                    {strukturData.length > 0 ? strukturData.map((item: any) => (
-                      <div key={item.id} className="flex flex-col items-center text-center">
-                        <div className="mb-4">
-                          {item.photo ? (
-                            <img src={item.photo} alt={item.title} className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-sky-200 mx-auto" />
-                          ) : (
-                            defaultIcons[item.title] || (
-                              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-sky-100 flex items-center justify-center mx-auto">
-                                <span className="text-sky-600 font-bold text-xs">No Image</span>
-                              </div>
-                            )
-                          )}
-                        </div>
-                        <h3 className="font-sans font-bold text-slate-900 text-sm sm:text-base uppercase tracking-wide">
-                          {item.title}
-                        </h3>
-                        <p className="text-slate-700 text-sm sm:text-base font-medium mt-1">
-                          {item.name}
-                        </p>
-                        <div className="w-16 h-0.5 bg-sky-500 mt-4"></div>
+                  <div className="px-4 sm:px-8">
+                    {strukturImage ? (
+                      <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden flex flex-col items-center">
+                        <img
+                          src={strukturImage}
+                          alt={strukturTitle}
+                          className="w-full max-w-5xl mx-auto max-h-[900px] object-contain"
+                        />
                       </div>
-                    )) : (
-                      // Fallback default positions if no data
-                      <>
-                        <div className="flex flex-col items-center text-center">
-                          <div className="mb-4">{defaultIcons["Direktur"]}</div>
-                          <h3 className="font-sans font-bold text-slate-900 text-sm sm:text-base uppercase tracking-wide">DIREKTUR</h3>
-                          <p className="text-slate-700 text-sm sm:text-base font-medium mt-1">(Mustafa Hamid)</p>
-                          <div className="w-16 h-0.5 bg-sky-500 mt-4"></div>
+                    ) : (
+                      <div className="bg-slate-50 border-2 border-dashed border-slate-200 rounded-xl p-12 text-center">
+                        <div className="w-16 h-16 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center mx-auto mb-4">
+                          <Camera className="w-8 h-8" />
                         </div>
-                        <div className="flex flex-col items-center text-center">
-                          <div className="mb-4">{defaultIcons["Wakil Direktur I"]}</div>
-                          <h3 className="font-sans font-bold text-slate-900 text-sm sm:text-base uppercase tracking-wide">WAKIL DIREKTUR I</h3>
-                          <p className="text-slate-700 text-sm sm:text-base font-medium mt-1">(Mansur, S)</p>
-                          <div className="w-16 h-0.5 bg-sky-500 mt-4"></div>
-                        </div>
-                        <div className="flex flex-col items-center text-center">
-                          <div className="mb-4">{defaultIcons["Wakil Direktur II"]}</div>
-                          <h3 className="font-sans font-bold text-slate-900 text-sm sm:text-base uppercase tracking-wide">WAKIL DIREKTUR II</h3>
-                          <p className="text-slate-700 text-sm sm:text-base font-medium mt-1">(Rieja Alfath Ramadhan)</p>
-                          <div className="w-16 h-0.5 bg-sky-500 mt-4"></div>
-                        </div>
-                        <div className="flex flex-col items-center text-center">
-                          <div className="mb-4">{defaultIcons["Komanditer"]}</div>
-                          <h3 className="font-sans font-bold text-slate-900 text-sm sm:text-base uppercase tracking-wide">KOMANDITER</h3>
-                          <p className="text-slate-700 text-sm sm:text-base font-medium mt-1">(Maulana Fajri)</p>
-                          <div className="w-16 h-0.5 bg-sky-500 mt-4"></div>
-                        </div>
-                      </>
+                        <h3 className="font-bold text-slate-900 text-lg">Gambar Struktur Organisasi</h3>
+                        <p className="text-slate-600 text-sm mt-2">Gambar bagan struktur organisasi belum tersedia.</p>
+                      </div>
                     )}
                   </div>
                 </div>
