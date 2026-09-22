@@ -837,25 +837,43 @@ const StrukturSection: React.FC<SectionProps> = ({ isEditing, formData, setFormD
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    
-    // Check file size (recommend under 5MB)
-    if (file.size > 5 * 1024 * 1024) {
-      alert("Ukuran file terlalu besar. Maksimal 5MB.");
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const base64 = event.target?.result as string;
-      setFormData((prev) => ({
-        ...prev,
-        strukturImage: base64,
-      }));
+      const file = e.target.files?.[0];
+      if (!file) return;
+      
+      // Check file size (recommend under 5MB)
+      if (file.size > 5 * 1024 * 1024) {
+        alert("Ukuran file terlalu besar. Maksimal 5MB.");
+        return;
+      }
+  
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const base64 = event.target?.result as string;
+        setFormData((prev) => ({
+          ...prev,
+          strukturImage: base64,
+        }));
+        // Auto-save immediately when image is uploaded
+        // This ensures the image is available in the public panel even without clicking "Simpan Perubahan"
+        const payload = {
+          image: base64,
+          title: formData.strukturTitle || "SUSUNAN PENGURUS",
+          subtitle: formData.strukturSubtitle || "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata",
+          updatedAt: new Date().toISOString(),
+        };
+        try {
+          localStorage.setItem("hsk_struktur", JSON.stringify(payload));
+          window.dispatchEvent(new CustomEvent("hsk_struktur_updated", { detail: payload }));
+          // Trigger storage event manual untuk preview yang berada di window yang sama
+          window.dispatchEvent(new StorageEvent("storage", {
+            key: "hsk_struktur",
+            newValue: JSON.stringify(payload)
+          }));
+          alert("Gambar berhasil diunggah dan disimpan otomatis!");
+        } catch { /* ignore */ }
+      };
+      reader.readAsDataURL(file);
     };
-    reader.readAsDataURL(file);
-  };
 
   const removeImage = () => {
     setFormData((prev) => ({
