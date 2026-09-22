@@ -243,9 +243,28 @@ const AdminBarePajak: React.FC = () => {
                           </div>
                         </div>
 
-                        <div className="flex items-center justify-between text-sky-600 font-semibold text-xs pt-1 group-hover:translate-x-0.5 transition-transform">
-                          <span>Lihat Detail Kepatuhan</span>
-                          <ChevronRight className="w-4 h-4" />
+                        {/* Action Buttons */}
+                        <div className="flex items-center gap-2 pt-1 border-t border-slate-100">
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              startEdit(item.id);
+                            }}
+                            className="flex items-center gap-1 text-xs font-semibold text-sky-600 hover:text-sky-700 px-2 py-1 rounded hover:bg-sky-50 transition-colors"
+                          >
+                            <Edit2 className="w-3.5 h-3.5" />
+                            Edit
+                          </button>
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleDelete(item.id);
+                            }}
+                            className="flex items-center gap-1 text-xs font-semibold text-red-600 hover:text-red-700 px-2 py-1 rounded hover:bg-red-50 transition-colors"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                            Hapus
+                          </button>
                         </div>
                       </div>
                     </div>
