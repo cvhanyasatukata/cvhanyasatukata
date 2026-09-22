@@ -80,10 +80,10 @@ const AdminPerusahaan: React.FC = () => {
       case "struktur":
         setFormData({
           struktur: [
-            { id: 1, title: "Direktur", name: "Mustafa Hamid" },
-            { id: 2, title: "Wakil Direktur I", name: "Mansur, S" },
-            { id: 3, title: "Wakil Direktur II", name: "Rieja Alfath Ramadhan" },
-            { id: 4, title: "Komanditer", name: "Maulana Fajri" },
+            { id: 1, title: "Direktur", name: "Mustafa Hamid", photo: "" },
+            { id: 2, title: "Wakil Direktur I", name: "Mansur, S", photo: "" },
+            { id: 3, title: "Wakil Direktur II", name: "Rieja Alfath Ramadhan", photo: "" },
+            { id: 4, title: "Komanditer", name: "Maulana Fajri", photo: "" },
           ],
         });
         break;
@@ -105,6 +105,11 @@ const AdminPerusahaan: React.FC = () => {
     if (activeSection === "nilai-inti" && Array.isArray(formData.googleReviews)) {
       try {
         localStorage.setItem("hsk_reviews", JSON.stringify(formData.googleReviews));
+      } catch { /* ignore */ }
+    }
+    if (activeSection === "struktur" && Array.isArray(formData.struktur)) {
+      try {
+        localStorage.setItem("hsk_struktur", JSON.stringify(formData.struktur));
       } catch { /* ignore */ }
     }
     setIsEditing(false);
@@ -282,22 +287,22 @@ const AdminPerusahaan: React.FC = () => {
             )}
 
             {activeSection === "nilai-inti" && (
-                          <NilaiIntiSection
-                            formData={formData}
-                            setFormData={setFormData}
-                            reviewForm={reviewForm}
-                            setReviewForm={setReviewForm}
-                            fileInputRef={fileInputRef}
-                            handlePhotoChange={handlePhotoChange}
-                            removePhoto={removePhoto}
-                            handleSubmitReview={handleSubmitReview}
-                            handleEditReview={handleEditReview}
-                            handleDeleteReview={handleDeleteReview}
-                            editingReviewId={editingReviewId}
-                            setEditingReviewId={setEditingReviewId}
-                            handleCancelReviewForm={handleCancelReviewForm}
-                          />
-                        )}
+                        <NilaiIntiSection
+                          formData={formData}
+                          setFormData={setFormData}
+                          reviewForm={reviewForm}
+                          setReviewForm={setReviewForm}
+                          fileInputRef={fileInputRef}
+                          handlePhotoChange={handlePhotoChange}
+                          removePhoto={removePhoto}
+                          handleSubmitReview={handleSubmitReview}
+                          handleEditReview={handleEditReview}
+                          handleDeleteReview={handleDeleteReview}
+                          editingReviewId={editingReviewId}
+                          setEditingReviewId={setEditingReviewId}
+                          handleCancelReviewForm={handleCancelReviewForm}
+                        />
+                      )}
 
             {activeSection === "struktur" && (
               <StrukturSection
@@ -792,51 +797,149 @@ const NilaiIntiSection: React.FC<NilaiIntiSectionProps> = ({
   );
 };
 
-const StrukturSection: React.FC<SectionProps> = ({ isEditing, formData, setFormData, onSave, onCancel, onEdit }) => (
-  <div className="space-y-4">
-    <h2 className="text-lg font-bold text-slate-900">Struktur Organisasi</h2>
-    {isEditing ? (
-      <div className="space-y-4">
-        <div className="mb-4">
-          <button onClick={() => alert("Fitur tambah posisi struktur akan segera tersedia")} className="bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 rounded-lg text-sm font-medium">
-            + Tambah Posisi
-          </button>
-        </div>
-        {formData.struktur && formData.struktur.map((item: any) => (
-          <div key={item.id} className="bg-slate-50 p-4 rounded-lg mb-3">
-            <div className="flex justify-between items-start mb-2 gap-4">
-              <div className="flex-1">
-                <label className="block text-sm font-medium text-slate-700">Jabatan</label>
-                <input type="text" value={item.title || ""} onChange={(e) => { setFormData((prev) => ({ ...prev, struktur: prev.struktur.map((i: any) => i.id === item.id ? { ...i, title: e.target.value } : i) })); }} className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500" />
-              </div>
-              <div className="flex-1">
-                <label className="block text-sm font-medium text-slate-700">Nama</label>
-                <input type="text" value={item.name || ""} onChange={(e) => { setFormData((prev) => ({ ...prev, struktur: prev.struktur.map((i: any) => i.id === item.id ? { ...i, name: e.target.value } : i) })); }} className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500" />
-              </div>
-            </div>
+const StrukturSection: React.FC<SectionProps> = ({ isEditing, formData, setFormData, onSave, onCancel, onEdit }) => {
+  const fileInputRefs = useRef<Record<number, HTMLInputElement | null>>({});
+
+  const handleImageUpload = (id: number, e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const base64 = event.target?.result as string;
+      setFormData((prev) => ({
+        ...prev,
+        struktur: (prev.struktur || []).map((item: any) =>
+          item.id === id ? { ...item, photo: base64 } : item
+        )
+      }));
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const removeImage = (id: number) => {
+    setFormData((prev) => ({
+      ...prev,
+      struktur: (prev.struktur || []).map((item: any) =>
+        item.id === id ? { ...item, photo: "" } : item
+      )
+    }));
+  };
+
+  const handleAddPosition = () => {
+    const current = formData.struktur || [];
+    const newId = current.length > 0 ? Math.max(...current.map((item: any) => item.id)) + 1 : 1;
+    setFormData((prev) => ({
+      ...prev,
+      struktur: [...(prev.struktur || []), { id: newId, title: "", name: "", photo: "" }]
+    }));
+  };
+
+  const handleRemovePosition = (id: number) => {
+    if (!confirm("Hapus posisi struktur ini?")) return;
+    setFormData((prev) => ({
+      ...prev,
+      struktur: (prev.struktur || []).filter((item: any) => item.id !== id)
+    }));
+  };
+
+  const handleFieldChange = (id: number, field: string, value: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      struktur: (prev.struktur || []).map((item: any) =>
+        item.id === id ? { ...item, [field]: value } : item
+      )
+    }));
+  };
+
+  return (
+    <div className="space-y-4">
+      <h2 className="text-lg font-bold text-slate-900">Struktur Organisasi</h2>
+      {isEditing ? (
+        <div className="space-y-4">
+          <div className="mb-4 flex items-center justify-between">
+            <p className="text-sm text-slate-500">Tambahkan atau unggah gambar untuk setiap posisi pengurus.</p>
+            <button onClick={handleAddPosition} className="bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+              <Plus className="w-4 h-4" /> Tambah Posisi
+            </button>
           </div>
-        ))}
-        <div className="flex justify-end space-x-3 mt-4">
-          <button onClick={onSave} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">Simpan Perubahan</button>
-          <button onClick={onCancel} className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium">Batal</button>
-        </div>
-      </div>
-    ) : (
-      <div className="bg-slate-50 rounded-lg p-6 border border-slate-200">
-        <h3 className="font-bold text-slate-900 mb-4">Preview Susunan Pengurus</h3>
-        <div className="grid grid-cols-2 gap-4">
           {formData.struktur && formData.struktur.map((item: any) => (
-            <div key={item.id} className="p-4 bg-white rounded-lg border">
-              <p className="font-bold text-slate-900">{item.title}</p>
-              <p className="text-sm text-slate-600">{item.name}</p>
+            <div key={item.id} className="bg-slate-50 p-4 rounded-lg mb-3">
+              <div className="flex justify-between items-start mb-3 gap-4">
+                <div className="flex-1">
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Jabatan</label>
+                  <input type="text" value={item.title || ""} onChange={(e) => handleFieldChange(item.id, "title", e.target.value)} className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500" />
+                </div>
+                <div className="flex-1">
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Nama</label>
+                  <input type="text" value={item.name || ""} onChange={(e) => handleFieldChange(item.id, "name", e.target.value)} className="w-full px-3 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500" />
+                </div>
+              </div>
+
+              <label className="block text-sm font-medium text-slate-700 mb-2">Gambar / Ikon Posisi</label>
+              <div className="flex items-center gap-4 mb-3">
+                {item.photo ? (
+                  <div className="relative w-20 h-20 flex-shrink-0">
+                    <img src={item.photo} alt={`Gambar ${item.title}`} className="w-full h-full object-cover rounded-lg border border-slate-300" />
+                    <button type="button" onClick={() => removeImage(item.id)} className="absolute top-0.5 right-0.5 bg-red-500 text-white rounded-full p-0.5 hover:bg-red-600">
+                      <X className="w-3 h-3" />
+                    </button>
+                  </div>
+                ) : (
+                  <div className="w-20 h-20 flex-shrink-0 border-2 border-dashed border-slate-300 rounded-lg flex items-center justify-center text-slate-400">
+                    <Camera className="w-6 h-6" />
+                  </div>
+                )}
+                <input
+                  ref={(el) => fileInputRefs.current[item.id] = el}
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => handleImageUpload(item.id, e)}
+                  className="hidden"
+                />
+                <button
+                  type="button"
+                  onClick={() => fileInputRefs.current[item.id]?.click()}
+                  className="bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 rounded-lg text-sm font-medium"
+                >
+                  <Camera className="w-4 h-4 inline-block mr-1" /> Upload Gambar
+                </button>
+              </div>
+
+              <button onClick={() => handleRemovePosition(item.id)} className="text-red-500 hover:text-red-700 hover:underline text-xs flex items-center gap-1">
+                <Trash2 className="w-3 h-3" /> Hapus Posisi
+              </button>
             </div>
           ))}
+          <div className="flex justify-end space-x-3 mt-4">
+            <button onClick={onSave} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium">Simpan Perubahan</button>
+            <button onClick={onCancel} className="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg font-medium">Batal</button>
+          </div>
         </div>
-        <button onClick={onEdit} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium mt-4">Edit Struktur</button>
-      </div>
-    )}
-  </div>
-);
+      ) : (
+        <div className="bg-slate-50 rounded-lg p-6 border border-slate-200">
+          <h3 className="font-bold text-slate-900 mb-4">Preview Susunan Pengurus</h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {formData.struktur && formData.struktur.map((item: any) => (
+              <div key={item.id} className="flex flex-col items-center text-center">
+                {item.photo ? (
+                  <img src={item.photo} alt={item.title} className="w-20 h-20 rounded-full object-cover border-2 border-sky-200 mb-3" />
+                ) : (
+                  <div className="w-20 h-20 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center mb-3">
+                    <Camera className="w-8 h-8" />
+                  </div>
+                )}
+                <p className="font-bold text-slate-900 text-sm uppercase">{item.title || "-"}</p>
+                <p className="text-slate-600 text-sm mt-1">{item.name || "-"}</p>
+                <div className="w-16 h-0.5 bg-sky-500 mt-4"></div>
+              </div>
+            ))}
+          </div>
+          <button onClick={onEdit} className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium mt-4">Edit Struktur</button>
+        </div>
+      )}
+    </div>
+  );
+};
 
 interface StrategiSectionProps extends SectionProps {
   handleAddStrategi: () => void;
