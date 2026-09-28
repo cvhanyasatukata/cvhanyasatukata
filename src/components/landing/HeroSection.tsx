@@ -43,7 +43,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenDemo }) => {
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-indigo-200 dark:border-indigo-800/60 bg-indigo-50/70 dark:bg-indigo-950/40 text-xs sm:text-sm font-medium text-indigo-700 dark:text-indigo-300 shadow-sm animate-pulse">
             <Sparkles className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-            <span>Fitur Baru NexaAI v2.0 Telah Rilis</span>
+            <span>Fitur Baru CV Hanya Satu Kata v2.0 Telah Rilis</span>
             <span className="hidden sm:inline text-indigo-400">|</span>
             <span className="hidden sm:inline underline font-semibold cursor-pointer" onClick={onOpenDemo}>Pelajari Selengkapnya</span>
           </div>
