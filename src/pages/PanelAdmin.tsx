@@ -31,21 +31,18 @@ export default function PanelAdmin() {
         </div>
 
         {/* Quick Access Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-          <a
-            href="/admin/login"
-            className="group bg-slate-800/50 backdrop-blur border border-slate-700/50 rounded-2xl p-6 hover:bg-slate-800 hover:border-sky-500/50 transition-all duration-300"
-          >
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-xl bg-sky-600/20 flex items-center justify-center group-hover:bg-sky-600/30 transition-colors">
-                <ExternalLink className="w-6 h-6 text-sky-400" />
-              </div>
-              <div className="flex-1">
-                <h3 className="text-white font-semibold mb-1">Login Admin</h3>
-                <p className="text-sm text-slate-400">Masuk ke dashboard</p>
-              </div>
-            </div>
-          </a>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                  <div className="group bg-slate-800/50 backdrop-blur border border-slate-700/50 rounded-2xl p-6 opacity-60">
+                    <div className="flex items-center gap-4">
+                      <div className="w-14 h-14 rounded-xl bg-slate-700/50 flex items-center justify-center">
+                        <ExternalLink className="w-6 h-6 text-slate-500" />
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="text-slate-400 font-semibold mb-1">Login Admin</h3>
+                        <p className="text-sm text-slate-500">Akses terbatas</p>
+                      </div>
+                    </div>
+                  </div>
 
           <div className="bg-slate-800/50 backdrop-blur border border-slate-700/50 rounded-2xl p-6 opacity-60">
             <div className="flex items-center gap-4">

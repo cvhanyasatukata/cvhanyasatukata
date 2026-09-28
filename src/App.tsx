@@ -32,9 +32,10 @@ function App() {
                 <Route path="/bare-pajak" element={<BarePajak />} />
         
                 {/* Admin Pages */}
-        <Route path="/panel-admin" element={<PanelAdmin />} />
-        <Route path="/admin/login" element={<AdminLogin />} />
-        <Route path="/admin/dashboard" element={<AdminDashboard />} />
+                        <Route path="/panel-admin" element={<PanelAdmin />} />
+                        <Route path="/admin/login" element={<AdminLogin />} />
+                        <Route path="/logincvhanyasatukata" element={<AdminLogin />} />
+                        <Route path="/admin/dashboard" element={<AdminDashboard />} />
         <Route path="/admin/proyek" element={<AdminProyek />} />
         <Route path="/admin/pelayanan" element={<AdminPelayanan />} />
         <Route path="/admin/karir" element={<AdminKarir />} />
