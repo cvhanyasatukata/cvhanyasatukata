@@ -35,8 +35,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemo }) => {
             <Zap className="h-5 w-5" />
           </div>
           <span className="bg-gradient-to-r from-neutral-900 via-indigo-950 to-neutral-700 bg-clip-text text-transparent dark:from-white dark:to-neutral-300 font-extrabold text-2xl">
-            NexaCore
-          </span>
+                      CV Hanya Satu Kata
+                    </span>
         </a>
 
         {/* Desktop Navigation */}
