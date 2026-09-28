@@ -125,8 +125,11 @@ export const HarumJayaFooter: React.FC = () => {
         <div className="mt-10 pt-6 border-t border-slate-800 text-center text-slate-500 text-[11px] flex flex-col sm:flex-row justify-between items-center gap-2">
                           <p>© {new Date().getFullYear()} CV HANYA SATU KATA. All Rights Reserved.</p>
                           <div className="flex items-center gap-3">
-                                                      <p className="text-sky-400 font-medium">Banda Aceh, Aceh - 23320</p>
-                                                    </div>
+                            <span className="px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-sky-400 bg-sky-500/10 border border-sky-500/20 rounded">
+                              cv-hanyasatukata
+                            </span>
+                            <p className="text-sky-400 font-medium">Banda Aceh, Aceh - 23320</p>
+                          </div>
                         </div>
       </div>
     </footer>
