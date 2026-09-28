@@ -29,42 +29,30 @@ export const HskLogo: React.FC<HskLogoProps> = ({
       />
 
       {/* Brand Typography */}
-            <div className="flex flex-col">
-              <span
-                className={`font-sans font-black tracking-tight leading-none ${
-                  size === "sm"
-                    ? "text-base"
-                    : size === "lg"
-                    ? "text-2xl sm:text-3xl"
-                    : "text-xl sm:text-2xl"
-                } ${lightMode ? "text-white" : "text-[#111827]"}`}
-              >
-                CV HANYA SATU KATA
-              </span>
-              <span
-                className={`font-serif font-bold tracking-[0.18em] uppercase mt-0.5 ${
-                  size === "sm"
-                    ? "text-[9px]"
-                    : size === "lg"
-                    ? "text-xs sm:text-sm"
-                    : "text-[10px] sm:text-xs"
-                } ${lightMode ? "text-sky-400" : "text-[#0284c7]"}`}
-              >
-                CONTRACTOR &amp; LEVERANSIER
-              </span>
-              {/* Domain */}
-              <span
-                className={`font-mono font-medium tracking-wider mt-0.5 ${
-                  size === "sm"
-                    ? "text-[8px]"
-                    : size === "lg"
-                    ? "text-[10px] sm:text-xs"
-                    : "text-[9px] sm:text-[10px]"
-                } ${lightMode ? "text-slate-400" : "text-slate-400"}`}
-              >
-                cv-hanyasatukata
-              </span>
-            </div>
+      <div className="flex flex-col">
+        <span
+          className={`font-sans font-black tracking-tight leading-none ${
+            size === "sm"
+              ? "text-base"
+              : size === "lg"
+              ? "text-2xl sm:text-3xl"
+              : "text-xl sm:text-2xl"
+          } ${lightMode ? "text-white" : "text-[#111827]"}`}
+        >
+          CV HANYA SATU KATA
+        </span>
+        <span
+          className={`font-serif font-bold tracking-[0.18em] uppercase mt-0.5 ${
+            size === "sm"
+              ? "text-[9px]"
+              : size === "lg"
+              ? "text-xs sm:text-sm"
+              : "text-[10px] sm:text-xs"
+          } ${lightMode ? "text-sky-400" : "text-[#0284c7]"}`}
+        >
+          CONTRACTOR &amp; LEVERANSIER
+        </span>
+      </div>
     </div>
   );
 };

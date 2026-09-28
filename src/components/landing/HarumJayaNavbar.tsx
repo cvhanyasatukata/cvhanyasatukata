@@ -121,22 +121,17 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
       <div className="container mx-auto max-w-7xl px-4 flex items-center justify-between h-12">
 
         {/* Desktop Menu */}
-                <div className="hidden lg:flex items-center space-x-1 text-[13px] font-semibold tracking-wide">
-        
-                  <Link
-                    to="/"
-                    className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
-                      isActive("/") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
-                    }`}
-                  >
-                    <Home className="w-4 h-4 text-sky-400" />
-                    <span>HOME</span>
-                  </Link>
-        
-                  {/* Domain Badge */}
-                  <span className="px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-sky-400 bg-sky-500/10 border border-sky-500/20 rounded">
-                    cv-hanyasatukata
-                  </span>
+        <div className="hidden lg:flex items-center space-x-1 text-[13px] font-semibold tracking-wide">
+
+          <Link
+            to="/"
+            className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
+              isActive("/") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
+            }`}
+          >
+            <Home className="w-4 h-4 text-sky-400" />
+            <span>HOME</span>
+          </Link>
 
           {/* PERUSAHAAN - Dropdown */}
           <div className="relative" ref={perusahaanRef}>
@@ -236,20 +231,15 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
         </div>
 
         {/* Mobile menu hamburger toggle */}
-                <div className="lg:hidden flex items-center justify-between w-full">
-                  <div className="flex items-center gap-2">
-                    <span className="font-bold text-xs uppercase text-sky-400">MENU UTAMA</span>
-                    <span className="px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-sky-400 bg-sky-500/10 border border-sky-500/20 rounded">
-                      cv-hanyasatukata
-                    </span>
-                  </div>
-                  <button
-                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                    className="p-1.5 text-slate-300 hover:text-white"
-                  >
-                    {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-                  </button>
-                </div>
+        <div className="lg:hidden flex items-center justify-between w-full">
+          <span className="font-bold text-xs uppercase text-sky-400">MENU UTAMA</span>
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="p-1.5 text-slate-300 hover:text-white"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
 
       </div>
 
