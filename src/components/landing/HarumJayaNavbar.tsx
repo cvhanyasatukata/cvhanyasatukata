@@ -124,14 +124,14 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
         <div className="hidden lg:flex items-center space-x-1 text-[13px] font-semibold tracking-wide">
 
           <Link
-                      to="/"
-                      className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
-                        isActive("/") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
-                      }`}
-                    >
-                      <Home className="w-4 h-4 text-sky-400" />
-                      <span>CV HANYA SATU KATA</span>
-                    </Link>
+            to="/"
+            className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
+              isActive("/") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
+            }`}
+          >
+            <Home className="w-4 h-4 text-sky-400" />
+            <span>HOME</span>
+          </Link>
 
           {/* PERUSAHAAN - Dropdown */}
           <div className="relative" ref={perusahaanRef}>
