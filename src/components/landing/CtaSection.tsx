@@ -39,7 +39,7 @@ export const CtaSection: React.FC<CtaSectionProps> = ({ onOpenDemo }) => {
             </h2>
 
             <p className="text-indigo-100 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-              Gabung bersama ribuan pelaku usaha yang telah meningkatkan omzet dan produktivitas mereka hingga 3x lipat dengan NexaCore.
+              Gabung bersama ribuan pelaku usaha yang telah meningkatkan omzet dan produktivitas mereka hingga 3x lipat dengan CV Hanya Satu Kata.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
