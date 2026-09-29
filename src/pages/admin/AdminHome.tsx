@@ -37,9 +37,9 @@ const defaultAbout = {
 
 const defaultMaps = {
   embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3971.066665555555!2d95.3654!3d5.5678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNcKwMzQnMDAuMCJTIDk1wrAyMSczNC44IkU!5e0!3m2!1sen!2sid!4v1234567890",
-  mapsLink: "https://maps.google.com/?q=UNIDA+Syiah+Kuala+Banda+Aceh",
+  mapsLink: "https://maps.app.goo.gl/KrjugLTQ99t8xb6e7",
   locationName: "CV HANYA SATU KATA",
-  locationCity: "Banda Aceh, Aceh 23320",
+  locationCity: "Jalan Kampus UNIDA Nomor 16, Gampong Lamteumen Timur, Kecamatan Jaya Baru, Kota Banda Aceh, Aceh 23320",
 };
 
 const defaultHeader = {
