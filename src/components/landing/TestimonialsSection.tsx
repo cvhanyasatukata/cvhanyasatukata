@@ -11,7 +11,7 @@ export const TestimonialsSection: React.FC = () => {
       role: "Chief Operating Officer",
       company: "RetailCraft Indonesia",
       avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
-      content: "Sejak mengimplementasikan NexaCore, tim kami menghemat lebih dari 15 jam kerja setiap minggunya. Otomasinya luar biasa stabil dan dashboardnya sangat intuitif.",
+      content: "Sejak mengimplementasikan CV Hanya Satu Kata, tim kami menghemat lebih dari 15 jam kerja setiap minggunya. Otomasinya luar biasa stabil dan dashboardnya sangat intuitif.",
       rating: 5,
     },
     {

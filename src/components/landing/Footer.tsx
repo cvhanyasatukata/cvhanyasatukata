@@ -27,7 +27,7 @@ export const Footer: React.FC = () => {
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-md shadow-indigo-600/20">
                 <Zap className="h-4 w-4" />
               </div>
-              <span className="font-extrabold text-xl">NexaCore</span>
+              <span className="font-extrabold text-xl">CV Hanya Satu Kata</span>
             </a>
             <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
               Platform all-in-one cerdas untuk membantu pengelolaan operasional bisnis modern, analisis otomatis, dan peningkatan konversi penjualan.
@@ -88,7 +88,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-muted-foreground gap-4">
-          <p>© {new Date().getFullYear()} NexaCore Inc. Hak cipta dilindungi undang-undang.</p>
+          <p>© {new Date().getFullYear()} CV Hanya Satu Kata. Hak cipta dilindungi undang-undang.</p>
           <div className="flex items-center gap-4">
             <a href="#" className="hover:text-foreground">Twitter / X</a>
             <a href="#" className="hover:text-foreground">LinkedIn</a>
