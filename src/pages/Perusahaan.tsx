@@ -490,12 +490,7 @@ const Perusahaan: React.FC = () => {
           </div>
         </section>
         
-              {/* PENGHARGAAN removed, replaced with GoogleReviews */}
-              
-                    {/* GOOGLE REVIEWS SECTION */}
-                    <GoogleReviews mapsLink="https://maps.app.goo.gl/KrjugLTQ99t8xb6e7" />
-              
-                  </PageLayout>
+              </PageLayout>
   );
 };
 
