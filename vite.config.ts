@@ -5,7 +5,7 @@ import path from "path";
 
 export default defineConfig(() => ({
   server: {
-    host: "cvhanyasatukata.localhost",
+    host: "localhost",
     port: 5173,
   },
   plugins: [react()],
