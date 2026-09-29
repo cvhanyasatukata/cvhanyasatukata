@@ -8,7 +8,7 @@ export default defineConfig(() => ({
     host: "localhost",
     port: 80,
   },
-  plugins: [react()],
+  plugins: [react(), dyadComponentTagger()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
