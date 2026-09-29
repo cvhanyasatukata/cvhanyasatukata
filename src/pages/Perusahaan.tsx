@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
 import { GoogleReviews } from "@/components/landing/GoogleReviews";
-import { Eye, ShieldCheck, Lightbulb, ScrollText, Users, Star, MessageSquare, ThumbsUp, Send, Camera, X, Trophy, Target, Handshake, Award } from "lucide-react";
+import { Eye, ShieldCheck, Lightbulb, ScrollText, Users, Star, MessageSquare, ThumbsUp, Send, Camera, X, Trophy, Target, Handshake, Award, ExternalLink } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
 
 // Default SVG icons untuk setiap posisi
@@ -376,76 +376,33 @@ const Perusahaan: React.FC = () => {
                 </div>
               ) : null}
 
-              {/* FORM TAMBAH REVIEW BARU */}
-              <div className="bg-gradient-to-br from-slate-50 to-white border-2 border-sky-200 rounded-2xl p-6 sm:p-8 shadow-lg">
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center">
-                    <MessageSquare className="w-5 h-5" />
-                  </div>
-                  <h3 className="font-bold text-lg text-slate-900">Berikan Ulasan Anda</h3>
-                </div>
-                <p className="text-xs text-slate-500 mb-6">Pendapat Anda sangat berarti untuk peningkatan layanan kami</p>
-                <form onSubmit={handleReviewSubmit} className="space-y-4">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-2">Penilaian</label>
-                    <div className="flex items-center gap-1">
-                      {[1, 2, 3, 4, 5].map((star) => (
-                        <button key={star} type="button" onClick={() => setReviewForm({ ...reviewForm, rating: star })} className="transition-transform hover:scale-110">
-                          <Star className={`w-7 h-7 ${star <= reviewForm.rating ? "fill-yellow-400 text-yellow-400" : "text-slate-300"}`} />
-                        </button>
-                      ))}
-                      <span className="ml-2 text-xs font-bold text-sky-600">{reviewForm.rating}.0 / 5.0</span>
-                    </div>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-2">Nama Lengkap *</label>
-                    <input type="text" required value={reviewForm.name} onChange={(e) => setReviewForm({ ...reviewForm, name: e.target.value })} placeholder="Masukkan nama Anda" className="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-all" />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-2">Proyek / Layanan</label>
-                    <input type="text" value={reviewForm.project} onChange={(e) => setReviewForm({ ...reviewForm, project: e.target.value })} placeholder="Cth: Pembangunan Gedung, Pengadaan Material, dll" className="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-all" />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-2">Ulasan Anda *</label>
-                    <textarea required rows={4} value={reviewForm.review} onChange={(e) => setReviewForm({ ...reviewForm, review: e.target.value })} placeholder="Ceritakan pengalaman Anda bekerja dengan kami..." className="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 resize-none transition-all" />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-2">Lampirkan Foto <span className="text-slate-400 font-normal">(Maks. 5 foto)</span></label>
-                    <input ref={fileInputRef} type="file" accept="image/*" multiple onChange={handlePhotoChange} className="hidden" />
-                    {photoPreviews.length > 0 && (
-                      <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 mb-3">
-                        {photoPreviews.map((src, i) => (
-                          <div key={i} className="relative group aspect-square rounded-lg overflow-hidden border-2 border-sky-200 bg-slate-100">
-                            <img src={src} alt={`Preview ${i + 1}`} className="w-full h-full object-cover" />
-                            <button type="button" onClick={() => removePhoto(i)} className="absolute top-1 right-1 bg-red-500 hover:bg-red-600 text-white rounded-full p-1 opacity-90 group-hover:opacity-100 transition-opacity shadow-md">
-                              <X className="w-3 h-3" />
-                            </button>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                    {photoPreviews.length < 5 && (
-                      <button type="button" onClick={() => fileInputRef.current?.click()} className="w-full border-2 border-dashed border-sky-300 hover:border-sky-500 bg-sky-50/50 hover:bg-sky-50 rounded-lg p-4 flex flex-col items-center justify-center gap-2 transition-colors group">
-                        <div className="w-10 h-10 rounded-full bg-sky-100 group-hover:bg-sky-200 text-sky-600 flex items-center justify-center transition-colors">
-                          <Camera className="w-5 h-5" />
-                        </div>
-                        <div className="text-center">
-                          <p className="text-xs font-bold text-sky-700">Klik untuk upload foto</p>
-                          <p className="text-[10px] text-slate-500 mt-0.5">JPG, PNG (Maks. 5 foto)</p>
-                        </div>
-                      </button>
-                    )}
-                    {photoPreviews.length >= 5 && <p className="text-[11px] text-amber-600 font-medium mt-2 text-center">✓ Batas maksimal 5 foto tercapai</p>}
-                  </div>
-                  <button type="submit" className="w-full bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-700 hover:to-blue-800 text-white font-bold text-sm py-3 rounded-lg flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-lg">
-                    <Send className="w-4 h-4" /> Kirim Ulasan {photoPreviews.length > 0 && `(${photoPreviews.length} foto)`}
-                  </button>
-                  <div className="flex items-center justify-center gap-2 pt-2 text-xs text-slate-500">
-                    <ThumbsUp className="w-3 h-3" />
-                    <span>Ulasan dan foto akan langsung dipublikasikan</span>
-                  </div>
-                </form>
-              </div>
+              {/* LINK KE GOOGLE MAPS - GANTI FORM ULASAN LOKAL */}
+                            <a
+                              href="https://maps.app.goo.gl/KrjugLTQ99t8xb6e7"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="block bg-gradient-to-br from-slate-50 to-white border-2 border-sky-200 rounded-2xl p-6 sm:p-8 shadow-lg hover:shadow-xl hover:border-sky-500 transition-all group"
+                            >
+                              <div className="flex items-center gap-2 mb-2">
+                                <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center group-hover:bg-sky-700 transition-colors">
+                                  <MessageSquare className="w-5 h-5" />
+                                </div>
+                                <h3 className="font-bold text-lg text-slate-900 group-hover:text-sky-700 transition-colors">Berikan Nilai di Google Maps</h3>
+                              </div>
+                              <p className="text-xs text-slate-500 mb-6">Pendapat Anda sangat berarti untuk peningkatan layanan kami</p>
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-1">
+                                  {[1, 2, 3, 4, 5].map((star) => (
+                                    <Star key={star} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                                  ))}
+                                  <span className="ml-2 text-xs font-bold text-sky-600">5.0 / 5.0</span>
+                                </div>
+                                <span className="inline-flex items-center gap-2 bg-sky-600 group-hover:bg-sky-700 text-white font-bold px-6 py-3 rounded-lg transition-colors shadow-md group-hover:shadow-lg">
+                                  Buka Google Maps
+                                  <ExternalLink className="w-4 h-4" />
+                                </span>
+                              </div>
+                            </a>
             </div>
           </div>
         </section>
