@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
+import { GoogleReviews } from "@/components/landing/GoogleReviews";
 import { Eye, ShieldCheck, Lightbulb, ScrollText, Users, Star, MessageSquare, ThumbsUp, Send, Camera, X, Trophy, Target, Handshake, Award } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
 
@@ -532,9 +533,12 @@ const Perusahaan: React.FC = () => {
           </div>
         </section>
         
-              {/* PENGHARGAAN */}
-      {/* PENGHARGAAN removed */}
-    </PageLayout>
+              {/* PENGHARGAAN removed, replaced with GoogleReviews */}
+              
+                    {/* GOOGLE REVIEWS SECTION */}
+                    <GoogleReviews mapsLink="https://maps.app.goo.gl/KrjugLTQ99t8xb6e7" />
+              
+                  </PageLayout>
   );
 };
 
