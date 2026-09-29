@@ -8,6 +8,7 @@ import { HskSidebar } from "@/components/landing/HskSidebar";
 import { HarumJayaHero } from "@/components/landing/HarumJayaHero";
 import { HarumJayaAbout } from "@/components/landing/HarumJayaAbout";
 import { HarumJayaCareerNews } from "@/components/landing/HarumJayaCareerNews";
+import { GoogleReviews } from "@/components/landing/GoogleReviews";
 import { HarumJayaRegistrationModal } from "@/components/landing/HarumJayaRegistrationModal";
 import { HarumJayaFooter } from "@/components/landing/HarumJayaFooter";
 import { Toaster } from "@/components/ui/sonner";
@@ -95,6 +96,8 @@ const Index: React.FC = () => {
             </a>
           </div>
         </section>
+
+        <GoogleReviews mapsLink="https://maps.app.goo.gl/KrjugLTQ99t8xb6e7" />
       </main>
 
       <HarumJayaRegistrationModal 
