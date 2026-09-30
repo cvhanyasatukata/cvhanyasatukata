@@ -35,122 +35,205 @@ const AdminPerusahaan: React.FC = () => {
   }, [activeSection]);
 
   const resetFormData = () => {
-    switch (activeSection) {
-      case "profil":
-        setFormData({
-          judul: "Profil Perusahaan",
-          subtitle: "Mengenal lebih dekat sejarah, visi misi, struktur organisasi, dan pencapaian CV Hanya Satu Kata sebagai kontraktor dan leveransier terpercaya.",
-          konten: "CV HANYA SATU KATA didirikan dengan tekad sederhana namun besar: memberikan layanan terbaik tanpa kompromi di industri konstruksi, leveransier, dan pengembangan SDM konstruksi nasional.",
-        });
-        break;
-      case "visi-misi":
-        setFormData({
-          visi: "Menjadi penyedia jasa konstruksi dan pengadaan yang paling kredibel dengan reputasi komitmen, ketepatan, dan keandalan eksekusi tanpa kompromi.",
-          misi: "1. Konsistensi Janji Teknis - Menjaga keselarasan antara janji teknis, spesifikasi kerja, dan realizeasi hasil di lapangan secara konsisten.",
-        });
-        break;
-      case "nilai-inti": {
-        const baseData: Record<string, any> = {
-          nilaiInti: [
-            { id: 1, title: "Integritas Mutlak", desc: "Satu kata dengan perbuatan. Komitmen yang diberikan langsung ditunaikan tanpa alasan dan tanpa kompromi." },
-            { id: 2, title: "Mutu Tanpa Tawar", desc: "Standar kualitas tertinggi di setiap proses — dari perencanaan hingga serah terima proyek." },
-            { id: 3, title: "Tepat Waktu", desc: "Ketepatan waktu adalah kehormatan. Proyek selesai sesuai jadwal yang dijanjikan." },
-            { id: 4, title: "Kepercayaan", desc: "Membangun hubungan jangka panjang berbasis kepercayaan, transparansi, dan saling menghargai." },
-            { id: 5, title: "Inovasi Berkelanjutan", desc: "Terus belajar dan mengadopsi solusi terbaik untuk meningkatkan efisiensi dan hasil kerja." },
-            { id: 6, title: "Tim yang Solid", desc: "Setiap anggota tim saling mendukung, berbagi pengetahuan, dan bekerja dengan sepenuh hati." },
-          ],
-        };
-        if (typeof window !== "undefined") {
-          try {
-            const saved = localStorage.getItem("hsk_reviews");
-            if (saved) {
-              baseData.googleReviews = JSON.parse(saved);
-            } else {
+      switch (activeSection) {
+        case "profil": {
+          let savedProfil: any = null;
+          if (typeof window !== "undefined") {
+            try {
+              const saved = localStorage.getItem("hsk_perusahaan_profil");
+              if (saved) {
+                savedProfil = JSON.parse(saved);
+              }
+            } catch { /* ignore */ }
+          }
+          setFormData({
+            judul: savedProfil?.judul || "Profil Perusahaan",
+            subtitle: savedProfil?.subtitle || "Mengenal lebih dekat sejarah, visi misi, struktur organisasi, dan pencapaian CV Hanya Satu Kata sebagai kontraktor dan leveransier terpercaya.",
+            konten: savedProfil?.konten || "CV HANYA SATU KATA didirikan dengan tekad sederhana namun besar: memberikan layanan terbaik tanpa kompromi di industri konstruksi, leveransier, dan pengembangan SDM konstruksi nasional.",
+          });
+          break;
+        }
+        case "visi-misi": {
+          let savedVisiMisi: any = null;
+          if (typeof window !== "undefined") {
+            try {
+              const saved = localStorage.getItem("hsk_perusahaan_visi_misi");
+              if (saved) {
+                savedVisiMisi = JSON.parse(saved);
+              }
+            } catch { /* ignore */ }
+          }
+          setFormData({
+            visi: savedVisiMisi?.visi || "Menjadi penyedia jasa konstruksi dan pengadaan yang paling kredibel dengan reputasi komitmen, ketepatan, dan keandalan eksekusi tanpa kompromi.",
+            misi: savedVisiMisi?.misi || "1. Konsistensi Janji Teknis - Menjaga keselarasan antara janji teknis, spesifikasi kerja, dan realizeasi hasil di lapangan secara konsisten.\n2. Tepat Mutu, Volume & Waktu - Menyelesaikan setiap proyek secara tepat mutu, tepat volume, dan tepat waktu tanpa kompromi kualitas.\n3. Kultur Tim Disiplin - Mengembangkan kultur kerja tim yang disiplin, responsif, dan memegang teguh etika profesi di setiap aspek.",
+          });
+          break;
+        }
+        case "nilai-inti": {
+          const baseData: Record<string, any> = {
+            nilaiInti: [
+              { id: 1, title: "Integritas Mutlak", desc: "Satu kata dengan perbuatan. Komitmen yang diberikan langsung ditunaikan tanpa alasan dan tanpa kompromi." },
+              { id: 2, title: "Mutu Tanpa Tawar", desc: "Standar kualitas tertinggi di setiap proses — dari perencanaan hingga serah terima proyek." },
+              { id: 3, title: "Tepat Waktu", desc: "Ketepatan waktu adalah kehormatan. Proyek selesai sesuai jadwal yang dijanjikan." },
+              { id: 4, title: "Kepercayaan", desc: "Membangun hubungan jangka panjang berbasis kepercayaan, transparansi, dan saling menghargai." },
+              { id: 5, title: "Inovasi Berkelanjutan", desc: "Terus belajar dan mengadopsi solusi terbaik untuk meningkatkan efisiensi dan hasil kerja." },
+              { id: 6, title: "Tim yang Solid", desc: "Setiap anggota tim saling mendukung, berbagi pengetahuan, dan bekerja dengan sepenuh hati." },
+            ],
+          };
+          if (typeof window !== "undefined") {
+            try {
+              const saved = localStorage.getItem("hsk_reviews");
+              if (saved) {
+                baseData.googleReviews = JSON.parse(saved);
+              } else {
+                baseData.googleReviews = [];
+              }
+            } catch {
               baseData.googleReviews = [];
             }
-          } catch {
+          } else {
             baseData.googleReviews = [];
           }
-        } else {
-          baseData.googleReviews = [];
+          setFormData(baseData);
+          break;
         }
-        setFormData(baseData);
-        break;
+        case "struktur": {
+          let savedStruktur: any = null;
+          if (typeof window !== "undefined") {
+            try {
+              const saved = localStorage.getItem("hsk_struktur");
+              if (saved) {
+                savedStruktur = JSON.parse(saved);
+              }
+            } catch { /* ignore */ }
+          }
+          
+          // Handle format baik objek { title, subtitle, image, positions } maupun array lama
+          if (savedStruktur && typeof savedStruktur === "object" && !Array.isArray(savedStruktur)) {
+            setFormData({
+              strukturImage: savedStruktur.image || "",
+              strukturTitle: savedStruktur.title || "SUSUNAN PENGURUS",
+              strukturSubtitle: savedStruktur.subtitle || "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata",
+            });
+          } else if (Array.isArray(savedStruktur) && savedStruktur.length > 0) {
+            // Jika data lama array, kita tetap support
+            setFormData({
+              strukturImage: "",
+              strukturTitle: "SUSUNAN PENGURUS",
+              strukturSubtitle: "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata",
+            });
+          } else {
+            setFormData({
+              strukturImage: "",
+              strukturTitle: "SUSUNAN PENGURUS",
+              strukturSubtitle: "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata",
+            });
+          }
+          break;
+        }
+        case "strategi": {
+          let savedStrategi: any = null;
+          if (typeof window !== "undefined") {
+            try {
+              const saved = localStorage.getItem("hsk_perusahaan_strategi");
+              if (saved) {
+                savedStrategi = JSON.parse(saved);
+              }
+            } catch { /* ignore */ }
+          }
+          setFormData({
+            strategi: savedStrategi || [
+              { id: 1, title: "Kualitas Tanpa Kompromi", desc: "Setiap material, proses, dan hasil kerja melalui QC ketat berstandar nasional dan internasional." },
+              { id: 2, title: "Efisiensi Biaya Proyek", desc: "Pengelolaan RAB yang transparan dan optimasi sumber daya untuk memberikan harga kompetitif." },
+              { id: 3, title: "Pengembangan SDM Berkelanjutan", desc: "Investasi pelatihan dan sertifikasi berkelanjutan agar SDM selalu relevan dengan industri." },
+            ],
+          });
+          break;
+        }
+        default:
+          setFormData({});
       }
-      case "struktur": {
-        let savedStruktur: any = null;
-        if (typeof window !== "undefined") {
-          try {
-            const saved = localStorage.getItem("hsk_struktur");
-            if (saved) {
-              savedStruktur = JSON.parse(saved);
-            }
-          } catch { /* ignore */ }
-        }
-        
-        // Handle format baik objek { title, subtitle, image, positions } maupun array lama
-        if (savedStruktur && typeof savedStruktur === "object" && !Array.isArray(savedStruktur)) {
-          setFormData({
-            strukturImage: savedStruktur.image || "",
-            strukturTitle: savedStruktur.title || "SUSUNAN PENGURUS",
-            strukturSubtitle: savedStruktur.subtitle || "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata",
-          });
-        } else if (Array.isArray(savedStruktur) && savedStruktur.length > 0) {
-          // Jika data lama array, kita tetap support
-          setFormData({
-            strukturImage: "",
-            strukturTitle: "SUSUNAN PENGURUS",
-            strukturSubtitle: "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata",
-          });
-        } else {
-          setFormData({
-            strukturImage: "",
-            strukturTitle: "SUSUNAN PENGURUS",
-            strukturSubtitle: "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata",
-          });
-        }
-        break;
-      }
-      case "strategi":
-        setFormData({
-          strategi: [
-            { id: 1, title: "Kualitas Tanpa Kompromi", desc: "Setiap material, proses, dan hasil kerja melalui QC ketat berstandar nasional dan internasional." },
-            { id: 2, title: "Efisiensi Biaya Proyek", desc: "Pengelolaan RAB yang transparan dan optimasi sumber daya untuk memberikan harga kompetitif." },
-            { id: 3, title: "Pengembangan SDM Berkelanjutan", desc: "Investasi pelatihan dan sertifikasi berkelanjutan agar SDM selalu relevan dengan industri." },
-          ],
-        });
-        break;
-      default:
-        setFormData({});
-    }
-  };
+    };
 
   const handleSave = () => {
-    if (activeSection === "nilai-inti" && Array.isArray(formData.googleReviews)) {
-      try {
-        localStorage.setItem("hsk_reviews", JSON.stringify(formData.googleReviews));
-      } catch { /* ignore */ }
-    }
-    if (activeSection === "struktur") {
-      try {
-        const payload = {
-          image: formData.strukturImage || "",
-          title: formData.strukturTitle || "SUSUNAN PENGURUS",
-          subtitle: formData.strukturSubtitle || "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata",
-          updatedAt: new Date().toISOString(),
-        };
-        localStorage.setItem("hsk_struktur", JSON.stringify(payload));
-        window.dispatchEvent(new CustomEvent("hsk_struktur_updated", { detail: payload }));
-        // Trigger storage event manual untuk preview yang berada di window yang sama
-        window.dispatchEvent(new StorageEvent("storage", {
-          key: "hsk_struktur",
-          newValue: JSON.stringify(payload)
-        }));
-      } catch { /* ignore */ }
-    }
-    setIsEditing(false);
-    alert("Perubahan berhasil disimpan!");
-  };
+      if (activeSection === "nilai-inti" && Array.isArray(formData.googleReviews)) {
+        try {
+          localStorage.setItem("hsk_reviews", JSON.stringify(formData.googleReviews));
+        } catch { /* ignore */ }
+      }
+      if (activeSection === "struktur") {
+        try {
+          const payload = {
+            image: formData.strukturImage || "",
+            title: formData.strukturTitle || "SUSUNAN PENGURUS",
+            subtitle: formData.strukturSubtitle || "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata",
+            updatedAt: new Date().toISOString(),
+          };
+          localStorage.setItem("hsk_struktur", JSON.stringify(payload));
+          window.dispatchEvent(new CustomEvent("hsk_struktur_updated", { detail: payload }));
+          // Trigger storage event manual untuk preview yang berada di window yang sama
+          window.dispatchEvent(new StorageEvent("storage", {
+            key: "hsk_struktur",
+            newValue: JSON.stringify(payload)
+          }));
+        } catch { /* ignore */ }
+      }
+      if (activeSection === "profil") {
+        try {
+          const payload = {
+            judul: formData.judul || "",
+            subtitle: formData.subtitle || "",
+            konten: formData.konten || "",
+            updatedAt: new Date().toISOString(),
+          };
+          localStorage.setItem("hsk_perusahaan_profil", JSON.stringify(payload));
+          window.dispatchEvent(new CustomEvent("hsk_perusahaan_updated", { detail: payload }));
+          window.dispatchEvent(new StorageEvent("storage", {
+            key: "hsk_perusahaan_profil",
+            newValue: JSON.stringify(payload)
+          }));
+        } catch { /* ignore */ }
+      }
+      if (activeSection === "visi-misi") {
+        try {
+          const payload = {
+            visi: formData.visi || "",
+            misi: formData.misi || "",
+            updatedAt: new Date().toISOString(),
+          };
+          localStorage.setItem("hsk_perusahaan_visi_misi", JSON.stringify(payload));
+          window.dispatchEvent(new CustomEvent("hsk_perusahaan_updated", { detail: payload }));
+          window.dispatchEvent(new StorageEvent("storage", {
+            key: "hsk_perusahaan_visi_misi",
+            newValue: JSON.stringify(payload)
+          }));
+        } catch { /* ignore */ }
+      }
+      if (activeSection === "nilai-inti") {
+        try {
+          const payload = formData.nilaiInti || [];
+          localStorage.setItem("hsk_perusahaan_nilai_inti", JSON.stringify(payload));
+          window.dispatchEvent(new CustomEvent("hsk_perusahaan_updated", { detail: payload }));
+          window.dispatchEvent(new StorageEvent("storage", {
+            key: "hsk_perusahaan_nilai_inti",
+            newValue: JSON.stringify(payload)
+          }));
+        } catch { /* ignore */ }
+      }
+      if (activeSection === "strategi") {
+        try {
+          const payload = formData.strategi || [];
+          localStorage.setItem("hsk_perusahaan_strategi", JSON.stringify(payload));
+          window.dispatchEvent(new CustomEvent("hsk_perusahaan_updated", { detail: payload }));
+          window.dispatchEvent(new StorageEvent("storage", {
+            key: "hsk_perusahaan_strategi",
+            newValue: JSON.stringify(payload)
+          }));
+        } catch { /* ignore */ }
+      }
+      setIsEditing(false);
+      alert("Perubahan berhasil disimpan!");
+    };
 
   const handleAddStrategi = () => {
     setFormData((prev) => ({
@@ -499,12 +582,17 @@ const NilaiIntiSection: React.FC<NilaiIntiSectionProps> = ({
   };
 
   const handleSaveNilaiInti = () => {
-    setFormData((prev) => ({ ...prev, nilaiInti: editingNilaiInti }));
-    try {
-      localStorage.setItem("hsk_nilai_inti", JSON.stringify(editingNilaiInti));
-    } catch { /* ignore */ }
-    setIsEditingNilaiInti(false);
-  };
+      setFormData((prev) => ({ ...prev, nilaiInti: editingNilaiInti }));
+      try {
+        localStorage.setItem("hsk_perusahaan_nilai_inti", JSON.stringify(editingNilaiInti));
+        window.dispatchEvent(new CustomEvent("hsk_perusahaan_updated", { detail: editingNilaiInti }));
+        window.dispatchEvent(new StorageEvent("storage", {
+          key: "hsk_perusahaan_nilai_inti",
+          newValue: JSON.stringify(editingNilaiInti)
+        }));
+      } catch { /* ignore */ }
+      setIsEditingNilaiInti(false);
+    };
 
   const handleCancelNilaiInti = () => {
     setIsEditingNilaiInti(false);

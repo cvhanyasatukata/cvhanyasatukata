@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/landing/PageHeader";
 import { GoogleReviews } from "@/components/landing/GoogleReviews";
 import { Eye, ShieldCheck, Lightbulb, ScrollText, Users, Star, MessageSquare, ThumbsUp, Send, Camera, X, Trophy, Target, Handshake, Award, ExternalLink } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
+import { useProfilContent, useVisiMisiContent, useNilaiIntiContent, useStrategiContent } from "@/hooks/usePerusahaanContent";
 
 // Default SVG icons untuk setiap posisi
 const defaultIcons: Record<string, React.ReactNode> = {
@@ -56,6 +57,12 @@ const Perusahaan: React.FC = () => {
   const [strukturTitle, setStrukturTitle] = useState<string>("SUSUNAN PENGURUS");
   const [strukturSubtitle, setStrukturSubtitle] = useState<string>("Struktur Kepengurusan & Organisasi CV Hanya Satu Kata");
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Real-time synced content from admin panel
+  const profil = useProfilContent();
+  const visiMisi = useVisiMisiContent();
+  const nilaiInti = useNilaiIntiContent();
+  const strategi = useStrategiContent();
 
   // Load existing reviews from localStorage on mount
   useEffect(() => {
@@ -254,12 +261,46 @@ const Perusahaan: React.FC = () => {
           </div>
         </section>
 
-      {/* VISI MISI */}
+      {/* PROFIL PERUSAHAAN - DINAMIS DARI ADMIN */}
+      <section className="py-16 sm:py-20 bg-slate-50 border-y border-slate-200">
+          <div className="container mx-auto max-w-7xl px-4">
+            <div className="text-center max-w-3xl mx-auto mb-12">
+              <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
+                {profil.badge}
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">
+                {profil.heading}
+              </h2>
+              <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
+            </div>
+            <div className="max-w-4xl mx-auto">
+              <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-shadow">
+                <p className="text-slate-600 text-sm leading-relaxed mb-6">
+                  {profil.paragraph}
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {profil.features.map((point, i) => (
+                    <div key={i} className="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-800">
+                      <div className="w-1.5 h-1.5 rounded-full bg-sky-500 flex-shrink-0" />
+                      <span>{point}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      {/* VISI MISI - DINAMIS DARI ADMIN */}
       <section id="visi-misi" className="py-16 sm:py-20 bg-slate-50 border-y border-slate-200">
           <div className="container mx-auto max-w-7xl px-4">
             <div className="text-center max-w-3xl mx-auto mb-12">
-              <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">VISI & MISI</span>
-              <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">Fondasi yang Membawa Arah</h2>
+              <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
+                VISI & MISI
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">
+                {visiMisi.heading}
+              </h2>
               <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
             </div>
             <div className="max-w-4xl mx-auto mb-8">
@@ -267,24 +308,23 @@ const Perusahaan: React.FC = () => {
                 <div className="w-14 h-14 mx-auto rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-5">
                   <Eye className="w-7 h-7" />
                 </div>
-                <h3 className="font-sans font-bold text-lg text-slate-900 mb-3">Visi</h3>
+                <h3 className="font-sans font-bold text-lg text-slate-900 mb-3">
+                  Visi
+                </h3>
                 <p className="text-slate-600 text-sm leading-relaxed italic">
-                  "Menjadi penyedia jasa konstruksi dan pengadaan yang paling kredibel dengan reputasi komitmen, ketepatan, dan keandalan eksekusi tanpa kompromi."
+                  "{visiMisi.visi}"
                 </p>
               </div>
             </div>
             <div className="max-w-4xl mx-auto">
-              <h3 className="font-sans font-bold text-base text-slate-700 text-center mb-6 uppercase tracking-wider">Misi Kami</h3>
+              <h3 className="font-sans font-bold text-base text-slate-700 text-center mb-6 uppercase tracking-wider">
+                Misi Kami
+              </h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {[
-                  { num: "01", title: "Konsistensi Janji Teknis", desc: "Menjaga keselarasan antara janji teknis, spesifikasi kerja, dan realizeasi hasil di lapangan secara konsisten." },
-                  { num: "02", title: "Tepat Mutu, Volume & Waktu", desc: "Menyelesaikan setiap proyek secara tepat mutu, tepat volume, dan tepat waktu tanpa kompromi kualitas." },
-                  { num: "03", title: "Kultur Tim Disiplin", desc: "Mengembangkan kultur kerja tim yang disiplin, responsif, dan memegang teguh etika profesi di setiap aspek." },
-                ].map((m, i) => (
+                {visiMisi.misi.split('\n').filter(line => line.trim()).map((line, i) => (
                   <div key={i} className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-                    <div className="text-4xl font-black text-sky-600/20 mb-3">{m.num}</div>
-                    <h4 className="font-bold text-slate-900 mb-2 text-sm">{m.title}</h4>
-                    <p className="text-xs text-slate-600 leading-relaxed">{m.desc}</p>
+                    <div className="text-4xl font-black text-sky-600/20 mb-3">{i + 1}</div>
+                    <h4 className="font-bold text-slate-900 mb-2 text-sm">{line.trim()}</h4>
                   </div>
                 ))}
               </div>
@@ -292,7 +332,7 @@ const Perusahaan: React.FC = () => {
           </div>
         </section>
 
-      {/* NILAI INTI */}
+      {/* NILAI INTI - DINAMIS DARI ADMIN */}
       <section id="nilai-inti" className="py-16 sm:py-20 bg-white">
           <div className="container mx-auto max-w-7xl px-4">
             <div className="text-center max-w-3xl mx-auto mb-12">
@@ -304,17 +344,15 @@ const Perusahaan: React.FC = () => {
               <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-              {[
-                { icon: Award, title: "Integritas Mutlak", desc: "Satu kata dengan perbuatan. Komitmen yang diberikan langsung ditunaikan tanpa alasan dan tanpa kompromi.", color: "sky" },
-                { icon: ShieldCheck, title: "Mutu Tanpa Tawar", desc: "Standar kualitas tertinggi di setiap proses — dari perencanaan hingga serah terima proyek.", color: "blue" },
-                { icon: Target, title: "Tepat Waktu", desc: "Ketepatan waktu adalah kehormatan. Proyek selesai sesuai jadwal yang dijanjikan.", color: "sky" },
-                { icon: Handshake, title: "Kepercayaan", desc: "Membangun hubungan jangka panjang berbasis kepercayaan, transparansi, dan saling menghargai.", color: "blue" },
-                { icon: Lightbulb, title: "Inovasi Berkelanjutan", desc: "Terus belajar dan mengadopsi solusi terbaik untuk meningkatkan efisiensi dan hasil kerja.", color: "sky" },
-                { icon: Users, title: "Tim yang Solid", desc: "Setiap anggota tim saling mendukung, berbagi pengetahuan, dan bekerja dengan sepenuh hati.", color: "blue" },
-              ].map((nilai, i) => (
+              {nilaiInti.map((nilai, i) => (
                 <div key={i} className="group p-6 rounded-2xl bg-white border border-slate-200 hover:border-sky-500 hover:shadow-lg transition-all duration-300">
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 ${nilai.color === "sky" ? "bg-sky-50 text-sky-600 group-hover:bg-sky-600 group-hover:text-white" : "bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white"} transition-all duration-300`}>
-                    <nilai.icon className="w-6 h-6" />
+                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 ${i % 2 === 0 ? "bg-sky-50 text-sky-600 group-hover:bg-sky-600 group-hover:text-white" : "bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white"} transition-all duration-300`}>
+                    {i === 0 && <Award className="w-6 h-6" />}
+                    {i === 1 && <ShieldCheck className="w-6 h-6" />}
+                    {i === 2 && <Target className="w-6 h-6" />}
+                    {i === 3 && <Handshake className="w-6 h-6" />}
+                    {i === 4 && <Lightbulb className="w-6 h-6" />}
+                    {i === 5 && <Users className="w-6 h-6" />}
                   </div>
                   <h3 className="font-bold text-slate-900 mb-2">{nilai.title}</h3>
                   <p className="text-xs text-slate-600 leading-relaxed">{nilai.desc}</p>
@@ -466,7 +504,7 @@ const Perusahaan: React.FC = () => {
           </div>
         </section>
 
-      {/* STRATEGI BISNIS */}
+      {/* STRATEGI BISNIS - DINAMIS DARI ADMIN */}
       <section id="strategi" className="py-16 sm:py-20 bg-white">
           <div className="container mx-auto max-w-7xl px-4">
             <div className="text-center max-w-3xl mx-auto mb-12">
@@ -475,13 +513,9 @@ const Perusahaan: React.FC = () => {
               <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-              {[
-                { num: "01", title: "Kualitas Tanpa Kompromi", desc: "Setiap material, proses, dan hasil kerja melalui QC ketat berstandar nasional dan internasional." },
-                { num: "02", title: "Efisiensi Biaya Proyek", desc: "Pengelolaan RAB yang transparan dan optimasi sumber daya untuk memberikan harga kompetitif." },
-                { num: "03", title: "Pengembangan SDM Berkelanjutan", desc: "Investasi pelatihan dan sertifikasi berkelanjutan agar SDM selalu relevan dengan industri." },
-              ].map((s, i) => (
+              {strategi.map((s, i) => (
                 <div key={i} className="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-sky-500 transition-all">
-                  <div className="text-4xl font-black text-sky-600/20 mb-3">{s.num}</div>
+                  <div className="text-4xl font-black text-sky-600/20 mb-3">{i + 1}</div>
                   <h3 className="font-bold text-slate-900 mb-2">{s.title}</h3>
                   <p className="text-xs text-slate-600 leading-relaxed">{s.desc}</p>
                 </div>
