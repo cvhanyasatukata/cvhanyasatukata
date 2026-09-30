@@ -12,7 +12,6 @@ import { GoogleReviews } from "@/components/landing/GoogleReviews";
 import { HarumJayaRegistrationModal } from "@/components/landing/HarumJayaRegistrationModal";
 import { HarumJayaFooter } from "@/components/landing/HarumJayaFooter";
 import { Toaster } from "@/components/ui/sonner";
-import { MadeWithDyad } from "@/components/made-with-dyad";
 import { MapPin } from "lucide-react";
 import { useMapsContent } from "@/hooks/useHomeContent";
 
@@ -106,7 +105,6 @@ const Index: React.FC = () => {
       />
       <HarumJayaFooter />
       <Toaster />
-      <MadeWithDyad />
     </div>
   );
 };

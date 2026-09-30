@@ -7,7 +7,6 @@ import { HarumJayaNavbar } from "@/components/landing/HarumJayaNavbar";
 import { HskSidebar } from "@/components/landing/HskSidebar";
 import { HarumJayaFooter } from "@/components/landing/HarumJayaFooter";
 import { HarumJayaRegistrationModal } from "@/components/landing/HarumJayaRegistrationModal";
-import { MadeWithDyad } from "@/components/made-with-dyad";
 
 interface PageLayoutProps {
   children: ReactNode;
@@ -38,7 +37,6 @@ export const PageLayout: React.FC<PageLayoutProps> = ({ children }) => {
         onOpenChange={setRegisterModalOpen} 
       />
       <HarumJayaFooter />
-      <MadeWithDyad />
     </div>
   );
 };
