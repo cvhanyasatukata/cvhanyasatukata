@@ -1,5 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { AuthProvider, useAuth } from "@/components/auth/AuthContext";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import Perusahaan from "./pages/Perusahaan";
 import Proyek from "./pages/Proyek";
@@ -21,129 +20,37 @@ import AdminPerusahaan from "./pages/admin/AdminPerusahaan";
 import AdminHome from "./pages/admin/AdminHome";
 import AdminKontak from "./pages/admin/AdminKontak";
 
-// Protected route component for admin pages
-function AdminProtectedRoute({ children }: { children: React.ReactNode }) {
-  const { isAdmin, loading } = useAuth();
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-slate-900 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-4 border-sky-500 border-t-transparent"></div>
-      </div>
-    );
-  }
-
-  if (!isAdmin) {
-    return <Navigate to="/admin/login" replace />;
-  }
-
-  return <>{children}</>;
-}
-
-function AppRoutes() {
-  return (
-    <Routes>
-      {/* Public Pages */}
-      <Route path="/" element={<Index />} />
-      <Route path="/perusahaan" element={<Perusahaan />} />
-      <Route path="/proyek" element={<Proyek />} />
-      <Route path="/pelayanan" element={<Pelayanan />} />
-      <Route path="/karir" element={<Karir />} />
-      <Route path="/news" element={<News />} />
-      <Route path="/bare-pajak" element={<BarePajak />} />
-      <Route path="/kontak" element={<Kontak />} />
-
-      {/* Admin Login Pages (public) */}
-      <Route path="/panel-admin" element={<PanelAdmin />} />
-      <Route path="/admin/login" element={<AdminLogin />} />
-      <Route path="/loginadmincvhsk" element={<AdminLogin />} />
-
-      {/* Protected Admin Pages */}
-      <Route
-        path="/admin/dashboard"
-        element={
-          <AdminProtectedRoute>
-            <AdminDashboard />
-          </AdminProtectedRoute>
-        }
-      />
-      <Route
-        path="/admin/proyek"
-        element={
-          <AdminProtectedRoute>
-            <AdminProyek />
-          </AdminProtectedRoute>
-        }
-      />
-      <Route
-        path="/admin/pelayanan"
-        element={
-          <AdminProtectedRoute>
-            <AdminPelayanan />
-          </AdminProtectedRoute>
-        }
-      />
-      <Route
-        path="/admin/karir"
-        element={
-          <AdminProtectedRoute>
-            <AdminKarir />
-          </AdminProtectedRoute>
-        }
-      />
-      <Route
-        path="/admin/news"
-        element={
-          <AdminProtectedRoute>
-            <AdminNews />
-          </AdminProtectedRoute>
-        }
-      />
-      <Route
-        path="/admin/bare-pajak"
-        element={
-          <AdminProtectedRoute>
-            <AdminBarePajak />
-          </AdminProtectedRoute>
-        }
-      />
-      <Route
-        path="/admin/perusahaan"
-        element={
-          <AdminProtectedRoute>
-            <AdminPerusahaan />
-          </AdminProtectedRoute>
-        }
-      />
-      <Route
-        path="/admin/kontak"
-        element={
-          <AdminProtectedRoute>
-            <AdminKontak />
-          </AdminProtectedRoute>
-        }
-      />
-      <Route
-        path="/admin/home"
-        element={
-          <AdminProtectedRoute>
-            <AdminHome />
-          </AdminProtectedRoute>
-        }
-      />
-
-      {/* 404 */}
-      <Route path="*" element={<NotFound />} />
-    </Routes>
-  );
-}
-
 function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <AppRoutes />
-      </AuthProvider>
+      <Routes>
+        {/* Public Pages */}
+        <Route path="/" element={<Index />} />
+        <Route path="/perusahaan" element={<Perusahaan />} />
+        <Route path="/proyek" element={<Proyek />} />
+        <Route path="/pelayanan" element={<Pelayanan />} />
+        <Route path="/karir" element={<Karir />} />
+        <Route path="/news" element={<News />} />
+                <Route path="/bare-pajak" element={<BarePajak />} />
+                <Route path="/kontak" element={<Kontak />} />
+        
+                {/* Admin Pages */}
+                        <Route path="/panel-admin" element={<PanelAdmin />} />
+                        <Route path="/admin/login" element={<AdminLogin />} />
+                        <Route path="/loginadmincvhsk" element={<AdminLogin />} />
+                        <Route path="/admin/dashboard" element={<AdminDashboard />} />
+        <Route path="/admin/proyek" element={<AdminProyek />} />
+        <Route path="/admin/pelayanan" element={<AdminPelayanan />} />
+        <Route path="/admin/karir" element={<AdminKarir />} />
+        <Route path="/admin/news" element={<AdminNews />} />
+                <Route path="/admin/bare-pajak" element={<AdminBarePajak />} />
+                                <Route path="/admin/perusahaan" element={<AdminPerusahaan />} />
+                                <Route path="/admin/kontak" element={<AdminKontak />} />
+                        <Route path="/admin/home" element={<AdminHome />} />
+
+        {/* 404 */}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </BrowserRouter>
   );
 }

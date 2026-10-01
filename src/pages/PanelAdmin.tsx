@@ -3,25 +3,16 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Shield, Users, BarChart3, FileText, Settings, ExternalLink } from "lucide-react";
-import { useAuth } from "@/components/auth/AuthContext";
 
 export default function PanelAdmin() {
   const navigate = useNavigate();
-  const { isAdmin, loading } = useAuth();
 
   useEffect(() => {
-    if (!loading && isAdmin) {
+    const isLoggedIn = localStorage.getItem("adminLoggedIn");
+    if (isLoggedIn) {
       navigate("/admin/dashboard");
     }
-  }, [navigate, isAdmin, loading]);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-4">
-        <div className="animate-spin rounded-full h-12 w-12 border-4 border-sky-500 border-t-transparent"></div>
-      </div>
-    );
-  }
+  }, [navigate]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-4">
@@ -40,18 +31,18 @@ export default function PanelAdmin() {
         </div>
 
         {/* Quick Access Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-          <div className="group bg-slate-800/50 backdrop-blur border border-slate-700/50 rounded-2xl p-6 opacity-60">
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-xl bg-slate-700/50 flex items-center justify-center">
-                <ExternalLink className="w-6 h-6 text-slate-500" />
-              </div>
-              <div className="flex-1">
-                <h3 className="text-slate-400 font-semibold mb-1">Login Admin</h3>
-                <p className="text-sm text-slate-500">Akses terbatas</p>
-              </div>
-            </div>
-          </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                  <div className="group bg-slate-800/50 backdrop-blur border border-slate-700/50 rounded-2xl p-6 opacity-60">
+                    <div className="flex items-center gap-4">
+                      <div className="w-14 h-14 rounded-xl bg-slate-700/50 flex items-center justify-center">
+                        <ExternalLink className="w-6 h-6 text-slate-500" />
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="text-slate-400 font-semibold mb-1">Login Admin</h3>
+                        <p className="text-sm text-slate-500">Akses terbatas</p>
+                      </div>
+                    </div>
+                  </div>
 
           <div className="bg-slate-800/50 backdrop-blur border border-slate-700/50 rounded-2xl p-6 opacity-60">
             <div className="flex items-center gap-4">
@@ -97,7 +88,7 @@ export default function PanelAdmin() {
             <div>
               <h4 className="text-white font-medium mb-1">Akses Terbatas</h4>
               <p className="text-sm text-slate-400">
-                Hanya personal berwenang yang memiliki kredensial dapat mengakses panel admin.
+                Hanya персонал уполномочен yang memiliki kredensial dapat mengakses panel admin.
                 Hubungi administrator jika Anda mengalami kesulitan login.
               </p>
             </div>

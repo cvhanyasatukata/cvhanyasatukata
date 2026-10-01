@@ -1,15 +1,18 @@
 import React from "react";
-import { Home, LogOut, User } from "lucide-react";
+import { Home, LogOut } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { HskLogo } from "@/components/landing/HskLogo";
-import { useAuth } from "@/components/auth/AuthContext";
 
 export const AdminHeader: React.FC = () => {
   const navigate = useNavigate();
-  const { user, signOut, isAdmin } = useAuth();
 
-  const handleLogout = async () => {
-    await signOut();
+  const handleLogout = () => {
+    try {
+      localStorage.removeItem("adminLoggedIn");
+      localStorage.removeItem("adminUsername");
+    } catch (error) {
+      // localStorage not available
+    }
     navigate("/admin/login", { replace: true });
   };
 
@@ -36,14 +39,6 @@ export const AdminHeader: React.FC = () => {
             <Home className="w-3.5 h-3.5" />
             Lihat Website
           </a>
-          {user && (
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-slate-50 rounded-md border border-slate-200">
-              <User className="w-3.5 h-3.5 text-slate-500" />
-              <span className="text-xs font-medium text-slate-700 truncate max-w-[150px]">
-                {user.email}
-              </span>
-            </div>
-          )}
           <button
             onClick={handleLogout}
             className="flex items-center gap-1.5 text-xs font-medium text-red-600 hover:text-white hover:bg-red-600 px-3 py-1.5 rounded-md border border-red-200 hover:border-red-600 transition-colors"
