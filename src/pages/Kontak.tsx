@@ -87,10 +87,10 @@ const Kontak: React.FC = () => {
                   <MessageSquare className="w-4 h-4" />
                   Kirim Pesan WhatsApp
                 </Button>
-                <Button variant="outline" className="border-sky-600 text-sky-600 hover:bg-sky-50 flex items-center gap-2">
-                  <MapPin className="w-4 h-4" />
-                  Lihat di Google Maps
-                </Button>
+                <Button variant="outline" onClick={() => window.open("https://maps.app.goo.gl/KrjugLTQ99t8xb6e7", "_blank")} className="border-sky-600 text-sky-600 hover:bg-sky-50 flex items-center gap-2">
+                                  <MapPin className="w-4 h-4" />
+                                  Lihat di Google Maps
+                                </Button>
               </div>
             </div>
 
