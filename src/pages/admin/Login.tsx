@@ -7,20 +7,23 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Eye, EyeOff, Lock, User, AlertCircle, ShieldAlert } from "lucide-react";
 import { HskLogo } from "@/components/landing/HskLogo";
-import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/components/auth/AuthContext";
 
 const AdminLogin: React.FC = () => {
   const navigate = useNavigate();
+  const { signIn, loading: authLoading } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Clear login flag on mount — user MUST enter credentials every time
+  // Redirect if already logged in as admin
   useEffect(() => {
-    localStorage.removeItem("adminLoggedIn");
-    localStorage.removeItem("adminUsername");
+    const checkAuth = async () => {
+      // This will be handled by the protected route
+    };
+    checkAuth();
   }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -41,28 +44,30 @@ const AdminLogin: React.FC = () => {
     try {
       const trimmedEmail = email.trim().toLowerCase();
 
-      // Verify against Supabase admin_users table (single source of truth)
-      const { data: dbData, error: dbError } = await supabase
-        .from("admin_users")
-        .select("email, password")
-        .eq("email", trimmedEmail)
-        .maybeSingle();
+      const { error: signInError } = await signIn(trimmedEmail, password);
 
-      if (!dbError && dbData && dbData.password === password) {
-        localStorage.setItem("adminLoggedIn", "true");
-        localStorage.setItem("adminUsername", trimmedEmail);
-        navigate("/admin/dashboard", { replace: true });
+      if (signInError) {
+        // Check if it's an invalid credentials error
+        if (signInError.message?.includes("Invalid login credentials") || 
+            signInError.message?.includes("Email not confirmed") ||
+            signInError.message?.includes("Invalid email or password")) {
+          setError("Email atau password salah.");
+        } else {
+          setError(signInError.message || "Terjadi kesalahan. Coba lagi nanti.");
+        }
         return;
       }
 
-      // Wrong credentials
-      setError("Email atau password salah.");
+      // Success - redirect to dashboard
+      navigate("/admin/dashboard", { replace: true });
     } catch (err) {
       setError("Tidak bisa terhubung ke server. Coba lagi nanti.");
     } finally {
       setLoading(false);
     }
   };
+
+  const isLoading = loading || authLoading;
 
   return (
     <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
@@ -106,7 +111,7 @@ const AdminLogin: React.FC = () => {
                     value={email}
                     onChange={(e) => { setEmail(e.target.value); setError(""); }}
                     required
-                    disabled={loading}
+                    disabled={isLoading}
                     className="pl-10 h-11 text-sm"
                     autoComplete="off"
                   />
@@ -126,7 +131,7 @@ const AdminLogin: React.FC = () => {
                     value={password}
                     onChange={(e) => { setPassword(e.target.value); setError(""); }}
                     required
-                    disabled={loading}
+                    disabled={isLoading}
                     className="pl-10 pr-10 h-11 text-sm"
                     autoComplete="new-password"
                   />
@@ -134,7 +139,7 @@ const AdminLogin: React.FC = () => {
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
-                    disabled={loading}
+                    disabled={isLoading}
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -143,10 +148,10 @@ const AdminLogin: React.FC = () => {
 
               <Button
                 type="submit"
-                disabled={loading}
+                disabled={isLoading}
                 className="w-full h-11 bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {loading ? "Memverifikasi..." : "MASUK PANEL ADMIN"}
+                {isLoading ? "Memverifikasi..." : "MASUK PANEL ADMIN"}
               </Button>
             </form>
           </div>

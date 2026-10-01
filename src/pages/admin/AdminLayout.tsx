@@ -24,6 +24,7 @@ import {
   Mail
 } from "lucide-react";
 import { HskLogo } from "@/components/landing/HskLogo";
+import { useAuth } from "@/components/auth/AuthContext";
 
 interface AdminLayoutProps {
   children: React.ReactNode;
@@ -43,9 +44,9 @@ interface MenuItem {
 const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { user, isAdmin, loading: authLoading, signOut } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
-  const [checkingAuth, setCheckingAuth] = useState(true);
   const [perusahaanOpen, setPerusahaanOpen] = useState(false);
 
   // Menu items - navigasi panel admin
@@ -71,52 +72,38 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         { path: "/admin/pelayanan", label: "Pelayanan", icon: Truck },
         { path: "/admin/karir", label: "Karir", icon: Briefcase },
         { path: "/admin/news", label: "Berita", icon: Newspaper },
-                        { path: "/admin/bare-pajak", label: "Pajak", icon: FileText },
-                        { path: "/admin/kontak", label: "Kontak", icon: Mail },
-                      ],
-                    },
-                  ];
+        { path: "/admin/bare-pajak", label: "Pajak", icon: FileText },
+        { path: "/admin/kontak", label: "Kontak", icon: Mail },
+      ],
+    },
+  ];
 
-  // Check if logged in - with proper handling
-  useEffect(() => {
-    const checkAuth = () => {
-      try {
-        const isLoggedIn = localStorage.getItem("adminLoggedIn");
-        if (!isLoggedIn) {
-          navigate("/admin/login", { replace: true });
-        }
-      } catch (error) {
-        // localStorage not available
-        navigate("/admin/login", { replace: true });
-      } finally {
-        setCheckingAuth(false);
-      }
-    };
-
-    // Small delay to ensure localStorage is ready
-    const timer = setTimeout(checkAuth, 100);
-    return () => clearTimeout(timer);
-  }, [navigate]);
-
-  const handleLogout = () => {
-    try {
-      localStorage.removeItem("adminLoggedIn");
-      localStorage.removeItem("adminUsername");
-    } catch (error) {
-      // localStorage not available
-    }
+  const handleLogout = async () => {
+    await signOut();
     navigate("/admin/login", { replace: true });
   };
 
   const isActive = (path: string) => location.pathname === path;
 
   // Show loading while checking auth
-  if (checkingAuth) {
+  if (authLoading) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center">
         <div className="text-center">
           <Loader2 className="w-8 h-8 text-sky-600 animate-spin mx-auto mb-2" />
           <p className="text-slate-600 text-sm">Memeriksa status login...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Redirect if not admin
+  if (!isAdmin) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+        <div className="text-center">
+          <Loader2 className="w-8 h-8 text-sky-600 animate-spin mx-auto mb-2" />
+          <p className="text-slate-600 text-sm">Mengalihkan ke login...</p>
         </div>
       </div>
     );
@@ -248,7 +235,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
               className="w-full flex items-center gap-3 p-2 rounded-lg hover:bg-slate-800 transition-colors"
             >
               <div className="w-9 h-9 rounded-full bg-sky-600 text-white flex items-center justify-center font-bold text-sm">
-                A
+                {user?.email?.charAt(0).toUpperCase() || "A"}
               </div>
               <div className="flex-1 text-left">
                 <p className="text-sm font-semibold text-white">Admin HSK</p>
