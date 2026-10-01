@@ -5,6 +5,7 @@ import Proyek from "./pages/Proyek";
 import Pelayanan from "./pages/Pelayanan";
 import Karir from "./pages/Karir";
 import News from "./pages/News";
+import Kontak from "./pages/Kontak";
 import BarePajak from "./pages/BarePajak";
 import NotFound from "./pages/NotFound";
 import PanelAdmin from "./pages/PanelAdmin";
@@ -30,6 +31,7 @@ function App() {
         <Route path="/karir" element={<Karir />} />
         <Route path="/news" element={<News />} />
                 <Route path="/bare-pajak" element={<BarePajak />} />
+                <Route path="/kontak" element={<Kontak />} />
         
                 {/* Admin Pages */}
                         <Route path="/panel-admin" element={<PanelAdmin />} />

@@ -33,7 +33,8 @@ import {
   Package,
   Car,
   Target,
-  LineChart
+  LineChart,
+  Mail
 } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
 
@@ -166,19 +167,19 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
           </div>
 
           {/* PROYEK */}
-          <Link to="/proyek" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/proyek") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`}>
+          <Link to="/proyek" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/proyek") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`} >
             <span>PROYEK</span>
             <FolderKanban className="w-3.5 h-3.5 text-sky-400" />
           </Link>
 
           {/* PELAYANAN */}
-          <Link to="/pelayanan" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/pelayanan") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`}>
+          <Link to="/pelayanan" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/pelayanan") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`} >
             <span>PELAYANAN</span>
             <Truck className="w-3.5 h-3.5 text-sky-400" />
           </Link>
 
           {/* KARIR */}
-          <Link to="/karir" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/karir") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`}>
+          <Link to="/karir" className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${isActive("/karir") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"}`} >
             <span>KARIR</span>
             <Users className="w-3.5 h-3.5 text-sky-400" />
           </Link>
@@ -204,8 +205,17 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
                                           <span>PAJAK</span>
                                           <FileText className="w-3.5 h-3.5 text-sky-400" />
                                         </Link>
-          
-                  </div>
+                                        {/* KONTAK - Direct Link */}
+                                        <Link
+                                          to="/kontak"
+                                          className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
+                                            isActive("/kontak") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
+                                          }`}
+                                        >
+                                          <span>KONTAK</span>
+                                          <Mail className="w-3.5 h-3.5 text-sky-400" />
+                                        </Link>
+          </div>
 
         {/* Right Search Input */}
         <div className="flex items-center gap-1 ml-auto">
@@ -273,6 +283,7 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
           <Link to="/karir" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">KARIR</Link>
           <Link to="/news" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">NEWS</Link>
                     <Link to="/bare-pajak" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">PAJAK</Link>
+                    <Link to="/kontak" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">KONTAK</Link>
 
           <form onSubmit={handleSearch} className="relative pt-2 border-t border-slate-800 mt-2">
             <input
