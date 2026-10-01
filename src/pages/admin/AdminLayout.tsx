@@ -71,10 +71,11 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         { path: "/admin/pelayanan", label: "Pelayanan", icon: Truck },
         { path: "/admin/karir", label: "Karir", icon: Briefcase },
         { path: "/admin/news", label: "Berita", icon: Newspaper },
-                { path: "/admin/bare-pajak", label: "Pajak", icon: FileText },
-              ],
-            },
-          ];
+                        { path: "/admin/bare-pajak", label: "Pajak", icon: FileText },
+                        { path: "/admin/kontak", label: "Kontak", icon: Mail },
+                      ],
+                    },
+                  ];
 
   // Check if logged in - with proper handling
   useEffect(() => {

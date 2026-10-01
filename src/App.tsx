@@ -18,6 +18,7 @@ import AdminNews from "./pages/admin/AdminNews";
 import AdminBarePajak from "./pages/admin/AdminBarePajak";
 import AdminPerusahaan from "./pages/admin/AdminPerusahaan";
 import AdminHome from "./pages/admin/AdminHome";
+import AdminKontak from "./pages/admin/AdminKontak";
 
 function App() {
   return (
@@ -43,8 +44,9 @@ function App() {
         <Route path="/admin/karir" element={<AdminKarir />} />
         <Route path="/admin/news" element={<AdminNews />} />
                 <Route path="/admin/bare-pajak" element={<AdminBarePajak />} />
-                <Route path="/admin/perusahaan" element={<AdminPerusahaan />} />
-        <Route path="/admin/home" element={<AdminHome />} />
+                                <Route path="/admin/perusahaan" element={<AdminPerusahaan />} />
+                                <Route path="/admin/kontak" element={<AdminKontak />} />
+                        <Route path="/admin/home" element={<AdminHome />} />
 
         {/* 404 */}
         <Route path="*" element={<NotFound />} />
