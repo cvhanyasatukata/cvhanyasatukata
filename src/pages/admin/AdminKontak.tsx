@@ -75,6 +75,7 @@ const AdminKontak: React.FC = () => {
       localStorage.setItem("kontakInfo", JSON.stringify(formData));
       setContactInfo(formData);
       setEditing(false);
+      window.dispatchEvent(new CustomEvent("hsk_kontak_updated", { detail: formData }));
       showSuccess("Informasi kontak berhasil disimpan");
     } catch (error) {
       console.error("Error saving contact info:", error);

@@ -5,37 +5,31 @@ import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
 import { MapPin, Mail, Phone, Clock, MapPin as MapPinIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useKontakContent } from "@/hooks/useKontakContent";
 
 const Kontak: React.FC = () => {
+  const kontak = useKontakContent();
+
   const contactInfo = [
     {
       icon: MapPinIcon,
       title: "Alamat Kantor",
-      details: [
-        "Jalan Kampus UNIDA Nomor 16",
-        "Gampong Lamteumen Timur",
-        "Kecamatan Jaya Baru",
-        "Kota Banda Aceh, Aceh 23320"
-      ]
+      details: kontak.alamat
     },
     {
       icon: Mail,
       title: "Email",
-      details: ["hanyasatukata@gmail.com"]
+      details: kontak.email
     },
     {
       icon: Phone,
       title: "Telepon / WhatsApp",
-      details: ["+62 812-3456-7890", "+62 813-9876-5432"]
+      details: kontak.telepon
     },
     {
       icon: Clock,
       title: "Jam Operasional",
-      details: [
-        "Senin - Jumat: 08.00 - 17.00 WIB",
-        "Sabtu: 08.00 - 13.00 WIB",
-        "Minggu & Hari Libur: Tutup"
-      ]
+      details: kontak.jamOperasional
     }
   ];
 
@@ -70,7 +64,7 @@ const Kontak: React.FC = () => {
                         <h3 className="font-sans font-bold text-base text-slate-900 mb-2">{item.title}</h3>
                         <div className="space-y-1">
                           {item.details.map((detail, i) => (
-                            <p key={i} className="text-sm text-slate-600">{detail}</p>
+                            <p key={i} className="text-sm text-slate-600">• {detail}</p>
                           ))}
                         </div>
                       </div>
