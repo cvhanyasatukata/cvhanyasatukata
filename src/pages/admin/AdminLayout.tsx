@@ -20,7 +20,8 @@ import {
   Target,
   Award,
   Network,
-  LineChart
+  LineChart,
+  Mail
 } from "lucide-react";
 import { HskLogo } from "@/components/landing/HskLogo";
 
