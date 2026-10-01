@@ -263,45 +263,56 @@ const Perusahaan: React.FC = () => {
 
 
       {/* VISI MISI - DINAMIS DARI ADMIN */}
-      <section id="visi-misi" className="py-16 sm:py-20 bg-slate-50 border-y border-slate-200">
-          <div className="container mx-auto max-w-7xl px-4">
-            <div className="text-center max-w-3xl mx-auto mb-12">
-              <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
-                VISI & MISI
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">
-                {visiMisi.heading}
-              </h2>
-              <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
-            </div>
-            <div className="max-w-4xl mx-auto mb-8">
-              <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-shadow text-center">
-                <div className="w-14 h-14 mx-auto rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-5">
-                  <Eye className="w-7 h-7" />
-                </div>
-                <h3 className="font-sans font-bold text-lg text-slate-900 mb-3">
-                  Visi
-                </h3>
-                <p className="text-slate-600 text-sm leading-relaxed italic">
-                  "{visiMisi.visi}"
-                </p>
-              </div>
-            </div>
-            <div className="max-w-4xl mx-auto">
-              <h3 className="font-sans font-bold text-base text-slate-700 text-center mb-6 uppercase tracking-wider">
-                Misi Kami
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {visiMisi.misi.split('\n').filter(line => line.trim()).map((line, i) => (
-                  <div key={i} className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-                    <div className="text-4xl font-black text-sky-600/20 mb-3">{i + 1}</div>
-                    <h4 className="font-bold text-slate-900 mb-2 text-sm">{line.trim()}</h4>
+            <section id="visi-misi" className="py-16 sm:py-20 bg-slate-50 border-y border-slate-200">
+                <div className="container mx-auto max-w-7xl px-4">
+                  <div className="text-center max-w-3xl mx-auto mb-12">
+                    <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
+                      VISI & MISI
+                    </span>
+                    <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">
+                      {visiMisi.heading}
+                    </h2>
+                    <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
                   </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+      
+                  <div className="max-w-4xl mx-auto">
+                    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                      <div className="bg-sky-50 px-8 py-5 border-b border-sky-100 flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center">
+                          <Eye className="w-5 h-5" />
+                        </div>
+                        <h3 className="font-sans font-bold text-lg text-slate-900">Visi</h3>
+                      </div>
+                      <div className="p-8">
+                        <p className="text-slate-700 leading-relaxed text-base italic">
+                          "{visiMisi.visi}"
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+      
+                  <div className="max-w-4xl mx-auto mt-8">
+                    <div className="bg-sky-50 px-8 py-5 border-b border-sky-100 flex items-center gap-3 rounded-t-2xl">
+                      <div className="w-10 h-10 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center">
+                        <Trophy className="w-5 h-5" />
+                      </div>
+                      <h3 className="font-sans font-bold text-lg text-slate-900">Misi</h3>
+                    </div>
+                    <div className="bg-white rounded-b-2xl border-x border-slate-200 p-8">
+                      <ul className="space-y-4">
+                        {visiMisi.misi.split('\n').filter(line => line.trim()).map((line, i) => (
+                          <li key={i} className="flex items-start gap-3 text-slate-700">
+                            <span className="flex-shrink-0 w-6 h-6 rounded-full bg-sky-100 text-sky-600 text-xs font-bold flex items-center justify-center mt-0.5">
+                              {i + 1}
+                            </span>
+                            <span className="text-base leading-relaxed pt-0.5">{line.trim()}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </section>
 
       {/* NILAI INTI - DINAMIS DARI ADMIN */}
       <section id="nilai-inti" className="py-16 sm:py-20 bg-white">
