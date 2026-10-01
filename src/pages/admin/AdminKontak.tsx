@@ -76,6 +76,9 @@ const AdminKontak: React.FC = () => {
       setContactInfo(formData);
       setEditing(false);
       showSuccess("Informasi kontak berhasil disimpan");
+      
+      // Dispatch event for real-time sync across tabs
+      window.dispatchEvent(new Event("hsk_kontak_updated"));
     } catch (error) {
       console.error("Error saving contact info:", error);
       showError("Gagal menyimpan informasi kontak");

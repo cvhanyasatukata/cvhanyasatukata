@@ -3,41 +3,20 @@
 import React from "react";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
-import { MapPin, Mail, Phone, Clock, MapPin as MapPinIcon } from "lucide-react";
+import { MapPin, Mail, Phone, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useKontakContent } from "@/hooks/useKontakContent";
 
 const Kontak: React.FC = () => {
-  const contactInfo = [
-    {
-      icon: MapPinIcon,
-      title: "Alamat Kantor",
-      details: [
-        "Jalan Kampus UNIDA Nomor 16",
-        "Gampong Lamteumen Timur",
-        "Kecamatan Jaya Baru",
-        "Kota Banda Aceh, Aceh 23320"
-      ]
-    },
-    {
-      icon: Mail,
-      title: "Email",
-      details: ["hanyasatukata@gmail.com"]
-    },
-    {
-      icon: Phone,
-      title: "Telepon / WhatsApp",
-      details: ["+62 812-3456-7890", "+62 813-9876-5432"]
-    },
-    {
-      icon: Clock,
-      title: "Jam Operasional",
-      details: [
-        "Senin - Jumat: 08.00 - 17.00 WIB",
-        "Sabtu: 08.00 - 13.00 WIB",
-        "Minggu & Hari Libur: Tutup"
-      ]
-    }
-  ];
+  const { contactInfo } = useKontakContent();
+
+  // Map icon names to actual icon components
+  const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+    "Alamat Kantor": MapPin,
+    "Email": Mail,
+    "Telepon / WhatsApp": Phone,
+    "Jam Operasional": Clock,
+  };
 
   return (
     <PageLayout>
@@ -60,7 +39,7 @@ const Kontak: React.FC = () => {
 
               <div className="space-y-5">
                 {contactInfo.map((item, index) => {
-                  const Icon = item.icon;
+                  const Icon = iconMap[item.title] || item.icon;
                   return (
                     <div key={index} className="flex gap-4 p-5 bg-slate-50 rounded-xl border border-slate-200 hover:border-sky-300 hover:shadow-md transition-all">
                       <div className="w-12 h-12 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center flex-shrink-0">
