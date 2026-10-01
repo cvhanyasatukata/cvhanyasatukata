@@ -91,27 +91,6 @@ const Kontak: React.FC = () => {
         </div>
       </section>
 
-      {/* Map Section */}
-      <section className="py-16 bg-slate-50 border-t border-slate-200">
-        <div className="container mx-auto max-w-7xl px-4">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <h2 className="text-2xl sm:text-3xl font-sans font-bold text-slate-900">Lokasi Kami</h2>
-            <p className="text-slate-600 mt-2">Kunjungi kantor kami langsung untuk konsultasi lebih lanjut</p>
-          </div>
-          <div className="aspect-video w-full rounded-xl overflow-hidden border border-slate-200 shadow-lg bg-slate-200">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.123456789!2d95.321234!3d5.54321!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3028f123456789%3A0xabcdef123456789!2sJalan%20Kampus%20UNIDA%20No.16%2C%20Banda%20Aceh!5e0!3m2!1sid!2sid!4v1234567890"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen=""
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Lokasi CV Hanya Satu Kata"
-            />
-          </div>
-        </div>
-      </section>
     </PageLayout>
   );
 };
