@@ -3,10 +3,8 @@
 import React from "react";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
-import { MapPin, Mail, Phone, Clock, Send, MessageSquare, MapPin as MapPinIcon } from "lucide-react";
+import { MapPin, Mail, Phone, Clock, MapPin as MapPinIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 
 const Kontak: React.FC = () => {
   const contactInfo = [
@@ -51,11 +49,11 @@ const Kontak: React.FC = () => {
 
       <section className="py-16 sm:py-20 bg-white">
         <div className="container mx-auto max-w-7xl px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <div className="max-w-2xl mx-auto">
             {/* Contact Info */}
             <div className="space-y-6">
-              <h2 className="text-2xl font-sans font-bold text-slate-900">Informasi Kontak</h2>
-              <p className="text-slate-600 leading-relaxed">
+              <h2 className="text-2xl font-sans font-bold text-slate-900 text-center">Informasi Kontak</h2>
+              <p className="text-slate-600 leading-relaxed text-center">
                 CV Hanya Satu Kata berkomitmen untuk memberikan layanan terbaik. 
                 Jangan ragu untuk menghubungi kami melalui saluran apa pun di bawah ini.
               </p>
@@ -81,82 +79,13 @@ const Kontak: React.FC = () => {
                 })}
               </div>
 
-              {/* Social/Action Buttons */}
-              <div className="pt-4 border-t border-slate-200 flex flex-wrap gap-3">
-                <Button className="bg-sky-600 hover:bg-sky-700 text-white flex items-center gap-2">
-                  <MessageSquare className="w-4 h-4" />
-                  Kirim Pesan WhatsApp
-                </Button>
+              {/* Action Buttons */}
+              <div className="pt-4 border-t border-slate-200 flex flex-wrap gap-3 justify-center">
                 <Button variant="outline" onClick={() => window.open("https://maps.app.goo.gl/KrjugLTQ99t8xb6e7", "_blank")} className="border-sky-600 text-sky-600 hover:bg-sky-50 flex items-center gap-2">
-                                  <MapPin className="w-4 h-4" />
-                                  Lihat di Google Maps
-                                </Button>
-              </div>
-            </div>
-
-            {/* Contact Form */}
-            <div className="bg-slate-900 rounded-2xl p-6 sm:p-8 text-white">
-              <h2 className="text-xl sm:text-2xl font-sans font-bold mb-6">Kirim Pesan ke Kami</h2>
-              <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="nama" className="block text-xs font-semibold text-slate-300 mb-1.5 uppercase tracking-wide">Nama Lengkap</label>
-                    <Input
-                      id="nama"
-                      type="text"
-                      placeholder="Masukkan nama Anda"
-                      className="bg-slate-800 border-slate-700 text-white placeholder-slate-500 focus:border-sky-500 focus:ring-sky-500"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="email" className="block text-xs font-semibold text-slate-300 mb-1.5 uppercase tracking-wide">Email</label>
-                    <Input
-                      id="email"
-                      type="email"
-                      placeholder="email@contoh.com"
-                      className="bg-slate-800 border-slate-700 text-white placeholder-slate-500 focus:border-sky-500 focus:ring-sky-500"
-                    />
-                  </div>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="telepon" className="block text-xs font-semibold text-slate-300 mb-1.5 uppercase tracking-wide">Nomor Telepon</label>
-                    <Input
-                      id="telepon"
-                      type="tel"
-                      placeholder="08xx-xxxx-xxxx"
-                      className="bg-slate-800 border-slate-700 text-white placeholder-slate-500 focus:border-sky-500 focus:ring-sky-500"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="subjek" className="block text-xs font-semibold text-slate-300 mb-1.5 uppercase tracking-wide">Subjek</label>
-                    <select
-                      id="subjek"
-                      className="w-full bg-slate-800 border-slate-700 text-white placeholder-slate-500 focus:border-sky-500 focus:ring-sky-500 rounded-lg px-4 py-2.5 text-sm"
-                    >
-                      <option value="">Pilih subjek</option>
-                      <option value="konsultasi">Konsultasi Proyek</option>
-                      <option value="penawaran">Permintaan Penawaran</option>
-                      <option value="kerjasama">Kerja Sama / Partnership</option>
-                      <option value="karir">Lamaran Kerja</option>
-                      <option value="lainnya">Lainnya</option>
-                    </select>
-                  </div>
-                </div>
-                <div>
-                  <label htmlFor="pesan" className="block text-xs font-semibold text-slate-300 mb-1.5 uppercase tracking-wide">Pesan</label>
-                  <Textarea
-                    id="pesan"
-                    placeholder="Tulis pesan Anda di sini..."
-                    rows={5}
-                    className="bg-slate-800 border-slate-700 text-white placeholder-slate-500 focus:border-sky-500 focus:ring-sky-500"
-                  />
-                </div>
-                <Button type="submit" className="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 flex items-center justify-center gap-2">
-                  <Send className="w-4 h-4" />
-                  Kirim Pesan
+                  <MapPin className="w-4 h-4" />
+                  Lihat di Google Maps
                 </Button>
-              </form>
+              </div>
             </div>
           </div>
         </div>
