@@ -48,12 +48,14 @@ const defaultIcons: Record<string, React.ReactNode> = {
   ),
 };
 
+const DEFAULT_STRUKTUR_IMAGE = "https://images.unsplash.com/photo-1552664730-d307ca824d35?w=1200&h=800&fit=crop";
+
 const Perusahaan: React.FC = () => {
   const [reviewForm, setReviewForm] = useState({ name: "", project: "", review: "", rating: 5 });
   const [photos, setPhotos] = useState<File[]>([]);
   const [photoPreviews, setPhotoPreviews] = useState<string[]>([]);
   const [reviews, setReviews] = useState<{ id: string; name: string; project: string; review: string; rating: number; photos: string[] }[]>([]);
-  const [strukturImage, setStrukturImage] = useState<string>("");
+  const [strukturImage, setStrukturImage] = useState<string>(DEFAULT_STRUKTUR_IMAGE);
   const [strukturTitle, setStrukturTitle] = useState<string>("SUSUNAN PENGURUS");
   const [strukturSubtitle, setStrukturSubtitle] = useState<string>("Struktur Kepengurusan & Organisasi CV Hanya Satu Kata");
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -86,21 +88,27 @@ const Perusahaan: React.FC = () => {
   }, [reviews]);
 
   // Load struktur image data from localStorage on mount
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      try {
-        const saved = localStorage.getItem("hsk_struktur");
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (typeof parsed === "object" && !Array.isArray(parsed)) {
-            setStrukturImage(parsed.image || "");
-            setStrukturTitle(parsed.title || "SUSUNAN PENGURUS");
-            setStrukturSubtitle(parsed.subtitle || "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata");
+    useEffect(() => {
+      if (typeof window !== "undefined") {
+        try {
+          const saved = localStorage.getItem("hsk_struktur");
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (typeof parsed === "object" && !Array.isArray(parsed)) {
+              setStrukturImage(parsed.image || DEFAULT_STRUKTUR_IMAGE);
+              setStrukturTitle(parsed.title || "SUSUNAN PENGURUS");
+              setStrukturSubtitle(parsed.subtitle || "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata");
+            } else {
+              setStrukturImage(DEFAULT_STRUKTUR_IMAGE);
+            }
+          } else {
+            setStrukturImage(DEFAULT_STRUKTUR_IMAGE);
           }
+        } catch {
+          setStrukturImage(DEFAULT_STRUKTUR_IMAGE);
         }
-      } catch {}
-    }
-  }, []);
+      }
+    }, []);
 
   // Listen for changes from admin panel (cross-tab sync)
   useEffect(() => {
@@ -110,12 +118,18 @@ const Perusahaan: React.FC = () => {
         if (saved) {
           const parsed = JSON.parse(saved);
           if (typeof parsed === "object" && !Array.isArray(parsed)) {
-            setStrukturImage(parsed.image || "");
+            setStrukturImage(parsed.image || DEFAULT_STRUKTUR_IMAGE);
             setStrukturTitle(parsed.title || "SUSUNAN PENGURUS");
             setStrukturSubtitle(parsed.subtitle || "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata");
+          } else {
+            setStrukturImage(DEFAULT_STRUKTUR_IMAGE);
           }
+        } else {
+          setStrukturImage(DEFAULT_STRUKTUR_IMAGE);
         }
-      } catch {}
+      } catch {
+        setStrukturImage(DEFAULT_STRUKTUR_IMAGE);
+      }
     };
 
     const handleStorageChange = (e: StorageEvent) => {
@@ -125,15 +139,15 @@ const Perusahaan: React.FC = () => {
     };
 
     const handleCustomUpdate = (e: Event) => {
-      const customEvent = e as CustomEvent<any>;
-      if (customEvent.detail && typeof customEvent.detail === "object" && !Array.isArray(customEvent.detail)) {
-        setStrukturImage(customEvent.detail.image || "");
-        setStrukturTitle(customEvent.detail.title || "SUSUNAN PENGURUS");
-        setStrukturSubtitle(customEvent.detail.subtitle || "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata");
-      } else {
-        loadStrukturData();
-      }
-    };
+          const customEvent = e as CustomEvent<any>;
+          if (customEvent.detail && typeof customEvent.detail === "object" && !Array.isArray(customEvent.detail)) {
+            setStrukturImage(customEvent.detail.image || DEFAULT_STRUKTUR_IMAGE);
+            setStrukturTitle(customEvent.detail.title || "SUSUNAN PENGURUS");
+            setStrukturSubtitle(customEvent.detail.subtitle || "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata");
+          } else {
+            loadStrukturData();
+          }
+        };
 
     const handleVisibilityChange = () => {
       if (document.visibilityState === "visible") {
