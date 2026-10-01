@@ -137,9 +137,9 @@ const Karir: React.FC = () => {
           <div className="mt-14 bg-slate-900 rounded-2xl p-6 sm:p-10 text-center max-w-3xl mx-auto text-white shadow-xl border border-slate-700">
             <h3 className="text-xl sm:text-2xl font-sans font-black">Belum Ada Posisi yang Cocok?</h3>
             <p className="text-slate-300 text-sm mt-2">Kirimkan CV dan surat lamaran Anda. Tim HR kami akan mempertimbangkannya untuk posisi yang relevan di masa depan.</p>
-            <Button onClick={() => setShowMessage(true)} className="mt-5 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs uppercase px-6 h-11">
-              Kirim Lamaran Umum
-            </Button>
+                        <Button onClick={() => window.location.href = "https://forms.gle/py5gvLHEsoZGLM2w5"} className="mt-5 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs uppercase px-6 h-11">
+                          Kirim Lamaran Umum
+                        </Button>
           </div>
         </div>
       </section>

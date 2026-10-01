@@ -190,8 +190,8 @@ const Perusahaan: React.FC = () => {
     <PageLayout>
       <section id="profil">
         <PageHeader
-          title="Profil Perusahaan"
-          subtitle="Mengenal lebih dekat sejarah, visi misi, struktur organisasi, dan pencapaian CV Hanya Satu Kata sebagai kontraktor dan leveransier terpercaya."
+          title={profil.judul || "Profil Perusahaan"}
+          subtitle={profil.subtitle || "Mengenal lebih dekat sejarah, visi misi, struktur organisasi, dan pencapaian CV Hanya Satu Kata sebagai kontraktor dan leveransier terpercaya."}
           breadcrumb="PERUSAHAAN"
         />
       </section>
@@ -206,7 +206,7 @@ const Perusahaan: React.FC = () => {
                   Membangun Legacy Kualitas & Kepercayaan Sejak Awal Berdiri
                 </h2>
                 <p className="text-slate-600 text-sm leading-relaxed mt-4">
-                  <strong>CV HANYA SATU KATA</strong> didirikan dengan tekad sederhana namun besar: memberikan layanan terbaik tanpa kompromi di industri konstruksi, leveransier, dan pengembangan SDM konstruksi nasional. Bermula dari tim kecil yang berdedikasi tinggi di Banda Aceh, kini kami telah melayani berbagai proyek infrastruktur strategis di wilayah Indonesia.
+                  {profil.konten || "CV HANYA SATU KATA didirikan dengan tekad sederhana namun besar: memberikan layanan terbaik tanpa kompromi di industri konstruksi, leveransier, dan pengembangan SDM konstruksi nasional. Bermula dari tim kecil yang berdedikasi tinggi di Banda Aceh, kini kami telah melayani berbagai proyek infrastruktur strategis di wilayah Indonesia."}
                 </p>
                 <p className="text-slate-600 text-sm leading-relaxed mt-3">
                   Setiap proyek bukan sekadar struktur fisik, melainkan juga tentang dampak sosial dan ekonomi bagi masyarakat sekitar. Karena itu, kami menerapkan standar mutu K3 tertinggi, menggunakan material bersertifikat SNI, dan memberdayakan sumber daya manusia lokal di setiap pekerjaan.
@@ -261,35 +261,6 @@ const Perusahaan: React.FC = () => {
           </div>
         </section>
 
-      {/* PROFIL PERUSAHAAN - DINAMIS DARI ADMIN */}
-      <section className="py-16 sm:py-20 bg-slate-50 border-y border-slate-200">
-          <div className="container mx-auto max-w-7xl px-4">
-            <div className="text-center max-w-3xl mx-auto mb-12">
-              <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
-                {profil.badge}
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-sans font-black text-slate-900 mt-3">
-                {profil.heading}
-              </h2>
-              <div className="w-16 h-1 bg-sky-500 mx-auto mt-3 rounded-full" />
-            </div>
-            <div className="max-w-4xl mx-auto">
-              <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-shadow">
-                <p className="text-slate-600 text-sm leading-relaxed mb-6">
-                  {profil.paragraph}
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {profil.features.map((point, i) => (
-                    <div key={i} className="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-800">
-                      <div className="w-1.5 h-1.5 rounded-full bg-sky-500 flex-shrink-0" />
-                      <span>{point}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
 
       {/* VISI MISI - DINAMIS DARI ADMIN */}
       <section id="visi-misi" className="py-16 sm:py-20 bg-slate-50 border-y border-slate-200">
