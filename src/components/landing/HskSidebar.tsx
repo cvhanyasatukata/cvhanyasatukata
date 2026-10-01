@@ -39,15 +39,14 @@ export const HskSidebar: React.FC<SidebarProps> = ({
   const isActive = (path: string) => location.pathname === path;
 
   const menuItems = [
-      { path: "/", label: "HOME", icon: Home, color: "text-sky-400" },
-      { path: "/perusahaan", label: "PERUSAHAAN", icon: Users, color: "text-sky-400" },
-      { path: "/proyek", label: "PROYEK", icon: FolderKanban, color: "text-sky-400" },
-      { path: "/pelayanan", label: "LEVERANSIER & JASA", icon: Truck, color: "text-sky-400" },
-      { path: "/karir", label: "KARIR", icon: GraduationCap, color: "text-sky-400" },
-      { path: "/news", label: "NEWS", icon: Newspaper, color: "text-sky-400" },
-          { path: "/bare-pajak", label: "PAJAK", icon: FileText, color: "text-sky-400" },
-          { path: "/kontak", label: "KONTAK", icon: Mail, color: "text-sky-400" },
-        ];
+    { path: "/", label: "HOME", icon: Home, color: "text-sky-400" },
+    { path: "/perusahaan", label: "PERUSAHAAN", icon: Users, color: "text-sky-400" },
+    { path: "/proyek", label: "PROYEK", icon: FolderKanban, color: "text-sky-400" },
+    { path: "/pelayanan", label: "LEVERANSIER & JASA", icon: Truck, color: "text-sky-400" },
+    { path: "/karir", label: "KARIR", icon: GraduationCap, color: "text-sky-400" },
+    { path: "/news", label: "NEWS", icon: Newspaper, color: "text-sky-400" },
+        { path: "/bare-pajak", label: "PAJAK", icon: FileText, color: "text-sky-400" },
+      ];
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>

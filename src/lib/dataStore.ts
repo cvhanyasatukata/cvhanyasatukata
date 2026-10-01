@@ -70,16 +70,6 @@ export interface BarePajakItem {
   is_active?: boolean;
 }
 
-// === Contact Info types ===
-export interface ContactInfo {
-  id: string;
-  alamat: string;
-  email: string;
-  telepon: string;
-  jam_operasional: string;
-  updated_at: string;
-}
-
 // === DB row types (snake_case) ===
 interface ProjectRow {
   id: string;
@@ -139,15 +129,6 @@ interface BarePajakRow {
   icon_bg: string;
   sort_order: number;
   is_active: boolean;
-}
-
-interface ContactInfoRow {
-  id: string;
-  alamat: string;
-  email: string;
-  telepon: string;
-  jam_operasional: string;
-  updated_at: string;
 }
 
 // === Mappers ===
