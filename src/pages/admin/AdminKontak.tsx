@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { showSuccess, showError } from "@/utils/toast";
+import { supabase } from "@/integrations/supabase/client";
 
 interface ContactInfo {
   alamat: string[];
@@ -16,6 +17,22 @@ interface ContactInfo {
   jamOperasional: string[];
 }
 
+const defaultContactInfo: ContactInfo = {
+  alamat: [
+    "Jalan Kampus UNIDA Nomor 16",
+    "Gampong Lamteumen Timur",
+    "Kecamatan Jaya Baru",
+    "Kota Banda Aceh, Aceh 23320"
+  ],
+  email: ["hanyasatukata@gmail.com"],
+  telepon: ["+62 812-3456-7890", "+62 813-9876-5432"],
+  jamOperasional: [
+    "Senin - Jumat: 08.00 - 17.00 WIB",
+    "Sabtu: 08.00 - 13.00 WIB",
+    "Minggu & Hari Libur: Tutup"
+  ]
+};
+
 const AdminKontak: React.FC = () => {
   const [contactInfo, setContactInfo] = useState<ContactInfo | null>(null);
   const [loading, setLoading] = useState(true);
@@ -23,39 +40,37 @@ const AdminKontak: React.FC = () => {
   const [editing, setEditing] = useState(false);
   const [formData, setFormData] = useState<ContactInfo | null>(null);
 
-  // Load contact info from localStorage
+  // Load contact info from Supabase
   useEffect(() => {
-    const loadContactInfo = () => {
+    const loadContactInfo = async () => {
       try {
-        const savedData = localStorage.getItem("kontakInfo");
-        if (savedData) {
-          const parsedData = JSON.parse(savedData);
+        const { data, error } = await supabase
+          .from("kontak")
+          .select("*")
+          .order("created_at", { ascending: false })
+          .limit(1)
+          .single();
+
+        if (error || !data) {
+          // If no data, create default
+          await supabase.from("kontak").insert(defaultContactInfo);
+          setContactInfo(defaultContactInfo);
+          setFormData(defaultContactInfo);
+        } else {
+          const parsedData: ContactInfo = {
+            alamat: data.alamat || defaultContactInfo.alamat,
+            email: data.email || defaultContactInfo.email,
+            telepon: data.telepon || defaultContactInfo.telepon,
+            jamOperasional: data.jam_operasional || defaultContactInfo.jamOperasional
+          };
           setContactInfo(parsedData);
           setFormData(parsedData);
-        } else {
-          // Default data
-          const defaultData: ContactInfo = {
-            alamat: [
-              "Jalan Kampus UNIDA Nomor 16",
-              "Gampong Lamteumen Timur",
-              "Kecamatan Jaya Baru",
-              "Kota Banda Aceh, Aceh 23320"
-            ],
-            email: ["hanyasatukata@gmail.com"],
-            telepon: ["+62 812-3456-7890", "+62 813-9876-5432"],
-            jamOperasional: [
-              "Senin - Jumat: 08.00 - 17.00 WIB",
-              "Sabtu: 08.00 - 13.00 WIB",
-              "Minggu & Hari Libur: Tutup"
-            ]
-          };
-          setContactInfo(defaultData);
-          setFormData(defaultData);
-          localStorage.setItem("kontakInfo", JSON.stringify(defaultData));
         }
       } catch (error) {
         console.error("Error loading contact info:", error);
         showError("Gagal memuat informasi kontak");
+        setContactInfo(defaultContactInfo);
+        setFormData(defaultContactInfo);
       } finally {
         setLoading(false);
       }
@@ -66,19 +81,39 @@ const AdminKontak: React.FC = () => {
 
   const handleSave = async () => {
     if (!formData) return;
-    
+
     setSaving(true);
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      localStorage.setItem("kontakInfo", JSON.stringify(formData));
+      // Check if kontak row exists
+      const { data: existingData } = await supabase
+        .from("kontak")
+        .select("id")
+        .limit(1)
+        .single();
+
+      const contactData = {
+        alamat: formData.alamat,
+        email: formData.email,
+        telepon: formData.telepon,
+        jam_operasional: formData.jamOperasional
+      };
+
+      if (existingData) {
+        // Update existing
+        await supabase.from("kontak").update(contactData).eq("id", existingData.id);
+      } else {
+        // Insert new
+        await supabase.from("kontak").insert(contactData);
+      }
+
       setContactInfo(formData);
       setEditing(false);
       showSuccess("Informasi kontak berhasil disimpan");
-      
-      // Dispatch event for real-time sync across tabs
-      window.dispatchEvent(new Event("hsk_kontak_updated"));
+
+      // Reload after a short delay to get fresh data from Supabase
+      setTimeout(() => {
+        window.location.reload();
+      }, 1500);
     } catch (error) {
       console.error("Error saving contact info:", error);
       showError("Gagal menyimpan informasi kontak");
@@ -94,7 +129,7 @@ const AdminKontak: React.FC = () => {
 
   const handleFieldChange = (field: keyof ContactInfo, index: number, value: string) => {
     if (!formData) return;
-    
+
     const updatedData = { ...formData };
     updatedData[field] = [...updatedData[field]];
     updatedData[field][index] = value;
@@ -103,7 +138,7 @@ const AdminKontak: React.FC = () => {
 
   const addField = (field: keyof ContactInfo) => {
     if (!formData) return;
-    
+
     const updatedData = { ...formData };
     updatedData[field] = [...updatedData[field], ""];
     setFormData(updatedData);
@@ -111,7 +146,7 @@ const AdminKontak: React.FC = () => {
 
   const removeField = (field: keyof ContactInfo, index: number) => {
     if (!formData) return;
-    
+
     const updatedData = { ...formData };
     updatedData[field] = updatedData[field].filter((_, i) => i !== index);
     setFormData(updatedData);
@@ -362,8 +397,8 @@ const AdminKontak: React.FC = () => {
 
           <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
             <p className="text-sm text-blue-800">
-              <strong>Catatan:</strong> Perubahan yang Anda buat di sini akan langsung terlihat di halaman Kontak publik. 
-              Data disimpan di browser Anda (localStorage) untuk simulasi sinkronisasi real-time.
+              <strong>Catatan:</strong> Perubahan yang Anda buat di sini akan langsung terlihat di halaman Kontak publik (real-time). 
+              Data disimpan di database Supabase sehingga dapat diakses dari perangkat apa pun.
             </p>
           </div>
         </div>

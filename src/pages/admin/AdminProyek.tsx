@@ -1,257 +1,297 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import AdminLayout from "./AdminLayout";
-import { FolderKanban, Plus, Edit2, Trash2, Eye, Save, X, RotateCcw } from "lucide-react";
+import { PageLayout } from "@/components/landing/PageLayout";
+import { PageHeader } from "@/components/landing/PageHeader";
+import { Plus, Edit, Save, X, Loader2, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { dataStore, useSupabaseData, Project, ProjectIconKey } from "@/lib/dataStore";
+import { Textarea } from "@/components/ui/textarea";
 import { showSuccess, showError } from "@/utils/toast";
-
-const ICON_OPTIONS: { value: ProjectIconKey; label: string }[] = [
-  { value: "sd", label: "Sekolah" },
-  { value: "rektorat", label: "Gedung Rektorat" },
-  { value: "pertanian", label: "Prasarana Pertanian" },
-  { value: "nikah", label: "Balai Nikah" },
-  { value: "ponpes", label: "Rumah Susun Ponpes" },
-];
-
-const COLOR_OPTIONS = [
-  { value: "bg-gradient-to-br from-amber-400 to-orange-600", label: "Amber" },
-  { value: "bg-gradient-to-br from-sky-500 to-blue-800", label: "Blue" },
-  { value: "bg-gradient-to-br from-emerald-500 to-green-800", label: "Green" },
-  { value: "bg-gradient-to-br from-violet-500 to-purple-800", label: "Violet" },
-  { value: "bg-gradient-to-br from-rose-500 to-pink-800", label: "Rose" },
-];
+import { supabase } from "@/integrations/supabase/client";
+import { Project } from "@/types/project";
 
 const AdminProyek: React.FC = () => {
-  const { data: projects, loading, refresh } = useSupabaseData<Project>(() => dataStore.getProjects(), ["projects"]);
-  const [editing, setEditing] = useState<string | null>(null);
-  const [showForm, setShowForm] = useState(false);
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [form, setForm] = useState<Omit<Project, "id"> & { id?: string }>({
-    title: "",
-    category: "Kontraktor",
-    location: "",
-    year: new Date().getFullYear().toString(),
-    status: "Selesai",
-    iconType: "sd",
-    iconBg: "bg-gradient-to-br from-sky-500 to-blue-800",
-  });
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [formData, setFormData] = useState<Partial<Project>>({});
 
-  const startCreate = () => {
-    setForm({
-      title: "",
-      category: "Kontraktor",
-      location: "",
-      year: new Date().getFullYear().toString(),
-      status: "Selesai",
-      iconType: "sd",
-      iconBg: "bg-gradient-to-br from-sky-500 to-blue-800",
-    });
-    setEditing(null);
-    setShowForm(true);
+  useEffect(() => {
+    fetchProjects();
+  }, []);
+
+  const fetchProjects = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('proyek')
+        .select('*')
+        .order('urutan', { ascending: true });
+
+      if (error) throw error;
+      setProjects(data || []);
+    } catch (error) {
+      console.error("Error fetching projects:", error);
+      showError("Gagal memuat data proyek");
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const startEdit = (id: string) => {
-    const p = projects.find((x) => x.id === id);
-    if (!p) return;
-    setForm({ ...p });
-    setEditing(id);
-    setShowForm(true);
+  const handleEdit = (project: Project) => {
+    setEditingId(project.id);
+    setFormData({ ...project });
   };
 
-  const handleSave = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.title.trim() || !form.location.trim()) {
-      showError("Judul dan lokasi wajib diisi");
+  const handleCancel = () => {
+    setEditingId(null);
+    setFormData({});
+  };
+
+  const handleFieldChange = (field: keyof Project, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleSave = async () => {
+    if (!formData.title || !formData.gambar_url) {
+      showError("Judul dan gambar URL wajib diisi");
       return;
     }
+
     setSaving(true);
     try {
-      const payload: Project = {
-        id: editing || crypto.randomUUID(),
-        title: form.title,
-        category: form.category,
-        location: form.location,
-        year: form.year,
-        status: form.status,
-        iconType: form.iconType,
-        iconBg: form.iconBg,
-      };
-      await dataStore.upsertProject(payload);
-      await refresh();
-      setShowForm(false);
-      setEditing(null);
-      showSuccess(editing ? "Proyek diperbarui" : "Proyek ditambahkan");
-    } catch (err) {
-      showError("Gagal menyimpan: " + (err as Error).message);
+      if (editingId) {
+        const { error } = await supabase
+          .from('proyek')
+          .update(formData)
+          .eq('id', editingId);
+
+        if (error) throw error;
+        showSuccess("Proyek berhasil diperbarui");
+      } else {
+        const { error } = await supabase
+          .from('proyek')
+          .insert(formData);
+
+        if (error) throw error;
+        showSuccess("Proyek berhasil ditambahkan");
+      }
+
+      handleCancel();
+      fetchProjects();
+    } catch (error) {
+      console.error("Error saving project:", error);
+      showError("Gagal menyimpan proyek");
     } finally {
       setSaving(false);
     }
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Hapus proyek ini?")) return;
+    if (!confirm("Apakah Anda yakin ingin menghapus proyek ini?")) return;
+
     try {
-      await dataStore.deleteProject(id);
-      await refresh();
-      showSuccess("Proyek dihapus");
-    } catch (err) {
-      showError("Gagal menghapus: " + (err as Error).message);
+      const { error } = await supabase
+        .from('proyek')
+        .delete()
+        .eq('id', id);
+
+      if (error) throw error;
+      showSuccess("Proyek berhasil dihapus");
+      fetchProjects();
+    } catch (error) {
+      console.error("Error deleting project:", error);
+      showError("Gagal menghapus proyek");
     }
   };
 
-  const handleReset = async () => {
-    if (!confirm("Reset ke data awal? Semua perubahan akan hilang.")) return;
-    try {
-      await dataStore.resetProjects();
-      await refresh();
-      showSuccess("Data proyek direset");
-    } catch (err) {
-      showError("Gagal reset: " + (err as Error).message);
-    }
-  };
+  if (loading) {
+    return (
+      <PageLayout>
+        <div className="flex items-center justify-center py-20">
+          <div className="text-center">
+            <Loader2 className="w-8 h-8 text-sky-600 animate-spin mx-auto mb-2" />
+            <p className="text-slate-600">Memuat data proyek...</p>
+          </div>
+        </div>
+      </PageLayout>
+    );
+  }
 
   return (
-    <AdminLayout>
-      <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h2 className="text-xl font-bold text-slate-900">Data Proyek</h2>
-            <p className="text-sm text-slate-500">Kelola proyek di halaman Publik. Total: {projects.length} proyek · Tersimpan di Supabase</p>
-          </div>
-          <div className="flex gap-2">
-            <Button onClick={handleReset} variant="outline" className="border-slate-300">
-              <RotateCcw className="w-4 h-4 mr-2" /> Reset
-            </Button>
-            <Button onClick={startCreate} className="bg-sky-600 hover:bg-sky-700">
-              <Plus className="w-4 h-4 mr-2" />
+    <PageLayout>
+      <PageHeader
+        title="Kelola Proyek"
+        subtitle="Tambah, edit, dan hapus portofolio proyek CV Hanya Satu Kata"
+        breadcrumb="ADMIN PROYEK"
+      />
+
+      <section className="py-8 bg-white">
+        <div className="container mx-auto max-w-6xl px-4">
+          <div className="flex justify-between items-center mb-6">
+            <div>
+              <h2 className="text-xl font-bold text-slate-900">Portofolio Proyek</h2>
+              <p className="text-sm text-slate-600 mt-1">Data proyek akan ditampilkan di halaman publik</p>
+            </div>
+            <Button
+              onClick={() => {
+                setEditingId(null);
+                setFormData({});
+              }}
+              className="bg-sky-600 hover:bg-sky-700 text-white flex items-center gap-2"
+            >
+              <Plus className="w-4 h-4" />
               Tambah Proyek
             </Button>
           </div>
-        </div>
 
-        <div className="bg-sky-50 border border-sky-200 rounded-xl p-4 flex items-start gap-3">
-          <FolderKanban className="w-5 h-5 text-sky-600 flex-shrink-0 mt-0.5" />
-          <div className="flex-1">
-            <p className="text-sm font-medium text-sky-900">Sinkronisasi Cloud</p>
-            <p className="text-xs text-sky-700 mt-0.5">
-              Data tersimpan permanen di Supabase. Halaman publik <a href="/proyek" target="_blank" rel="noreferrer" className="underline font-medium">/proyek</a> update otomatis real-time.
-            </p>
-          </div>
-        </div>
-
-        {showForm && (
-          <div className="bg-white border border-sky-200 rounded-xl p-6 shadow-sm">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="font-bold text-slate-900">{editing ? "Edit Proyek" : "Proyek Baru"}</h3>
-              <button onClick={() => setShowForm(false)} className="text-slate-400 hover:text-slate-700">
-                <X className="w-5 h-5" />
-              </button>
+          {/* Add/Edit Form */}
+          {(editingId || formData.title) && (
+            <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-6">
+              <h3 className="text-lg font-semibold text-slate-900 mb-4">
+                {editingId ? "Edit Proyek" : "Tambah Proyek Baru"}
+              </h3>
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Judul</label>
+                  <Input
+                    value={formData.title || ""}
+                    onChange={(e) => handleFieldChange("title", e.target.value)}
+                    placeholder="Judul proyek"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Deskripsi</label>
+                  <Textarea
+                    value={formData.deskripsi || ""}
+                    onChange={(e) => handleFieldChange("deskripsi", e.target.value)}
+                    placeholder="Deskripsi proyek"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Lokasi</label>
+                  <Input
+                    value={formData.lokasi || ""}
+                    onChange={(e) => handleFieldChange("lokasi", e.target.value)}
+                    placeholder="Lokasi proyek"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Tahun</label>
+                  <Input
+                    type="number"
+                    value={formData.tahun || ""}
+                    onChange={(e) => handleFieldChange("tahun", parseInt(e.target.value) || 0)}
+                    placeholder="Tahun penyelesaian"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">URL Gambar</label>
+                  <Input
+                    value={formData.gambar_url || ""}
+                    onChange={(e) => handleFieldChange("gambar_url", e.target.value)}
+                    placeholder="URL gambar proyek"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Kategori</label>
+                  <Input
+                    value={formData.kategori || ""}
+                    onChange={(e) => handleFieldChange("kategori", e.target.value)}
+                    placeholder="Kategori proyek"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Status</label>
+                  <select
+                    value={formData.status || "selesai"}
+                    onChange={(e) => handleFieldChange("status", e.target.value)}
+                    className="w-full border border-slate-300 rounded-md px-3 py-2"
+                  >
+                    <option value="selesai">Selesai</option>
+                    <option value="berjalan">Berjalan</option>
+                  </select>
+                </div>
+                <div className="flex gap-2">
+                  <Button
+                    onClick={handleSave}
+                    disabled={saving}
+                    className="bg-green-600 hover:bg-green-700 text-white flex items-center gap-2"
+                  >
+                    <Save className="w-4 h-4" />
+                    {saving ? "Menyimpan..." : "Simpan"}
+                  </Button>
+                  <Button
+                    onClick={handleCancel}
+                    variant="outline"
+                    className="border-slate-300 text-slate-700 hover:bg-slate-50 flex items-center gap-2"
+                  >
+                    <X className="w-4 h-4" />
+                    Batal
+                  </Button>
+                </div>
+              </div>
             </div>
-            <form onSubmit={handleSave} className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="md:col-span-2 space-y-2">
-                <Label className="text-xs font-bold uppercase">Judul Proyek *</Label>
-                <Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Cth: Pembangunan Gedung X" />
-              </div>
-              <div className="space-y-2">
-                <Label className="text-xs font-bold uppercase">Lokasi *</Label>
-                <Input value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} placeholder="Cth: Banda Aceh" />
-              </div>
-              <div className="space-y-2">
-                <Label className="text-xs font-bold uppercase">Tahun</Label>
-                <Input value={form.year} onChange={(e) => setForm({ ...form, year: e.target.value })} placeholder="2024" />
-              </div>
-              <div className="space-y-2">
-                <Label className="text-xs font-bold uppercase">Kategori</Label>
-                <Input value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} placeholder="Kontraktor" />
-              </div>
-              <div className="space-y-2">
-                <Label className="text-xs font-bold uppercase">Status</Label>
-                <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className="w-full h-10 px-3 rounded-md border border-slate-300 text-sm">
-                  <option value="Selesai">Selesai</option>
-                  <option value="Berjalan">Berjalan</option>
-                  <option value="Aktif">Aktif</option>
-                </select>
-              </div>
-              <div className="space-y-2">
-                <Label className="text-xs font-bold uppercase">Ikon</Label>
-                <select value={form.iconType} onChange={(e) => setForm({ ...form, iconType: e.target.value as ProjectIconKey })} className="w-full h-10 px-3 rounded-md border border-slate-300 text-sm">
-                  {ICON_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-                </select>
-              </div>
-              <div className="space-y-2">
-                <Label className="text-xs font-bold uppercase">Warna</Label>
-                <select value={form.iconBg} onChange={(e) => setForm({ ...form, iconBg: e.target.value })} className="w-full h-10 px-3 rounded-md border border-slate-300 text-sm">
-                  {COLOR_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-                </select>
-              </div>
-              <div className="md:col-span-2 flex justify-end gap-2 pt-2">
-                <Button type="button" variant="outline" onClick={() => setShowForm(false)}>Batal</Button>
-                <Button type="submit" disabled={saving} className="bg-sky-600 hover:bg-sky-700">
-                  <Save className="w-4 h-4 mr-2" /> {saving ? "Menyimpan..." : "Simpan"}
-                </Button>
-              </div>
-            </form>
-          </div>
-        )}
+          )}
 
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-          {loading && projects.length === 0 ? (
-            <div className="text-center py-10 text-sm text-slate-500">Memuat data dari Supabase...</div>
-          ) : (
-            <table className="w-full">
-              <thead className="bg-slate-50 border-b border-slate-200">
-                <tr>
-                  <th className="text-left px-5 py-3 text-xs font-bold uppercase tracking-wider text-slate-600">Judul</th>
-                  <th className="text-left px-5 py-3 text-xs font-bold uppercase tracking-wider text-slate-600">Lokasi</th>
-                  <th className="text-left px-5 py-3 text-xs font-bold uppercase tracking-wider text-slate-600">Status</th>
-                  <th className="text-right px-5 py-3 text-xs font-bold uppercase tracking-wider text-slate-600">Aksi</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {projects.map((p) => (
-                  <tr key={p.id} className="hover:bg-slate-50 transition-colors">
-                    <td className="px-5 py-4">
-                      <p className="text-sm font-medium text-slate-900">{p.title}</p>
-                      <p className="text-[10px] text-slate-400 mt-0.5">{p.category} · {p.year}</p>
-                    </td>
-                    <td className="px-5 py-4 text-sm text-slate-600">{p.location}</td>
-                    <td className="px-5 py-4">
-                      <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold ${p.status === "Selesai" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
-                        {p.status}
-                      </span>
-                    </td>
-                    <td className="px-5 py-4">
-                      <div className="flex items-center justify-end gap-2">
-                        <a href="/proyek" target="_blank" rel="noreferrer" className="p-2 text-slate-400 hover:text-sky-600 hover:bg-sky-50 rounded-lg transition-colors" title="Lihat di Website">
-                          <Eye className="w-4 h-4" />
-                        </a>
-                        <button onClick={() => startEdit(p.id)} className="p-2 text-slate-400 hover:text-sky-600 hover:bg-sky-50 rounded-lg transition-colors" title="Edit">
-                          <Edit2 className="w-4 h-4" />
-                        </button>
-                        <button onClick={() => handleDelete(p.id)} className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors" title="Hapus">
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+          {/* Projects List */}
+          <div className="grid gap-6">
+            {projects.map((project) => (
+              <div key={project.id} className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div className="p-6">
+                  <div className="flex gap-4">
+                    {project.gambar_url && (
+                      <img
+                        src={project.gambar_url}
+                        alt={project.judul}
+                        className="w-32 h-32 object-cover rounded-lg flex-shrink-0"
+                      />
+                    )}
+                    <div className="flex-1">
+                      <div className="flex justify-between items-start mb-2">
+                        <h3 className="text-lg font-bold text-slate-900">{project.judul}</h3>
+                        <div className="flex gap-2">
+                          <Button
+                            onClick={() => handleEdit(project)}
+                            variant="outline"
+                            size="sm"
+                            className="text-sky-600 hover:text-sky-700 hover:bg-sky-50"
+                          >
+                            <Edit className="w-4 h-4" />
+                          </Button>
+                          <Button
+                            onClick={() => handleDelete(project.id)}
+                            variant="outline"
+                            size="sm"
+                            className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </div>
                       </div>
-                    </td>
-                  </tr>
-                ))}
-                {projects.length === 0 && !loading && (
-                  <tr>
-                    <td colSpan={4} className="text-center py-10 text-sm text-slate-500">
-                      Belum ada proyek. Klik "Tambah Proyek" untuk membuat.
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
+                      <p className="text-slate-600 mb-2">{project.deskripsi}</p>
+                      <div className="flex gap-4 text-sm text-slate-500">
+                        <span>Lokasi: {project.lokasi}</span>
+                        <span>Tahun: {project.tahun}</span>
+                        <span>Kategori: {project.kategori}</span>
+                        <span>Status: {project.status}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {projects.length === 0 && (
+            <div className="text-center py-12">
+              <p className="text-slate-600">Belum ada proyek. Tambahkan proyek pertama Anda.</p>
+            </div>
           )}
         </div>
-      </div>
-    </AdminLayout>
+      </section>
+    </PageLayout>
   );
 };
 

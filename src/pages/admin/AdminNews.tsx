@@ -1,252 +1,319 @@
 "use client";
 
-import React, { useState } from "react";
-import AdminLayout from "./AdminLayout";
-import { Newspaper, Plus, Edit2, Trash2, Eye, Save, X, RotateCcw, Power } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { PageLayout } from "@/components/landing/PageLayout";
+import { PageHeader } from "@/components/landing/PageHeader";
+import { Plus, Edit, Save, X, Loader2, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { dataStore, useSupabaseData, NewsItem } from "@/lib/dataStore";
+import { Textarea } from "@/components/ui/textarea";
 import { showSuccess, showError } from "@/utils/toast";
+import { supabase } from "@/integrations/supabase/client";
+
+interface NewsItem {
+  id: string;
+  title: string;
+  category: string;
+  date: string;
+  author: string;
+  excerpt: string;
+  content: string;
+  published: boolean;
+  sort_order: number;
+  is_active: boolean;
+}
 
 const AdminNews: React.FC = () => {
-  const { data: news, loading, refresh } = useSupabaseData<NewsItem>(() => dataStore.getNews(), ["news"]);
-  const [showForm, setShowForm] = useState(false);
-  const [editing, setEditing] = useState<string | null>(null);
+  const [news, setNews] = useState<NewsItem[]>([]);
+  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [form, setForm] = useState<Omit<NewsItem, "id"> & { id?: string }>({
-    title: "",
-    category: "Pengumuman",
-    date: new Date().toISOString().split("T")[0],
-    author: "Admin HSK",
-    excerpt: "",
-    content: "",
-    published: true,
-  });
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [formData, setFormData] = useState<Partial<NewsItem>>({});
 
-  const startCreate = () => {
-    setForm({ title: "", category: "Pengumuman", date: new Date().toISOString().split("T")[0], author: "Admin HSK", excerpt: "", content: "", published: true });
-    setEditing(null);
-    setShowForm(true);
+  useEffect(() => {
+    fetchNews();
+  }, []);
+
+  const fetchNews = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('news')
+        .select('*')
+        .order('sort_order', { ascending: true });
+
+      if (error) throw error;
+      setNews(data || []);
+    } catch (error) {
+      console.error("Error fetching news:", error);
+      showError("Gagal memuat data berita");
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const startEdit = (id: string) => {
-    const n = news.find((x) => x.id === id);
-    if (!n) return;
-    setForm({ ...n });
-    setEditing(id);
-    setShowForm(true);
+  const handleEdit = (item: NewsItem) => {
+    setEditingId(item.id);
+    setFormData({ ...item });
   };
 
-  const handleSave = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.title.trim()) {
+  const handleCancel = () => {
+    setEditingId(null);
+    setFormData({});
+  };
+
+  const handleFieldChange = (field: keyof NewsItem, value: string | number | boolean) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleSave = async () => {
+    if (!formData.title) {
       showError("Judul berita wajib diisi");
       return;
     }
+
     setSaving(true);
     try {
-      const payload: NewsItem = {
-        id: editing || crypto.randomUUID(),
-        title: form.title,
-        category: form.category,
-        date: form.date,
-        author: form.author,
-        excerpt: form.excerpt,
-        content: form.content,
-        published: form.published,
-      };
-      await dataStore.upsertNews(payload);
-      await refresh();
-      setShowForm(false);
-      setEditing(null);
-      showSuccess(editing ? "Berita diperbarui" : "Berita ditambahkan");
-    } catch (err) {
-      showError("Gagal menyimpan: " + (err as Error).message);
+      if (editingId) {
+        const { error } = await supabase
+          .from('news')
+          .update(formData)
+          .eq('id', editingId);
+
+        if (error) throw error;
+        showSuccess("Berita berhasil diperbarui");
+      } else {
+        const { error } = await supabase
+          .from('news')
+          .insert(formData);
+
+        if (error) throw error;
+        showSuccess("Berita berhasil ditambahkan");
+      }
+
+      handleCancel();
+      fetchNews();
+    } catch (error) {
+      console.error("Error saving news:", error);
+      showError("Gagal menyimpan berita");
     } finally {
       setSaving(false);
     }
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Hapus berita ini?")) return;
+    if (!confirm("Apakah Anda yakin ingin menghapus berita ini?")) return;
+
     try {
-      await dataStore.deleteNews(id);
-      await refresh();
-      showSuccess("Berita dihapus");
-    } catch (err) {
-      showError("Gagal menghapus: " + (err as Error).message);
+      const { error } = await supabase
+        .from('news')
+        .delete()
+        .eq('id', id);
+
+      if (error) throw error;
+      showSuccess("Berita berhasil dihapus");
+      fetchNews();
+    } catch (error) {
+      console.error("Error deleting news:", error);
+      showError("Gagal menghapus berita");
     }
   };
 
-  const togglePublished = async (id: string) => {
-    try {
-      const n = news.find((x) => x.id === id);
-      if (!n) return;
-      await dataStore.upsertNews({ ...n, published: !n.published });
-      await refresh();
-      showSuccess("Status publikasi diubah");
-    } catch (err) {
-      showError("Gagal update: " + (err as Error).message);
-    }
-  };
-
-  const handleReset = async () => {
-    if (!confirm("Reset ke data awal?")) return;
-    try {
-      await dataStore.resetNews();
-      await refresh();
-      showSuccess("Data berita direset");
-    } catch (err) {
-      showError("Gagal reset: " + (err as Error).message);
-    }
-  };
+  if (loading) {
+    return (
+      <PageLayout>
+        <div className="flex items-center justify-center py-20">
+          <div className="text-center">
+            <Loader2 className="w-8 h-8 text-sky-600 animate-spin mx-auto mb-2" />
+            <p className="text-slate-600">Memuat data berita...</p>
+          </div>
+        </div>
+      </PageLayout>
+    );
+  }
 
   return (
-    <AdminLayout>
-      <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h2 className="text-xl font-bold text-slate-900">Berita & Pengumuman</h2>
-            <p className="text-sm text-slate-500">
-              Total: {news.length} berita · Dipublikasikan: {news.filter((n) => n.published).length} · Tersimpan di Supabase
-            </p>
-          </div>
-          <div className="flex gap-2">
-            <Button onClick={handleReset} variant="outline" className="border-slate-300">
-              <RotateCcw className="w-4 h-4 mr-2" /> Reset
-            </Button>
-            <Button onClick={startCreate} className="bg-sky-600 hover:bg-sky-700">
-              <Plus className="w-4 h-4 mr-2" />
+    <PageLayout>
+      <PageHeader
+        title="Kelola Berita"
+        subtitle="Tambah, edit, dan hapus berita/artikel"
+        breadcrumb="ADMIN BERITA"
+      />
+
+      <section className="py-8 bg-white">
+        <div className="container mx-auto max-w-6xl px-4">
+          <div className="flex justify-between items-center mb-6">
+            <div>
+              <h2 className="text-xl font-bold text-slate-900">Daftar Berita</h2>
+              <p className="text-sm text-slate-600 mt-1">Data berita akan ditampilkan di halaman publik</p>
+            </div>
+            <Button
+              onClick={() => {
+                setEditingId(null);
+                setFormData({});
+              }}
+              className="bg-sky-600 hover:bg-sky-700 text-white flex items-center gap-2"
+            >
+              <Plus className="w-4 h-4" />
               Tambah Berita
             </Button>
           </div>
-        </div>
 
-        <div className="bg-sky-50 border border-sky-200 rounded-xl p-4 flex items-start gap-3">
-          <Newspaper className="w-5 h-5 text-sky-600 flex-shrink-0 mt-0.5" />
-          <div className="flex-1">
-            <p className="text-sm font-medium text-sky-900">Sinkronisasi Cloud</p>
-            <p className="text-xs text-sky-700 mt-0.5">
-              Berita yang dipublikasikan tampil di <a href="/news" target="_blank" rel="noreferrer" className="underline font-medium">/news</a>.
-            </p>
-          </div>
-        </div>
-
-        {showForm && (
-          <div className="bg-white border border-sky-200 rounded-xl p-6 shadow-sm">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="font-bold text-slate-900">{editing ? "Edit Berita" : "Berita Baru"}</h3>
-              <button onClick={() => setShowForm(false)} className="text-slate-400 hover:text-slate-700">
-                <X className="w-5 h-5" />
-              </button>
+          {/* Add/Edit Form */}
+          {(editingId || formData.title) && (
+            <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-6">
+              <h3 className="text-lg font-semibold text-slate-900 mb-4">
+                {editingId ? "Edit Berita" : "Tambah Berita Baru"}
+              </h3>
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Judul</label>
+                  <Input
+                    value={formData.title || ""}
+                    onChange={(e) => handleFieldChange("title", e.target.value)}
+                    placeholder="Judul berita"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Kategori</label>
+                  <Input
+                    value={formData.category || ""}
+                    onChange={(e) => handleFieldChange("category", e.target.value)}
+                    placeholder="Kategori (misal: Pengumuman)"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Tanggal</label>
+                  <Input
+                    type="date"
+                    value={formData.date || ""}
+                    onChange={(e) => handleFieldChange("date", e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Penulis</label>
+                  <Input
+                    value={formData.author || ""}
+                    onChange={(e) => handleFieldChange("author", e.target.value)}
+                    placeholder="Nama penulis"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Ringkasan</label>
+                  <Textarea
+                    value={formData.excerpt || ""}
+                    onChange={(e) => handleFieldChange("excerpt", e.target.value)}
+                    placeholder="Ringkasan berita"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Konten</label>
+                  <Textarea
+                    value={formData.content || ""}
+                    onChange={(e) => handleFieldChange("content", e.target.value)}
+                    placeholder="Konten lengkap berita"
+                    rows={6}
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Urutan</label>
+                  <Input
+                    type="number"
+                    value={formData.sort_order || ""}
+                    onChange={(e) => handleFieldChange("sort_order", parseInt(e.target.value) || 0)}
+                    placeholder="Urutan tampilan"
+                  />
+                </div>
+                <div className="flex gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 mb-1">Publikasi</label>
+                    <input
+                      type="checkbox"
+                      checked={formData.published || false}
+                      onChange={(e) => handleFieldChange("published", e.target.checked)}
+                      className="h-4 w-4 text-sky-600"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 mb-1">Aktif</label>
+                    <input
+                      type="checkbox"
+                      checked={formData.is_active || false}
+                      onChange={(e) => handleFieldChange("is_active", e.target.checked)}
+                      className="h-4 w-4 text-sky-600"
+                    />
+                  </div>
+                </div>
+                <div className="flex gap-2">
+                  <Button
+                    onClick={handleSave}
+                    disabled={saving}
+                    className="bg-green-600 hover:bg-green-700 text-white flex items-center gap-2"
+                  >
+                    <Save className="w-4 h-4" />
+                    {saving ? "Menyimpan..." : "Simpan"}
+                  </Button>
+                  <Button
+                    onClick={handleCancel}
+                    variant="outline"
+                    className="border-slate-300 text-slate-700 hover:bg-slate-50 flex items-center gap-2"
+                  >
+                    <X className="w-4 h-4" />
+                    Batal
+                  </Button>
+                </div>
+              </div>
             </div>
-            <form onSubmit={handleSave} className="space-y-4">
-              <div className="space-y-2">
-                <Label className="text-xs font-bold uppercase">Judul Berita *</Label>
-                <Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Cth: Pelaksanaan Proyek Baru" />
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="space-y-2">
-                  <Label className="text-xs font-bold uppercase">Kategori</Label>
-                  <Input value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} placeholder="Pengumuman" />
-                </div>
-                <div className="space-y-2">
-                  <Label className="text-xs font-bold uppercase">Tanggal</Label>
-                  <Input type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
-                </div>
-                <div className="space-y-2">
-                  <Label className="text-xs font-bold uppercase">Penulis</Label>
-                  <Input value={form.author} onChange={(e) => setForm({ ...form, author: e.target.value })} placeholder="Admin HSK" />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <Label className="text-xs font-bold uppercase">Ringkasan (Excerpt)</Label>
-                <Input value={form.excerpt} onChange={(e) => setForm({ ...form, excerpt: e.target.value })} placeholder="Ringkasan singkat (opsional)" />
-              </div>
-              <div className="space-y-2">
-                <Label className="text-xs font-bold uppercase">Konten</Label>
-                <textarea
-                  value={form.content}
-                  onChange={(e) => setForm({ ...form, content: e.target.value })}
-                  rows={5}
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500"
-                  placeholder="Isi berita lengkap..."
-                />
-              </div>
-              <div className="space-y-2">
-                <Label className="text-xs font-bold uppercase flex items-center gap-2">
-                  <input type="checkbox" checked={form.published} onChange={(e) => setForm({ ...form, published: e.target.checked })} className="w-4 h-4" />
-                  Publikasikan (tampil di website)
-                </Label>
-              </div>
-              <div className="flex justify-end gap-2 pt-2">
-                <Button type="button" variant="outline" onClick={() => setShowForm(false)}>Batal</Button>
-                <Button type="submit" disabled={saving} className="bg-sky-600 hover:bg-sky-700">
-                  <Save className="w-4 h-4 mr-2" /> {saving ? "Menyimpan..." : "Simpan"}
-                </Button>
-              </div>
-            </form>
-          </div>
-        )}
+          )}
 
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-          {loading && news.length === 0 ? (
-            <div className="text-center py-10 text-sm text-slate-500">Memuat data dari Supabase...</div>
-          ) : (
-            <table className="w-full">
-              <thead className="bg-slate-50 border-b border-slate-200">
-                <tr>
-                  <th className="text-left px-5 py-3 text-xs font-bold uppercase tracking-wider text-slate-600">Judul</th>
-                  <th className="text-left px-5 py-3 text-xs font-bold uppercase tracking-wider text-slate-600">Kategori</th>
-                  <th className="text-left px-5 py-3 text-xs font-bold uppercase tracking-wider text-slate-600">Status</th>
-                  <th className="text-right px-5 py-3 text-xs font-bold uppercase tracking-wider text-slate-600">Aksi</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {news.map((n) => (
-                  <tr key={n.id} className="hover:bg-slate-50 transition-colors">
-                    <td className="px-5 py-4">
-                      <p className="text-sm font-bold text-slate-900">{n.title}</p>
-                      <p className="text-[10px] text-slate-400 mt-0.5">{n.date} · {n.author}</p>
-                    </td>
-                    <td className="px-5 py-4 text-xs text-slate-600">{n.category}</td>
-                    <td className="px-5 py-4">
-                      <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold ${n.published ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-700"}`}>
-                        {n.published ? "Dipublikasikan" : "Draft"}
-                      </span>
-                    </td>
-                    <td className="px-5 py-4">
-                      <div className="flex items-center justify-end gap-2">
-                        <button onClick={() => togglePublished(n.id)} className="p-2 text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors" title="Toggle Publikasi">
-                          <Power className="w-4 h-4" />
-                        </button>
-                        <a href="/news" target="_blank" rel="noreferrer" className="p-2 text-slate-400 hover:text-sky-600 hover:bg-sky-50 rounded-lg transition-colors" title="Lihat di Website">
-                          <Eye className="w-4 h-4" />
-                        </a>
-                        <button onClick={() => startEdit(n.id)} className="p-2 text-slate-400 hover:text-sky-600 hover:bg-sky-50 rounded-lg transition-colors" title="Edit">
-                          <Edit2 className="w-4 h-4" />
-                        </button>
-                        <button onClick={() => handleDelete(n.id)} className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors" title="Hapus">
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-                {news.length === 0 && !loading && (
-                  <tr>
-                    <td colSpan={4} className="text-center py-10 text-sm text-slate-500">
-                      Belum ada berita. Klik "Tambah Berita" untuk membuat.
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
+          {/* News List */}
+          <div className="grid gap-6">
+            {news.map((item) => (
+              <div key={item.id} className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div className="p-6">
+                  <div className="flex justify-between items-start mb-2">
+                    <div>
+                      <h3 className="text-lg font-bold text-slate-900">{item.title}</h3>
+                      <p className="text-sm text-slate-500">
+                        Kategori: {item.category} | Tanggal: {item.date} | Penulis: {item.author}
+                      </p>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button
+                        onClick={() => handleEdit(item)}
+                        variant="outline"
+                        size="sm"
+                        className="text-sky-600 hover:text-sky-700 hover:bg-sky-50"
+                      >
+                        <Edit className="w-4 h-4" />
+                      </Button>
+                      <Button
+                        onClick={() => handleDelete(item.id)}
+                        variant="outline"
+                        size="sm"
+                        className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+                  <p className="text-slate-600 mb-2">{item.excerpt}</p>
+                  <div className="flex gap-4 text-sm text-slate-500">
+                    <span>Status: {item.published ? "Publik" : "Draft"}</span>
+                    <span>Aktif: {item.is_active ? "Ya" : "Tidak"}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {news.length === 0 && (
+            <div className="text-center py-12">
+              <p className="text-slate-600">Belum ada berita. Tambahkan berita pertama Anda.</p>
+            </div>
           )}
         </div>
-      </div>
-    </AdminLayout>
+      </section>
+    </PageLayout>
   );
 };
 

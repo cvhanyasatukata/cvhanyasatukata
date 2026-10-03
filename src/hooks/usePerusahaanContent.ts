@@ -1,11 +1,5 @@
 import { useEffect, useState } from "react";
-
-const STORAGE_KEYS = {
-  profil: "hsk_perusahaan_profil",
-  visiMisi: "hsk_perusahaan_visi_misi",
-  nilaiInti: "hsk_perusahaan_nilai_inti",
-  strategi: "hsk_perusahaan_strategi",
-};
+import { supabase } from "@/integrations/supabase/client";
 
 export interface ProfilContent {
   judul: string;
@@ -57,26 +51,89 @@ const defaults = {
   ],
 };
 
-function readContent<T>(key: string, fallback: T): T {
+async function fetchPerusahaanContent() {
   try {
-    const raw = localStorage.getItem(key);
-    if (!raw) return fallback;
-    return { ...fallback, ...JSON.parse(raw) } as T;
-  } catch {
-    return fallback;
+    const { data, error } = await supabase
+      .from('perusahaan')
+      .select('*')
+      .single();
+
+    if (error || !data) {
+      return {
+        profil: defaults.profil,
+        visiMisi: defaults.visiMisi,
+        nilaiInti: defaults.nilaiInti,
+        strategi: defaults.strategi,
+      };
+    }
+
+    const jsonParse = <T,>(raw: unknown, fallback: T): T => {
+      try {
+        if (raw == null) return fallback;
+        return JSON.parse(String(raw)) as T;
+      } catch {
+        return fallback;
+      }
+    };
+
+    return {
+      profil: {
+        judul: data.profil_judul || defaults.profil.judul,
+        subtitle: data.profil_subtitles || defaults.profil.subtitle,
+        konten: data.profil_konten || defaults.profil.konten,
+      },
+      visiMisi: {
+        heading: data.visi_misi_heading || defaults.visiMisi.heading,
+        visi: data.visi || defaults.visiMisi.visi,
+        misi: data.misi || defaults.visiMisi.misi,
+      },
+      nilaiInti: Array.isArray(data.nilai_inti) ? data.nilai_inti : jsonParse(data.nilai_inti, defaults.nilaiInti),
+      strategi: Array.isArray(data.strategi) ? data.strategi : jsonParse(data.strategi, defaults.strategi),
+    };
+  } catch (error) {
+    console.error("Error fetching perusahaan content:", error);
+    return {
+      profil: defaults.profil,
+      visiMisi: defaults.visiMisi,
+      nilaiInti: defaults.nilaiInti,
+      strategi: defaults.strategi,
+    };
   }
 }
 
+function createRealtimeChannel(channelName: string, onChange: () => void) {
+  const channel = supabase.channel(channelName);
+  channel.on(
+    'postgres_changes',
+    { event: '*', schema: 'public', table: 'perusahaan' },
+    onChange
+  );
+  channel.subscribe();
+  return channel;
+}
+
 export function useProfilContent(): ProfilContent {
-  const [content, setContent] = useState<ProfilContent>(() => readContent(STORAGE_KEYS.profil, defaults.profil));
+  const [content, setContent] = useState<ProfilContent>(defaults.profil);
 
   useEffect(() => {
-    const update = () => setContent(readContent(STORAGE_KEYS.profil, defaults.profil));
-    window.addEventListener("storage", update);
-    window.addEventListener("hsk_perusahaan_updated", update);
+    let mounted = true;
+
+    const fetchData = async () => {
+      const data = await fetchPerusahaanContent();
+      if (mounted) {
+        setContent(data.profil);
+      }
+    };
+
+    fetchData();
+
+    const channel = createRealtimeChannel('perusahaan_profil_changes', () => {
+      fetchData();
+    });
+
     return () => {
-      window.removeEventListener("storage", update);
-      window.removeEventListener("hsk_perusahaan_updated", update);
+      mounted = false;
+      supabase.removeChannel(channel);
     };
   }, []);
 
@@ -84,15 +141,27 @@ export function useProfilContent(): ProfilContent {
 }
 
 export function useVisiMisiContent(): VisiMisiContent {
-  const [content, setContent] = useState<VisiMisiContent>(() => readContent(STORAGE_KEYS.visiMisi, defaults.visiMisi));
+  const [content, setContent] = useState<VisiMisiContent>(defaults.visiMisi);
 
   useEffect(() => {
-    const update = () => setContent(readContent(STORAGE_KEYS.visiMisi, defaults.visiMisi));
-    window.addEventListener("storage", update);
-    window.addEventListener("hsk_perusahaan_updated", update);
+    let mounted = true;
+
+    const fetchData = async () => {
+      const data = await fetchPerusahaanContent();
+      if (mounted) {
+        setContent(data.visiMisi);
+      }
+    };
+
+    fetchData();
+
+    const channel = createRealtimeChannel('perusahaan_visimisi_changes', () => {
+      fetchData();
+    });
+
     return () => {
-      window.removeEventListener("storage", update);
-      window.removeEventListener("hsk_perusahaan_updated", update);
+      mounted = false;
+      supabase.removeChannel(channel);
     };
   }, []);
 
@@ -100,36 +169,27 @@ export function useVisiMisiContent(): VisiMisiContent {
 }
 
 export function useNilaiIntiContent(): NilaiIntiItem[] {
-  const [content, setContent] = useState<NilaiIntiItem[]>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.nilaiInti);
-    if (saved) {
-      try {
-        return JSON.parse(saved);
-      } catch {
-        return defaults.nilaiInti;
-      }
-    }
-    return defaults.nilaiInti;
-  });
+  const [content, setContent] = useState<NilaiIntiItem[]>(defaults.nilaiInti);
 
   useEffect(() => {
-    const update = () => {
-      const saved = localStorage.getItem(STORAGE_KEYS.nilaiInti);
-      if (saved) {
-        try {
-          setContent(JSON.parse(saved));
-        } catch {
-          setContent(defaults.nilaiInti);
-        }
-      } else {
-        setContent(defaults.nilaiInti);
+    let mounted = true;
+
+    const fetchData = async () => {
+      const data = await fetchPerusahaanContent();
+      if (mounted) {
+        setContent(data.nilaiInti);
       }
     };
-    window.addEventListener("storage", update);
-    window.addEventListener("hsk_perusahaan_updated", update);
+
+    fetchData();
+
+    const channel = createRealtimeChannel('perusahaan_nilaiinti_changes', () => {
+      fetchData();
+    });
+
     return () => {
-      window.removeEventListener("storage", update);
-      window.removeEventListener("hsk_perusahaan_updated", update);
+      mounted = false;
+      supabase.removeChannel(channel);
     };
   }, []);
 
@@ -137,36 +197,27 @@ export function useNilaiIntiContent(): NilaiIntiItem[] {
 }
 
 export function useStrategiContent(): StrategiItem[] {
-  const [content, setContent] = useState<StrategiItem[]>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.strategi);
-    if (saved) {
-      try {
-        return JSON.parse(saved);
-      } catch {
-        return defaults.strategi;
-      }
-    }
-    return defaults.strategi;
-  });
+  const [content, setContent] = useState<StrategiItem[]>(defaults.strategi);
 
   useEffect(() => {
-    const update = () => {
-      const saved = localStorage.getItem(STORAGE_KEYS.strategi);
-      if (saved) {
-        try {
-          setContent(JSON.parse(saved));
-        } catch {
-          setContent(defaults.strategi);
-        }
-      } else {
-        setContent(defaults.strategi);
+    let mounted = true;
+
+    const fetchData = async () => {
+      const data = await fetchPerusahaanContent();
+      if (mounted) {
+        setContent(data.strategi);
       }
     };
-    window.addEventListener("storage", update);
-    window.addEventListener("hsk_perusahaan_updated", update);
+
+    fetchData();
+
+    const channel = createRealtimeChannel('perusahaan_strategi_changes', () => {
+      fetchData();
+    });
+
     return () => {
-      window.removeEventListener("storage", update);
-      window.removeEventListener("hsk_perusahaan_updated", update);
+      mounted = false;
+      supabase.removeChannel(channel);
     };
   }, []);
 

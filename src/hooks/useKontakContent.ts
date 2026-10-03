@@ -45,10 +45,23 @@ const defaults: KontakContent = {
   ]
 };
 
+function createRealtimeChannel(channelName: string, onChange: () => void) {
+  const channel = supabase.channel(channelName);
+  channel.on(
+    'postgres_changes',
+    { event: '*', schema: 'public', table: 'kontak' },
+    onChange
+  );
+  channel.subscribe();
+  return channel;
+}
+
 export function useKontakContent(): KontakContent {
   const [content, setContent] = useState<KontakContent>(defaults);
 
   useEffect(() => {
+    let mounted = true;
+
     const fetchKontak = async () => {
       try {
         const { data, error } = await supabase
@@ -59,56 +72,55 @@ export function useKontakContent(): KontakContent {
           .single();
 
         if (error || !data) {
-          setContent(defaults);
+          if (mounted) {
+            setContent(defaults);
+          }
           return;
         }
 
-        // Transform from database format to public format
-        const kontakData: KontakContent = {
-          contactInfo: [
-            {
-              icon: () => null,
-              title: "Alamat Kantor",
-              details: data.alamat || []
-            },
-            {
-              icon: () => null,
-              title: "Email",
-              details: data.email || []
-            },
-            {
-              icon: () => null,
-              title: "Telepon / WhatsApp",
-              details: data.telepon || []
-            },
-            {
-              icon: () => null,
-              title: "Jam Operasional",
-              details: data.jam_operasional || []
-            }
-          ]
-        };
-        setContent(kontakData);
+        if (mounted) {
+          const kontakData: KontakContent = {
+            contactInfo: [
+              {
+                icon: () => null,
+                title: "Alamat Kantor",
+                details: data.alamat || []
+              },
+              {
+                icon: () => null,
+                title: "Email",
+                details: data.email || []
+              },
+              {
+                icon: () => null,
+                title: "Telepon / WhatsApp",
+                details: data.telepon || []
+              },
+              {
+                icon: () => null,
+                title: "Jam Operasional",
+                details: data.jam_operasional || []
+              }
+            ]
+          };
+          setContent(kontakData);
+        }
       } catch (error) {
         console.error("Error fetching kontak:", error);
-        setContent(defaults);
+        if (mounted) {
+          setContent(defaults);
+        }
       }
     };
 
     fetchKontak();
 
-    // Listen for real-time changes
-    const channel = supabase
-      .channel('kontak_changes')
-      .on('postgres_changes', 
-        { event: '*', schema: 'public', table: 'kontak' },
-        () => {
-          fetchKontak();
-        }
-      )
-      .subscribe();
+    const channel = createRealtimeChannel('kontak_changes', () => {
+      fetchKontak();
+    });
 
     return () => {
+      mounted = false;
       supabase.removeChannel(channel);
     };
   }, []);

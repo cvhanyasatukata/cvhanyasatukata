@@ -12,19 +12,34 @@ export interface ProfilContent {
   logo_url: string;
 }
 
+const defaults: ProfilContent = {
+  nama_perusahaan: "CV HANYA SATU KATA",
+  tagline: "Solusi Terintegrasi Contractor & Leveransier",
+  deskripsi: "Kami adalah partner terpercaya dalam konstruksi dan penyediaan material dengan standar tinggi, tepat waktu, dan harga kompetitif.",
+  alamat: "Jalan Kampus UNIDA Nomor 16, Gampong Lamteumen Timur, Kecamatan Jaya Baru, Kota Banda Aceh, Aceh 23320",
+  telepon: "+62 812-3456-7890",
+  email: "hanyasatukata@gmail.com",
+  maps_link: "",
+  logo_url: "",
+};
+
+function createRealtimeChannel(channelName: string, onChange: () => void) {
+  const channel = supabase.channel(channelName);
+  channel.on(
+    'postgres_changes',
+    { event: '*', schema: 'public', table: 'profil' },
+    onChange
+  );
+  channel.subscribe();
+  return channel;
+}
+
 export const useProfilContent = (): ProfilContent => {
-  const [content, setContent] = useState<ProfilContent>({
-    nama_perusahaan: "CV HANYA SATU KATA",
-    tagline: "Solusi Terintegrasi Contractor & Leveransier",
-    deskripsi: "Kami adalah partner terpercaya dalam konstruksi dan penyediaan material dengan standar tinggi, tepat waktu, dan harga kompetitif.",
-    alamat: "Jalan Kampus UNIDA Nomor 16, Gampong Lamteumen Timur, Kecamatan Jaya Baru, Kota Banda Aceh, Aceh 23320",
-    telepon: "+62 812-3456-7890",
-    email: "hanyasatukata@gmail.com",
-    maps_link: "",
-    logo_url: "",
-  });
+  const [content, setContent] = useState<ProfilContent>(defaults);
 
   useEffect(() => {
+    let mounted = true;
+
     const fetchProfil = async () => {
       try {
         const { data, error } = await supabase
@@ -35,20 +50,21 @@ export const useProfilContent = (): ProfilContent => {
           .single();
 
         if (error || !data) {
-          // Keep defaults
           return;
         }
 
-        setContent({
-          nama_perusahaan: data.nama_perusahaan || "CV HANYA SATU KATA",
-          tagline: data.tagline || "Solusi Terintegrasi Contractor & Leveransier",
-          deskripsi: data.deskripsi || "Kami adalah partner terpercaya dalam konstruksi dan penyediaan material dengan standar tinggi, tepat waktu, dan harga kompetitif.",
-          alamat: data.alamat || "Jalan Kampus UNIDA Nomor 16, Gampong Lamteumen Timur, Kecamatan Jaya Baru, Kota Banda Aceh, Aceh 23320",
-          telepon: data.telepon || "+62 812-3456-7890",
-          email: data.email || "hanyasatukata@gmail.com",
-          maps_link: data.maps_link || "",
-          logo_url: data.logo_url || "",
-        });
+        if (mounted) {
+          setContent({
+            nama_perusahaan: data.nama_perusahaan || defaults.nama_perusahaan,
+            tagline: data.tagline || defaults.tagline,
+            deskripsi: data.deskripsi || defaults.deskripsi,
+            alamat: data.alamat || defaults.alamat,
+            telepon: data.telepon || defaults.telepon,
+            email: data.email || defaults.email,
+            maps_link: data.maps_link || defaults.maps_link,
+            logo_url: data.logo_url || defaults.logo_url,
+          });
+        }
       } catch (error) {
         console.error("Error fetching profil:", error);
       }
@@ -56,18 +72,12 @@ export const useProfilContent = (): ProfilContent => {
 
     fetchProfil();
 
-    // Listen for real-time changes
-    const channel = supabase
-      .channel('profil_changes')
-      .on('postgres_changes', 
-        { event: '*', schema: 'public', table: 'profil' },
-        () => {
-          fetchProfil();
-        }
-      )
-      .subscribe();
+    const channel = createRealtimeChannel('profil_changes', () => {
+      fetchProfil();
+    });
 
     return () => {
+      mounted = false;
       supabase.removeChannel(channel);
     };
   }, []);

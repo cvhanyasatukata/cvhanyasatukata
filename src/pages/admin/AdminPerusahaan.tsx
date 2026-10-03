@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Star, Camera, X, Send, ThumbsUp, MessageSquare, Plus, Trash2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 import AdminLayout from "./AdminLayout";
 
 const AdminPerusahaan: React.FC = () => {
@@ -20,220 +21,210 @@ const AdminPerusahaan: React.FC = () => {
     resetFormData();
   }, [activeSection]);
 
-  // Dengarkan perubahan dari tab lain (storage event)
-  useEffect(() => {
-    const handleStorageChange = (e: StorageEvent) => {
-      if (e.key === "hsk_reviews" && activeSection === "nilai-inti") {
-        try {
-          const saved = e.newValue ? JSON.parse(e.newValue) : [];
-          setFormData((prev) => ({ ...prev, googleReviews: saved }));
-        } catch { /* ignore */ }
-      }
-    };
-    window.addEventListener("storage", handleStorageChange);
-    return () => window.removeEventListener("storage", handleStorageChange);
-  }, [activeSection]);
-
-  const resetFormData = () => {
+  const resetFormData = async () => {
+    try {
       switch (activeSection) {
         case "profil": {
-          let savedProfil: any = null;
-          if (typeof window !== "undefined") {
-            try {
-              const saved = localStorage.getItem("hsk_perusahaan_profil");
-              if (saved) {
-                savedProfil = JSON.parse(saved);
-              }
-            } catch { /* ignore */ }
+          const { data, error } = await supabase
+            .from('perusahaan')
+            .select('*')
+            .single();
+          
+          if (error || !data) {
+            setFormData({
+              judul: "Profil Perusahaan",
+              subtitle: "Mengenal lebih dekat sejarah, visi misi, struktur organisasi, dan pencapaian CV Hanya Satu Kata sebagai kontraktor dan leveransier terpercaya.",
+              konten: "CV HANYA SATU KATA didirikan dengan tekad sederhana namun besar: memberikan layanan terbaik tanpa kompromi di industri konstruksi, leveransier, dan pengembangan SDM konstruksi nasional.",
+            });
+            return;
           }
+          
           setFormData({
-            judul: savedProfil?.judul || "Profil Perusahaan",
-            subtitle: savedProfil?.subtitle || "Mengenal lebih dekat sejarah, visi misi, struktur organisasi, dan pencapaian CV Hanya Satu Kata sebagai kontraktor dan leveransier terpercaya.",
-            konten: savedProfil?.konten || "CV HANYA SATU KATA didirikan dengan tekad sederhana namun besar: memberikan layanan terbaik tanpa kompromi di industri konstruksi, leveransier, dan pengembangan SDM konstruksi nasional.",
+            judul: data.profil_judul || "Profil Perusahaan",
+            subtitle: data.profil_subtitle || "Mengenal lebih dekat sejarah, visi misi, struktur organisasi, dan pencapaian CV Hanya Satu Kata sebagai kontraktor dan leveransier terpercaya.",
+            konten: data.profil_konten || "CV HANYA SATU KATA didirikan dengan tekad sederhana namun besar: memberikan layanan terbaik tanpa kompromi di industri konstruksi, leveransier, dan pengembangan SDM konstruksi nasional.",
           });
           break;
         }
         case "visi-misi": {
-          let savedVisiMisi: any = null;
-          if (typeof window !== "undefined") {
-            try {
-              const saved = localStorage.getItem("hsk_perusahaan_visi_misi");
-              if (saved) {
-                savedVisiMisi = JSON.parse(saved);
-              }
-            } catch { /* ignore */ }
+          const { data, error } = await supabase
+            .from('perusahaan')
+            .select('*')
+            .single();
+          
+          if (error || !data) {
+            setFormData({
+              visi: "Menjadi penyedia jasa konstruksi dan pengadaan yang paling kredibel dengan reputasi komitmen, ketepatan, dan keandalan eksekusi tanpa kompromi.",
+              misi: "1. Konsistensi Janji Teknis - Menjaga keselarasan antara janji teknis, spesifikasi kerja, dan realizeasi hasil di lapangan secara konsisten.\n2. Tepat Mutu, Volume & Waktu - Menyelesaikan setiap proyek secara tepat mutu, tepat volume, dan tepat waktu tanpa kompromi kualitas.\n3. Kultur Tim Disiplin - Mengembangkan kultur kerja tim yang disiplin, responsif, dan memegang teguh etika profesi di setiap aspek.",
+            });
+            return;
           }
+          
           setFormData({
-            visi: savedVisiMisi?.visi || "Menjadi penyedia jasa konstruksi dan pengadaan yang paling kredibel dengan reputasi komitmen, ketepatan, dan keandalan eksekusi tanpa kompromi.",
-            misi: savedVisiMisi?.misi || "1. Konsistensi Janji Teknis - Menjaga keselarasan antara janji teknis, spesifikasi kerja, dan realizeasi hasil di lapangan secara konsisten.\n2. Tepat Mutu, Volume & Waktu - Menyelesaikan setiap proyek secara tepat mutu, tepat volume, dan tepat waktu tanpa kompromi kualitas.\n3. Kultur Tim Disiplin - Mengembangkan kultur kerja tim yang disiplin, responsif, dan memegang teguh etika profesi di setiap aspek.",
+            visi: data.visi || "Menjadi penyedia jasa konstruksi dan pengadaan yang paling kredibel dengan reputasi komitmen, ketepatan, dan keandalan eksekusi tanpa kompromi.",
+            misi: data.misi || "1. Konsistensi Janji Teknis - Menjaga keselarasan antara janji teknis, spesifikasi kerja, dan realizeasi hasil di lapangan secara konsisten.\n2. Tepat Mutu, Volume & Waktu - Menyelesaikan setiap proyek secara tepat mutu, tepat volume, dan tepat waktu tanpa kompromi kualitas.\n3. Kultur Tim Disiplin - Mengembangkan kultur kerja tim yang disiplin, responsif, dan memegang teguh etika profesi di setiap aspek.",
           });
           break;
         }
         case "nilai-inti": {
-          const baseData: Record<string, any> = {
-            nilaiInti: [
-              { id: 1, title: "Integritas Mutlak", desc: "Satu kata dengan perbuatan. Komitmen yang diberikan langsung ditunaikan tanpa alasan dan tanpa kompromi." },
-              { id: 2, title: "Mutu Tanpa Tawar", desc: "Standar kualitas tertinggi di setiap proses — dari perencanaan hingga serah terima proyek." },
-              { id: 3, title: "Tepat Waktu", desc: "Ketepatan waktu adalah kehormatan. Proyek selesai sesuai jadwal yang dijanjikan." },
-              { id: 4, title: "Kepercayaan", desc: "Membangun hubungan jangka panjang berbasis kepercayaan, transparansi, dan saling menghargai." },
-              { id: 5, title: "Inovasi Berkelanjutan", desc: "Terus belajar dan mengadopsi solusi terbaik untuk meningkatkan efisiensi dan hasil kerja." },
-              { id: 6, title: "Tim yang Solid", desc: "Setiap anggota tim saling mendukung, berbagi pengetahuan, dan bekerja dengan sepenuh hati." },
-            ],
-          };
-          if (typeof window !== "undefined") {
-            try {
-              const saved = localStorage.getItem("hsk_reviews");
-              if (saved) {
-                baseData.googleReviews = JSON.parse(saved);
-              } else {
-                baseData.googleReviews = [];
-              }
-            } catch {
-              baseData.googleReviews = [];
-            }
-          } else {
-            baseData.googleReviews = [];
+          const { data, error } = await supabase
+            .from('perusahaan')
+            .select('*')
+            .single();
+          
+          if (error || !data) {
+            setFormData({
+              nilaiInti: [
+                { id: 1, title: "Integritas Mutlak", desc: "Satu kata dengan perbuatan. Komitmen yang diberikan langsung ditunaikan tanpa alasan dan tanpa kompromi." },
+                { id: 2, title: "Mutu Tanpa Tawar", desc: "Standar kualitas tertinggi di setiap proses — dari perencanaan hingga serah terima proyek." },
+                { id: 3, title: "Tepat Waktu", desc: "Ketepatan waktu adalah kehormatan. Proyek selesai sesuai jadwal yang dijanjikan." },
+                { id: 4, title: "Kepercayaan", desc: "Membangun hubungan jangka panjang berbasis kepercayaan, transparansi, dan saling menghargai." },
+                { id: 5, title: "Inovasi Berkelanjutan", desc: "Terus belajar dan mengadopsi solusi terbaik untuk meningkatkan efisiensi dan hasil kerja." },
+                { id: 6, title: "Tim yang Solid", desc: "Setiap anggota tim saling mendukung, berbagi pengetahuan, dan bekerja dengan sepenuh hati." },
+              ],
+              googleReviews: [],
+            });
+            return;
           }
-          setFormData(baseData);
+          
+          const jsonParse = <T,>(raw: unknown, fallback: T): T => {
+            try {
+              if (raw == null) return fallback;
+              return JSON.parse(String(raw)) as T;
+            } catch {
+              return fallback;
+            }
+          };
+          
+          setFormData({
+            nilaiInti: Array.isArray(data.nilai_inti) ? data.nilai_inti : jsonParse(data.nilai_inti, []),
+            googleReviews: [],
+          });
           break;
         }
         case "struktur": {
-          let savedStruktur: any = null;
-          if (typeof window !== "undefined") {
-            try {
-              const saved = localStorage.getItem("hsk_struktur");
-              if (saved) {
-                savedStruktur = JSON.parse(saved);
-              }
-            } catch { /* ignore */ }
+          const { data, error } = await supabase
+            .from('perusahaan')
+            .select('*')
+            .single();
+          
+          if (error || !data) {
+            setFormData({
+              strukturImage: "",
+              strukturTitle: "SUSUNAN PENGURUS",
+              strukturSubtitle: "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata",
+            });
+            return;
           }
           
-          // Handle format baik objek { title, subtitle, image, positions } maupun array lama
-          if (savedStruktur && typeof savedStruktur === "object" && !Array.isArray(savedStruktur)) {
-            setFormData({
-              strukturImage: savedStruktur.image || "",
-              strukturTitle: savedStruktur.title || "SUSUNAN PENGURUS",
-              strukturSubtitle: savedStruktur.subtitle || "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata",
-            });
-          } else if (Array.isArray(savedStruktur) && savedStruktur.length > 0) {
-            // Jika data lama array, kita tetap support
-            setFormData({
-              strukturImage: "",
-              strukturTitle: "SUSUNAN PENGURUS",
-              strukturSubtitle: "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata",
-            });
-          } else {
-            setFormData({
-              strukturImage: "",
-              strukturTitle: "SUSUNAN PENGURUS",
-              strukturSubtitle: "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata",
-            });
-          }
+          setFormData({
+            strukturImage: data.struktur_image || "",
+            strukturTitle: data.struktur_title || "SUSUNAN PENGURUS",
+            strukturSubtitle: data.struktur_subtitle || "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata",
+          });
           break;
         }
         case "strategi": {
-          let savedStrategi: any = null;
-          if (typeof window !== "undefined") {
-            try {
-              const saved = localStorage.getItem("hsk_perusahaan_strategi");
-              if (saved) {
-                savedStrategi = JSON.parse(saved);
-              }
-            } catch { /* ignore */ }
+          const { data, error } = await supabase
+            .from('perusahaan')
+            .select('*')
+            .single();
+          
+          if (error || !data) {
+            setFormData({
+              strategi: [
+                { id: 1, title: "Kualitas Tanpa Kompromi", desc: "Setiap material, proses, dan hasil kerja melalui QC ketat berstandar nasional dan internasional." },
+                { id: 2, title: "Efisiensi Biaya Proyek", desc: "Pengelolaan RAB yang transparan dan optimasi sumber daya untuk memberikan harga kompetitif." },
+                { id: 3, title: "Pengembangan SDM Berkelanjutan", desc: "Investasi pelatihan dan sertifikasi berkelanjutan agar SDM selalu relevan dengan industri." },
+              ],
+            });
+            return;
           }
+          
+          const jsonParse = <T,>(raw: unknown, fallback: T): T => {
+            try {
+              if (raw == null) return fallback;
+              return JSON.parse(String(raw)) as T;
+            } catch {
+              return fallback;
+            }
+          };
+          
           setFormData({
-            strategi: savedStrategi || [
-              { id: 1, title: "Kualitas Tanpa Kompromi", desc: "Setiap material, proses, dan hasil kerja melalui QC ketat berstandar nasional dan internasional." },
-              { id: 2, title: "Efisiensi Biaya Proyek", desc: "Pengelolaan RAB yang transparan dan optimasi sumber daya untuk memberikan harga kompetitif." },
-              { id: 3, title: "Pengembangan SDM Berkelanjutan", desc: "Investasi pelatihan dan sertifikasi berkelanjutan agar SDM selalu relevan dengan industri." },
-            ],
+            strategi: Array.isArray(data.strategi) ? data.strategi : jsonParse(data.strategi, []),
           });
           break;
         }
         default:
           setFormData({});
       }
-    };
+    } catch (error) {
+      console.error("Error fetching perusahaan data:", error);
+    }
+  };
 
-  const handleSave = () => {
-      if (activeSection === "nilai-inti" && Array.isArray(formData.googleReviews)) {
-        try {
-          localStorage.setItem("hsk_reviews", JSON.stringify(formData.googleReviews));
-        } catch { /* ignore */ }
+  const handleSave = async () => {
+    try {
+      const { data, error: selectError } = await supabase
+        .from('perusahaan')
+        .select('*')
+        .single();
+      
+      if (selectError && selectError.code !== 'PGRST116') {
+        console.error("Error checking existing perusahaan:", selectError);
+        alert("Gagal memeriksa data perusahaan yang ada!");
+        return;
       }
-      if (activeSection === "struktur") {
-        try {
-          const payload = {
-            image: formData.strukturImage || "",
-            title: formData.strukturTitle || "SUSUNAN PENGURUS",
-            subtitle: formData.strukturSubtitle || "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata",
-            updatedAt: new Date().toISOString(),
-          };
-          localStorage.setItem("hsk_struktur", JSON.stringify(payload));
-          window.dispatchEvent(new CustomEvent("hsk_struktur_updated", { detail: payload }));
-          // Trigger storage event manual untuk preview yang berada di window yang sama
-          window.dispatchEvent(new StorageEvent("storage", {
-            key: "hsk_struktur",
-            newValue: JSON.stringify(payload)
-          }));
-        } catch { /* ignore */ }
-      }
+      
+      const payload: any = {};
+      
       if (activeSection === "profil") {
-        try {
-          const payload = {
-            judul: formData.judul || "",
-            subtitle: formData.subtitle || "",
-            konten: formData.konten || "",
-            updatedAt: new Date().toISOString(),
-          };
-          localStorage.setItem("hsk_perusahaan_profil", JSON.stringify(payload));
-          window.dispatchEvent(new CustomEvent("hsk_perusahaan_updated", { detail: payload }));
-          window.dispatchEvent(new StorageEvent("storage", {
-            key: "hsk_perusahaan_profil",
-            newValue: JSON.stringify(payload)
-          }));
-        } catch { /* ignore */ }
+        payload.profil_judul = formData.judul;
+        payload.profil_subtitle = formData.subtitle;
+        payload.profil_konten = formData.konten;
+      } else if (activeSection === "visi-misi") {
+        payload.visi = formData.visi;
+        payload.misi = formData.misi;
+      } else if (activeSection === "nilai-inti") {
+        payload.nilai_inti = formData.nilaiInti;
+      } else if (activeSection === "struktur") {
+        payload.struktur_image = formData.strukturImage;
+        payload.struktur_title = formData.strukturTitle;
+        payload.struktur_subtitle = formData.strukturSubtitle;
+      } else if (activeSection === "strategi") {
+        payload.strategi = formData.strategi;
       }
-      if (activeSection === "visi-misi") {
-        try {
-          const payload = {
-            visi: formData.visi || "",
-            misi: formData.misi || "",
-            updatedAt: new Date().toISOString(),
-          };
-          localStorage.setItem("hsk_perusahaan_visi_misi", JSON.stringify(payload));
-          window.dispatchEvent(new CustomEvent("hsk_perusahaan_updated", { detail: payload }));
-          window.dispatchEvent(new StorageEvent("storage", {
-            key: "hsk_perusahaan_visi_misi",
-            newValue: JSON.stringify(payload)
-          }));
-        } catch { /* ignore */ }
+      
+      if (data) {
+        const { error: updateError } = await supabase
+          .from('perusahaan')
+          .update(payload)
+          .eq('id', data.id);
+        
+        if (updateError) {
+          console.error("Error updating perusahaan:", updateError);
+          alert("Gagal menyimpan perubahan!");
+          return;
+        }
+      } else {
+        const { error: insertError } = await supabase
+          .from('perusahaan')
+          .insert(payload);
+        
+        if (insertError) {
+          console.error("Error inserting perusahaan:", insertError);
+          alert("Gagal menyimpan data baru!");
+          return;
+        }
       }
-      if (activeSection === "nilai-inti") {
-        try {
-          const payload = formData.nilaiInti || [];
-          localStorage.setItem("hsk_perusahaan_nilai_inti", JSON.stringify(payload));
-          window.dispatchEvent(new CustomEvent("hsk_perusahaan_updated", { detail: payload }));
-          window.dispatchEvent(new StorageEvent("storage", {
-            key: "hsk_perusahaan_nilai_inti",
-            newValue: JSON.stringify(payload)
-          }));
-        } catch { /* ignore */ }
-      }
-      if (activeSection === "strategi") {
-        try {
-          const payload = formData.strategi || [];
-          localStorage.setItem("hsk_perusahaan_strategi", JSON.stringify(payload));
-          window.dispatchEvent(new CustomEvent("hsk_perusahaan_updated", { detail: payload }));
-          window.dispatchEvent(new StorageEvent("storage", {
-            key: "hsk_perusahaan_strategi",
-            newValue: JSON.stringify(payload)
-          }));
-        } catch { /* ignore */ }
-      }
-      setIsEditing(false);
+      
       alert("Perubahan berhasil disimpan!");
-    };
+      setIsEditing(false);
+    } catch (error) {
+      console.error("Error saving perusahaan:", error);
+      alert("Gagal menyimpan perubahan!");
+    }
+  };
 
   const handleAddStrategi = () => {
     setFormData((prev) => ({
@@ -280,7 +271,7 @@ const AdminPerusahaan: React.FC = () => {
     }));
   };
 
-  const handleSubmitReview = (e: React.FormEvent) => {
+  const handleSubmitReview = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!reviewForm.name || !reviewForm.review) {
       alert("Mohon isi nama dan ulasan Anda");
@@ -301,9 +292,51 @@ const AdminPerusahaan: React.FC = () => {
       updatedReviews = [newReview, ...(formData.googleReviews || [])];
     }
     setFormData((prev) => ({ ...prev, googleReviews: updatedReviews }));
+    
+    // Save to Supabase
     try {
-      localStorage.setItem("hsk_reviews", JSON.stringify(updatedReviews));
-    } catch { /* ignore */ }
+      const { data: existingData, error: selectError } = await supabase
+        .from('perusahaan')
+        .select('*')
+        .single();
+      
+      if (selectError && selectError.code !== 'PGRST116') {
+        console.error("Error checking existing perusahaan:", selectError);
+        alert("Gagal menyimpan ulasan!");
+        return;
+      }
+      
+      const payload = {
+        google_reviews: updatedReviews,
+        updated_at: new Date().toISOString(),
+      };
+      
+      if (existingData) {
+        const { error: updateError } = await supabase
+          .from('perusahaan')
+          .update(payload)
+          .eq('id', existingData.id);
+        
+        if (updateError) {
+          console.error("Error updating perusahaan:", updateError);
+          alert("Gagal menyimpan ulasan!");
+          return;
+        }
+      } else {
+        const { error: insertError } = await supabase
+          .from('perusahaan')
+          .insert(payload);
+        
+        if (insertError) {
+          console.error("Error inserting perusahaan:", insertError);
+          alert("Gagal menyimpan ulasan!");
+          return;
+        }
+      }
+    } catch (error) {
+      console.error("Error saving review:", error);
+    }
+    
     setReviewForm({ name: "", project: "", review: "", rating: 5, photoPreviews: [] });
     setEditingReviewId(null);
     alert(editingReviewId ? "Ulasan berhasil diperbarui!" : "Ulasan berhasil ditambahkan!");
@@ -320,13 +353,55 @@ const AdminPerusahaan: React.FC = () => {
     setEditingReviewId(review.id);
   };
 
-  const handleDeleteReview = (id: string) => {
+  const handleDeleteReview = async (id: string) => {
     if (!confirm("Hapus ulasan ini?")) return;
     const updatedReviews = (formData.googleReviews || []).filter((r: any) => r.id !== id);
     setFormData((prev) => ({ ...prev, googleReviews: updatedReviews }));
+    
+    // Save to Supabase
     try {
-      localStorage.setItem("hsk_reviews", JSON.stringify(updatedReviews));
-    } catch { /* ignore */ }
+      const { data: existingData, error: selectError } = await supabase
+        .from('perusahaan')
+        .select('*')
+        .single();
+      
+      if (selectError && selectError.code !== 'PGRST116') {
+        console.error("Error checking existing perusahaan:", selectError);
+        alert("Gagal menghapus ulasan!");
+        return;
+      }
+      
+      const payload = {
+        google_reviews: updatedReviews,
+        updated_at: new Date().toISOString(),
+      };
+      
+      if (existingData) {
+        const { error: updateError } = await supabase
+          .from('perusahaan')
+          .update(payload)
+          .eq('id', existingData.id);
+        
+        if (updateError) {
+          console.error("Error updating perusahaan:", updateError);
+          alert("Gagal menghapus ulasan!");
+          return;
+        }
+      } else {
+        const { error: insertError } = await supabase
+          .from('perusahaan')
+          .insert(payload);
+        
+        if (insertError) {
+          console.error("Error inserting perusahaan:", insertError);
+          alert("Gagal menghapus ulasan!");
+          return;
+        }
+      }
+    } catch (error) {
+      console.error("Error deleting review:", error);
+    }
+    
     if (editingReviewId === id) {
       setReviewForm({ name: "", project: "", review: "", rating: 5, photoPreviews: [] });
       setEditingReviewId(null);
@@ -335,6 +410,75 @@ const AdminPerusahaan: React.FC = () => {
   };
 
   const handleCancelReviewForm = () => {
+    setReviewForm({ name: "", project: "", review: "", rating: 5, photoPreviews: [] });
+    setEditingReviewId(null);
+  };
+
+  const handleSaveNilaiInti = async () => {
+    setFormData((prev) => ({ ...prev, nilaiInti: editingNilaiInti }));
+    
+    // Save to Supabase
+    try {
+      const { data, error: selectError } = await supabase
+        .from('perusahaan')
+        .select('*')
+        .single();
+      
+      if (selectError && selectError.code !== 'PGRST116') {
+        console.error("Error checking existing perusahaan:", selectError);
+        alert("Gagal menyimpan nilai inti!");
+        return;
+      }
+      
+      const payload = {
+        nilai_inti: editingNilaiInti,
+        updated_at: new Date().toISOString(),
+      };
+      
+      if (data) {
+        const { error: updateError } = await supabase
+          .from('perusahaan')
+          .update(payload)
+          .eq('id', data.id);
+        
+        if (updateError) {
+          console.error("Error updating perusahaan:", updateError);
+          alert("Gagal menyimpan nilai inti!");
+          return;
+        }
+      } else {
+        const { error: insertError } = await supabase
+          .from('perusahaan')
+          .insert(payload);
+        
+        if (insertError) {
+          console.error("Error inserting perusahaan:", insertError);
+          alert("Gagal menyimpan nilai inti!");
+          return;
+        }
+      }
+    } catch (error) {
+      console.error("Error saving nilai inti:", error);
+    }
+    
+    setIsEditingNilaiInti(false);
+  };
+
+  const handleCancelNilaiInti = () => {
+    setIsEditingNilaiInti(false);
+  };
+
+  const handleStartEditNilaiInti = () => {
+    setEditingNilaiInti(JSON.parse(JSON.stringify(formData.nilaiInti || [])));
+    setIsEditingNilaiInti(true);
+  };
+
+  const handleStartEditReviews = () => {
+    setIsEditingReviews(true);
+  };
+
+  const handleCancelReviews = () => {
+    setIsEditingReviews(false);
     setReviewForm({ name: "", project: "", review: "", rating: 5, photoPreviews: [] });
     setEditingReviewId(null);
   };
@@ -420,6 +564,13 @@ const AdminPerusahaan: React.FC = () => {
                           editingReviewId={editingReviewId}
                           setEditingReviewId={setEditingReviewId}
                           handleCancelReviewForm={handleCancelReviewForm}
+                          isEditingNilaiInti={isEditingNilaiInti}
+                          isEditingReviews={isEditingReviews}
+                          handleStartEditNilaiInti={handleStartEditNilaiInti}
+                          handleSaveNilaiInti={handleSaveNilaiInti}
+                          handleCancelNilaiInti={handleCancelNilaiInti}
+                          handleStartEditReviews={handleStartEditReviews}
+                          handleCancelReviews={handleCancelReviews}
                         />
                       )}
 
@@ -560,53 +711,26 @@ interface NilaiIntiSectionProps {
   editingReviewId: string | null;
   setEditingReviewId: React.Dispatch<React.SetStateAction<string | null>>;
   handleCancelReviewForm: () => void;
+  isEditingNilaiInti: boolean;
+  isEditingReviews: boolean;
+  handleStartEditNilaiInti: () => void;
+  handleSaveNilaiInti: () => void;
+  handleCancelNilaiInti: () => void;
+  handleStartEditReviews: () => void;
+  handleCancelReviews: () => void;
 }
 
 const NilaiIntiSection: React.FC<NilaiIntiSectionProps> = ({
   formData, setFormData,
   reviewForm, setReviewForm, fileInputRef, handlePhotoChange, removePhoto,
-  handleSubmitReview, handleEditReview, handleDeleteReview, editingReviewId, setEditingReviewId, handleCancelReviewForm
+  handleSubmitReview, handleEditReview, handleDeleteReview, editingReviewId, setEditingReviewId, handleCancelReviewForm,
+  isEditingNilaiInti, isEditingReviews, handleStartEditNilaiInti, handleSaveNilaiInti, handleCancelNilaiInti,
+  handleStartEditReviews, handleCancelReviews
 }) => {
   const reviews: any[] = formData.googleReviews || [];
 
   // Local state for editing 6 Nilai Inti (independent from Google Reviews editing)
-  const [isEditingNilaiInti, setIsEditingNilaiInti] = useState(false);
   const [editingNilaiInti, setEditingNilaiInti] = useState<any[]>([]);
-
-  // Local state for editing Google Reviews
-  const [isEditingReviews, setIsEditingReviews] = useState(false);
-
-  const handleStartEditNilaiInti = () => {
-    setEditingNilaiInti(JSON.parse(JSON.stringify(formData.nilaiInti || [])));
-    setIsEditingNilaiInti(true);
-  };
-
-  const handleSaveNilaiInti = () => {
-      setFormData((prev) => ({ ...prev, nilaiInti: editingNilaiInti }));
-      try {
-        localStorage.setItem("hsk_perusahaan_nilai_inti", JSON.stringify(editingNilaiInti));
-        window.dispatchEvent(new CustomEvent("hsk_perusahaan_updated", { detail: editingNilaiInti }));
-        window.dispatchEvent(new StorageEvent("storage", {
-          key: "hsk_perusahaan_nilai_inti",
-          newValue: JSON.stringify(editingNilaiInti)
-        }));
-      } catch { /* ignore */ }
-      setIsEditingNilaiInti(false);
-    };
-
-  const handleCancelNilaiInti = () => {
-    setIsEditingNilaiInti(false);
-  };
-
-  const handleStartEditReviews = () => {
-    setIsEditingReviews(true);
-  };
-
-  const handleCancelReviews = () => {
-    setIsEditingReviews(false);
-    setReviewForm({ name: "", project: "", review: "", rating: 5, photoPreviews: [] });
-    setEditingReviewId(null);
-  };
 
   const nilaiInti = formData.nilaiInti || [
     { id: 1, title: "Integritas Mutlak", desc: "Satu kata dengan perbuatan." },
@@ -654,7 +778,7 @@ const NilaiIntiSection: React.FC<NilaiIntiSectionProps> = ({
           /* ---- MODE EDIT NILAI INTI ---- */
           <div className="p-6 space-y-4">
             <p className="text-xs text-slate-500 bg-blue-50 border border-blue-200 rounded-lg p-3">
-              Edit judul dan deskripsi keenam nilai inti. Perubahan disimpan ke localStorage dan akan tampil di halaman publik.
+              Edit judul dan deskripsi keenam nilai inti. Perubahan disimpan ke Supabase dan akan tampil di halaman publik.
             </p>
             {editingNilaiInti.map((item, idx) => (
               <div key={item.id} className="bg-slate-50 rounded-lg p-4">
@@ -716,14 +840,20 @@ const NilaiIntiSection: React.FC<NilaiIntiSectionProps> = ({
           </h3>
           <div className="flex items-center gap-2">
             <button
-              onClick={() => {
+              onClick={async () => {
                 try {
-                  const saved = localStorage.getItem("hsk_reviews");
-                  if (saved) {
-                    setFormData((prev) => ({ ...prev, googleReviews: JSON.parse(saved) }));
-                  } else {
+                  const { data, error } = await supabase
+                    .from('perusahaan')
+                    .select('*')
+                    .single();
+                  
+                  if (error || !data) {
                     setFormData((prev) => ({ ...prev, googleReviews: [] }));
+                    return;
                   }
+                  
+                  const reviews = Array.isArray(data.google_reviews) ? data.google_reviews : [];
+                  setFormData((prev) => ({ ...prev, googleReviews: reviews }));
                 } catch { /* ignore */ }
               }}
               className="text-xs bg-slate-200 hover:bg-slate-300 text-slate-600 font-medium px-3 py-1.5 rounded-lg"
@@ -935,39 +1065,100 @@ const StrukturSection: React.FC<SectionProps> = ({ isEditing, formData, setFormD
       }
   
       const reader = new FileReader();
-      reader.onload = (event) => {
+      reader.onload = async (event) => {
         const base64 = event.target?.result as string;
         setFormData((prev) => ({
           ...prev,
           strukturImage: base64,
         }));
+        
         // Auto-save immediately when image is uploaded
-        // This ensures the image is available in the public panel even without clicking "Simpan Perubahan"
-        const payload = {
-          image: base64,
-          title: formData.strukturTitle || "SUSUNAN PENGURUS",
-          subtitle: formData.strukturSubtitle || "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata",
-          updatedAt: new Date().toISOString(),
-        };
         try {
-          localStorage.setItem("hsk_struktur", JSON.stringify(payload));
-          window.dispatchEvent(new CustomEvent("hsk_struktur_updated", { detail: payload }));
-          // Trigger storage event manual untuk preview yang berada di window yang sama
-          window.dispatchEvent(new StorageEvent("storage", {
-            key: "hsk_struktur",
-            newValue: JSON.stringify(payload)
-          }));
+          const { data, error: selectError } = await supabase
+            .from('perusahaan')
+            .select('*')
+            .single();
+          
+          const payload = {
+            struktur_image: base64,
+            struktur_title: formData.strukturTitle || "SUSUNAN PENGURUS",
+            struktur_subtitle: formData.strukturSubtitle || "Struktur Kepengurusan & Organisasi CV Hanya Satu Kata",
+            updated_at: new Date().toISOString(),
+          };
+          
+          if (selectError && selectError.code !== 'PGRST116') {
+            console.error("Error checking existing perusahaan:", selectError);
+            return;
+          }
+          
+          if (data) {
+            const { error: updateError } = await supabase
+              .from('perusahaan')
+              .update(payload)
+              .eq('id', data.id);
+            
+            if (updateError) {
+              console.error("Error updating perusahaan:", updateError);
+              alert("Gagal menyimpan gambar!");
+              return;
+            }
+          } else {
+            const { error: insertError } = await supabase
+              .from('perusahaan')
+              .insert(payload);
+            
+            if (insertError) {
+              console.error("Error inserting perusahaan:", insertError);
+              alert("Gagal menyimpan gambar!");
+              return;
+            }
+          }
+          
           alert("Gambar berhasil diunggah dan disimpan otomatis!");
-        } catch { /* ignore */ }
+        } catch (error) {
+          console.error("Error saving struktur image:", error);
+        }
       };
       reader.readAsDataURL(file);
     };
 
-  const removeImage = () => {
+  const removeImage = async () => {
     setFormData((prev) => ({
       ...prev,
       strukturImage: "",
     }));
+    
+    try {
+      const { data, error: selectError } = await supabase
+        .from('perusahaan')
+        .select('*')
+        .single();
+      
+      if (selectError && selectError.code !== 'PGRST116') {
+        console.error("Error checking existing perusahaan:", selectError);
+        return;
+      }
+      
+      const payload = {
+        struktur_image: "",
+        updated_at: new Date().toISOString(),
+      };
+      
+      if (data) {
+        const { error: updateError } = await supabase
+          .from('perusahaan')
+          .update(payload)
+          .eq('id', data.id);
+        
+        if (updateError) {
+          console.error("Error updating perusahaan:", updateError);
+          return;
+        }
+      }
+    } catch (error) {
+      console.error("Error removing struktur image:", error);
+    }
+    
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }

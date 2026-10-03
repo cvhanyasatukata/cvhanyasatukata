@@ -98,52 +98,95 @@ const defaults: HomeContent = {
   },
 };
 
+// Shared fetch function
+async function fetchHomeContent(): Promise<HomeContent> {
+  try {
+    const { data, error } = await supabase
+      .from('home_content')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .single();
+
+    if (error || !data) {
+      return defaults;
+    }
+
+    return {
+      hero: {
+        badge: data.hero_badge || defaults.hero.badge,
+        title1: data.hero_title1 || defaults.hero.title1,
+        title2: data.hero_title2 || defaults.hero.title2,
+        title3: data.hero_title3 || defaults.hero.title3,
+        desc: data.hero_desc || defaults.hero.desc,
+        bgImage: data.hero_bg_image || defaults.hero.bgImage,
+      },
+      about: {
+        badge: data.about_badge || defaults.about.badge,
+        heading: data.about_heading || defaults.about.heading,
+        paragraph: data.about_paragraph || defaults.about.paragraph,
+        imageUrl: data.about_image_url || defaults.about.imageUrl,
+        badgeText: data.about_badge_text || defaults.about.badgeText,
+        badgeSub: data.about_badge_sub || defaults.about.badgeSub,
+        features: data.about_features || defaults.about.features,
+      },
+      maps: {
+        embedUrl: data.maps_embed_url || defaults.maps.embedUrl,
+        mapsLink: data.maps_link || defaults.maps.mapsLink,
+        locationName: data.location_name || defaults.maps.locationName,
+        locationCity: data.location_city || defaults.maps.locationCity,
+      },
+      header: {
+        email: data.header_email || defaults.header.email,
+        postalCode: data.header_postal_code || defaults.header.postalCode,
+        workingHours: data.header_working_hours || defaults.header.workingHours,
+      },
+      footer: {
+        brandDesc: data.footer_brand_desc || defaults.footer.brandDesc,
+        LayananUtama: data.footer_layanan_utama || defaults.footer.LayananUtama,
+        address: data.footer_address || defaults.footer.address,
+        socialIg: data.footer_social_ig || defaults.footer.socialIg,
+        socialTiktok: data.footer_social_tiktok || defaults.footer.socialTiktok,
+      },
+    };
+  } catch (error) {
+    console.error("Error fetching home content:", error);
+    return defaults;
+  }
+}
+
+function createRealtimeChannel(channelName: string, onChange: () => void) {
+  const channel = supabase.channel(channelName);
+  channel.on(
+    'postgres_changes',
+    { event: '*', schema: 'public', table: 'home_content' },
+    onChange
+  );
+  channel.subscribe();
+  return channel;
+}
+
 export function useHeroContent(): HeroContent {
   const [content, setContent] = useState<HeroContent>(defaults.hero);
 
   useEffect(() => {
-    const fetchHome = async () => {
-      try {
-        const { data, error } = await supabase
-          .from('home_content')
-          .select('*')
-          .order('created_at', { ascending: false })
-          .limit(1)
-          .single();
+    let mounted = true;
 
-        if (error || !data) {
-          setContent(defaults.hero);
-          return;
-        }
-
-        setContent({
-          badge: data.hero_badge || defaults.hero.badge,
-          title1: data.hero_title1 || defaults.hero.title1,
-          title2: data.hero_title2 || defaults.hero.title2,
-          title3: data.hero_title3 || defaults.hero.title3,
-          desc: data.hero_desc || defaults.hero.desc,
-          bgImage: data.hero_bg_image || defaults.hero.bgImage,
-        });
-      } catch (error) {
-        console.error("Error fetching hero:", error);
-        setContent(defaults.hero);
+    const fetchData = async () => {
+      const homeContent = await fetchHomeContent();
+      if (mounted) {
+        setContent(homeContent.hero);
       }
     };
 
-    fetchHome();
+    fetchData();
 
-    // Listen for real-time changes
-    const channel = supabase
-      .channel('home_changes')
-      .on('postgres_changes', 
-        { event: '*', schema: 'public', table: 'home_content' },
-        () => {
-          fetchHome();
-        }
-      )
-      .subscribe();
+    const channel = createRealtimeChannel('home_hero_changes', () => {
+      fetchData();
+    });
 
     return () => {
+      mounted = false;
       supabase.removeChannel(channel);
     };
   }, []);
@@ -155,49 +198,23 @@ export function useAboutContent(): AboutContent {
   const [content, setContent] = useState<AboutContent>(defaults.about);
 
   useEffect(() => {
-    const fetchHome = async () => {
-      try {
-        const { data, error } = await supabase
-          .from('home_content')
-          .select('*')
-          .order('created_at', { ascending: false })
-          .limit(1)
-          .single();
+    let mounted = true;
 
-        if (error || !data) {
-          setContent(defaults.about);
-          return;
-        }
-
-        setContent({
-          badge: data.about_badge || defaults.about.badge,
-          heading: data.about_heading || defaults.about.heading,
-          paragraph: data.about_paragraph || defaults.about.paragraph,
-          imageUrl: data.about_image_url || defaults.about.imageUrl,
-          badgeText: data.about_badge_text || defaults.about.badgeText,
-          badgeSub: data.about_badge_sub || defaults.about.badgeSub,
-          features: data.about_features || defaults.about.features,
-        });
-      } catch (error) {
-        console.error("Error fetching about:", error);
-        setContent(defaults.about);
+    const fetchData = async () => {
+      const homeContent = await fetchHomeContent();
+      if (mounted) {
+        setContent(homeContent.about);
       }
     };
 
-    fetchHome();
+    fetchData();
 
-    // Listen for real-time changes
-    const channel = supabase
-      .channel('home_changes')
-      .on('postgres_changes', 
-        { event: '*', schema: 'public', table: 'home_content' },
-        () => {
-          fetchHome();
-        }
-      )
-      .subscribe();
+    const channel = createRealtimeChannel('home_about_changes', () => {
+      fetchData();
+    });
 
     return () => {
+      mounted = false;
       supabase.removeChannel(channel);
     };
   }, []);
@@ -209,46 +226,23 @@ export function useMapsContent(): MapsContent {
   const [content, setContent] = useState<MapsContent>(defaults.maps);
 
   useEffect(() => {
-    const fetchHome = async () => {
-      try {
-        const { data, error } = await supabase
-          .from('home_content')
-          .select('*')
-          .order('created_at', { ascending: false })
-          .limit(1)
-          .single();
+    let mounted = true;
 
-        if (error || !data) {
-          setContent(defaults.maps);
-          return;
-        }
-
-        setContent({
-          embedUrl: data.maps_embed_url || defaults.maps.embedUrl,
-          mapsLink: data.maps_link || defaults.maps.mapsLink,
-          locationName: data.location_name || defaults.maps.locationName,
-          locationCity: data.location_city || defaults.maps.locationCity,
-        });
-      } catch (error) {
-        console.error("Error fetching maps:", error);
-        setContent(defaults.maps);
+    const fetchData = async () => {
+      const homeContent = await fetchHomeContent();
+      if (mounted) {
+        setContent(homeContent.maps);
       }
     };
 
-    fetchHome();
+    fetchData();
 
-    // Listen for real-time changes
-    const channel = supabase
-      .channel('home_changes')
-      .on('postgres_changes', 
-        { event: '*', schema: 'public', table: 'home_content' },
-        () => {
-          fetchHome();
-        }
-      )
-      .subscribe();
+    const channel = createRealtimeChannel('home_maps_changes', () => {
+      fetchData();
+    });
 
     return () => {
+      mounted = false;
       supabase.removeChannel(channel);
     };
   }, []);
@@ -260,45 +254,23 @@ export function useHeaderContent(): HeaderContent {
   const [content, setContent] = useState<HeaderContent>(defaults.header);
 
   useEffect(() => {
-    const fetchHome = async () => {
-      try {
-        const { data, error } = await supabase
-          .from('home_content')
-          .select('*')
-          .order('created_at', { ascending: false })
-          .limit(1)
-          .single();
+    let mounted = true;
 
-        if (error || !data) {
-          setContent(defaults.header);
-          return;
-        }
-
-        setContent({
-          email: data.header_email || defaults.header.email,
-          postalCode: data.header_postal_code || defaults.header.postalCode,
-          workingHours: data.header_working_hours || defaults.header.workingHours,
-        });
-      } catch (error) {
-        console.error("Error fetching header:", error);
-        setContent(defaults.header);
+    const fetchData = async () => {
+      const homeContent = await fetchHomeContent();
+      if (mounted) {
+        setContent(homeContent.header);
       }
     };
 
-    fetchHome();
+    fetchData();
 
-    // Listen for real-time changes
-    const channel = supabase
-      .channel('home_changes')
-      .on('postgres_changes', 
-        { event: '*', schema: 'public', table: 'home_content' },
-        () => {
-          fetchHome();
-        }
-      )
-      .subscribe();
+    const channel = createRealtimeChannel('home_header_changes', () => {
+      fetchData();
+    });
 
     return () => {
+      mounted = false;
       supabase.removeChannel(channel);
     };
   }, []);
@@ -310,47 +282,23 @@ export function useFooterContent(): FooterContent {
   const [content, setContent] = useState<FooterContent>(defaults.footer);
 
   useEffect(() => {
-    const fetchHome = async () => {
-      try {
-        const { data, error } = await supabase
-          .from('home_content')
-          .select('*')
-          .order('created_at', { ascending: false })
-          .limit(1)
-          .single();
+    let mounted = true;
 
-        if (error || !data) {
-          setContent(defaults.footer);
-          return;
-        }
-
-        setContent({
-          brandDesc: data.footer_brand_desc || defaults.footer.brandDesc,
-          LayananUtama: data.footer_layanan_utama || defaults.footer.LayananUtama,
-          address: data.footer_address || defaults.footer.address,
-          socialIg: data.footer_social_ig || defaults.footer.socialIg,
-          socialTiktok: data.footer_social_tiktok || defaults.footer.socialTiktok,
-        });
-      } catch (error) {
-        console.error("Error fetching footer:", error);
-        setContent(defaults.footer);
+    const fetchData = async () => {
+      const homeContent = await fetchHomeContent();
+      if (mounted) {
+        setContent(homeContent.footer);
       }
     };
 
-    fetchHome();
+    fetchData();
 
-    // Listen for real-time changes
-    const channel = supabase
-      .channel('home_changes')
-      .on('postgres_changes', 
-        { event: '*', schema: 'public', table: 'home_content' },
-        () => {
-          fetchHome();
-        }
-      )
-      .subscribe();
+    const channel = createRealtimeChannel('home_footer_changes', () => {
+      fetchData();
+    });
 
     return () => {
+      mounted = false;
       supabase.removeChannel(channel);
     };
   }, []);

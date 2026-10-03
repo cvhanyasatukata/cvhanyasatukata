@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
 import AdminLayout from "./AdminLayout";
 
 const STORAGE_KEYS = {
@@ -56,7 +57,7 @@ const defaultFooter = {
     "Rancang dan Bangun",
     "Program Magang",
   ],
-  address: "jalan Kampus UNIDA Nomor 16, Gampong Lamteumen Timur, Kecamatan Jaya Baru, Kota Banda Aceh, Aceh 23320",
+  address: "Jalan Kampus UNIDA Nomor 16, Gampong Lamteumen Timur, Kecamatan Jaya Baru, Kota Banda Aceh, Aceh 23320",
   socialIg: "https://instagram.com/cvhanyasatukata",
   socialTiktok: "https://tiktok.com/@cv.hanyasatukata",
 };
@@ -126,26 +127,64 @@ const HeroSection: React.FC = () => {
   const [isEditing, setIsEditing] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.hero);
-      if (saved) {
-        setForm(JSON.parse(saved));
-      } else {
+    const fetchHero = async () => {
+      try {
+        const { data, error } = await supabase
+          .from('home_content')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .single();
+
+        if (error || !data) {
+          setForm(defaultHero);
+          return;
+        }
+
+        setForm({
+          badge: data.hero_badge || defaultHero.badge,
+          title1: data.hero_title1 || defaultHero.title1,
+          title2: data.hero_title2 || defaultHero.title2,
+          title3: data.hero_title3 || defaultHero.title3,
+          desc: data.hero_desc || defaultHero.desc,
+          bgImage: data.hero_bg_image || defaultHero.bgImage,
+        });
+      } catch (error) {
+        console.error("Error fetching hero content:", error);
         setForm(defaultHero);
       }
-    } catch {
-      setForm(defaultHero);
-    }
+    };
+
+    fetchHero();
     setIsEditing(false);
   }, []);
 
-  const handleSave = () => {
+  const handleSave = async () => {
     try {
-      localStorage.setItem(STORAGE_KEYS.hero, JSON.stringify(form));
-      window.dispatchEvent(new Event("hsk_home_updated"));
-    } catch { /* ignore */ }
-    setIsEditing(false);
-    alert("Perubahan Hero disimpan!");
+      const { error } = await supabase
+        .from('home_content')
+        .upsert({
+          hero_badge: form.badge,
+          hero_title1: form.title1,
+          hero_title2: form.title2,
+          hero_title3: form.title3,
+          hero_desc: form.desc,
+          hero_bg_image: form.bgImage,
+          updated_at: new Date().toISOString(),
+        }, { onConflict: 'id' });
+
+      if (error) {
+        console.error("Error saving hero content:", error);
+        alert("Gagal menyimpan perubahan!");
+        return;
+      }
+
+      alert("Perubahan Hero disimpan!");
+      setIsEditing(false);
+    } catch (error) {
+      console.error("Error saving hero content:", error);
+      alert("Gagal menyimpan perubahan!");
+    }
   };
 
   return (
@@ -228,26 +267,66 @@ const AboutSection: React.FC = () => {
   const [newFeature, setNewFeature] = useState("");
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.about);
-      if (saved) {
-        setForm(JSON.parse(saved));
-      } else {
+    const fetchAbout = async () => {
+      try {
+        const { data, error } = await supabase
+          .from('home_content')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .single();
+
+        if (error || !data) {
+          setForm(defaultAbout);
+          return;
+        }
+
+        setForm({
+          badge: data.about_badge || defaultAbout.badge,
+          heading: data.about_heading || defaultAbout.heading,
+          paragraph: data.about_paragraph || defaultAbout.paragraph,
+          imageUrl: data.about_image_url || defaultAbout.imageUrl,
+          badgeText: data.about_badge_text || defaultAbout.badgeText,
+          badgeSub: data.about_badge_sub || defaultAbout.badgeSub,
+          features: data.about_features || defaultAbout.features,
+        });
+      } catch (error) {
+        console.error("Error fetching about content:", error);
         setForm(defaultAbout);
       }
-    } catch {
-      setForm(defaultAbout);
-    }
+    };
+
+    fetchAbout();
     setIsEditing(false);
   }, []);
 
-  const handleSave = () => {
+  const handleSave = async () => {
     try {
-      localStorage.setItem(STORAGE_KEYS.about, JSON.stringify(form));
-      window.dispatchEvent(new Event("hsk_home_updated"));
-    } catch { /* ignore */ }
-    setIsEditing(false);
-    alert("Perubahan About disimpan!");
+      const { error } = await supabase
+        .from('home_content')
+        .upsert({
+          about_badge: form.badge,
+          about_heading: form.heading,
+          about_paragraph: form.paragraph,
+          about_image_url: form.imageUrl,
+          about_badge_text: form.badgeText,
+          about_badge_sub: form.badgeSub,
+          about_features: form.features,
+          updated_at: new Date().toISOString(),
+        }, { onConflict: 'id' });
+
+      if (error) {
+        console.error("Error saving about content:", error);
+        alert("Gagal menyimpan perubahan!");
+        return;
+      }
+
+      alert("Perubahan About disimpan!");
+      setIsEditing(false);
+    } catch (error) {
+      console.error("Error saving about content:", error);
+      alert("Gagal menyimpan perubahan!");
+    }
   };
 
   const handleAddFeature = () => {
@@ -366,26 +445,60 @@ const MapsSection: React.FC = () => {
   const [isEditing, setIsEditing] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.maps);
-      if (saved) {
-        setForm(JSON.parse(saved));
-      } else {
+    const fetchMaps = async () => {
+      try {
+        const { data, error } = await supabase
+          .from('home_content')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .single();
+
+        if (error || !data) {
+          setForm(defaultMaps);
+          return;
+        }
+
+        setForm({
+          embedUrl: data.maps_embed_url || defaultMaps.embedUrl,
+          mapsLink: data.maps_link || defaultMaps.mapsLink,
+          locationName: data.location_name || defaultMaps.locationName,
+          locationCity: data.location_city || defaultMaps.locationCity,
+        });
+      } catch (error) {
+        console.error("Error fetching maps content:", error);
         setForm(defaultMaps);
       }
-    } catch {
-      setForm(defaultMaps);
-    }
+    };
+
+    fetchMaps();
     setIsEditing(false);
   }, []);
 
-  const handleSave = () => {
+  const handleSave = async () => {
     try {
-      localStorage.setItem(STORAGE_KEYS.maps, JSON.stringify(form));
-      window.dispatchEvent(new Event("hsk_home_updated"));
-    } catch { /* ignore */ }
-    setIsEditing(false);
-    alert("Perubahan Maps disimpan!");
+      const { error } = await supabase
+        .from('home_content')
+        .upsert({
+          maps_embed_url: form.embedUrl,
+          maps_link: form.mapsLink,
+          location_name: form.locationName,
+          location_city: form.locationCity,
+          updated_at: new Date().toISOString(),
+        }, { onConflict: 'id' });
+
+      if (error) {
+        console.error("Error saving maps content:", error);
+        alert("Gagal menyimpan perubahan!");
+        return;
+      }
+
+      alert("Perubahan Maps disimpan!");
+      setIsEditing(false);
+    } catch (error) {
+      console.error("Error saving maps content:", error);
+      alert("Gagal menyimpan perubahan!");
+    }
   };
 
   return (
@@ -463,26 +576,58 @@ const HeaderSection: React.FC = () => {
   const [isEditing, setIsEditing] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.header);
-      if (saved) {
-        setForm(JSON.parse(saved));
-      } else {
+    const fetchHeader = async () => {
+      try {
+        const { data, error } = await supabase
+          .from('home_content')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .single();
+
+        if (error || !data) {
+          setForm(defaultHeader);
+          return;
+        }
+
+        setForm({
+          email: data.header_email || defaultHeader.email,
+          postalCode: data.header_postal_code || defaultHeader.postalCode,
+          workingHours: data.header_working_hours || defaultHeader.workingHours,
+        });
+      } catch (error) {
+        console.error("Error fetching header content:", error);
         setForm(defaultHeader);
       }
-    } catch {
-      setForm(defaultHeader);
-    }
+    };
+
+    fetchHeader();
     setIsEditing(false);
   }, []);
 
-  const handleSave = () => {
+  const handleSave = async () => {
     try {
-      localStorage.setItem(STORAGE_KEYS.header, JSON.stringify(form));
-      window.dispatchEvent(new Event("hsk_home_updated"));
-    } catch { /* ignore */ }
-    setIsEditing(false);
-    alert("Perubahan Header disimpan!");
+      const { error } = await supabase
+        .from('home_content')
+        .upsert({
+          header_email: form.email,
+          header_postal_code: form.postalCode,
+          header_working_hours: form.workingHours,
+          updated_at: new Date().toISOString(),
+        }, { onConflict: 'id' });
+
+      if (error) {
+        console.error("Error saving header content:", error);
+        alert("Gagal menyimpan perubahan!");
+        return;
+      }
+
+      alert("Perubahan Header disimpan!");
+      setIsEditing(false);
+    } catch (error) {
+      console.error("Error saving header content:", error);
+      alert("Gagal menyimpan perubahan!");
+    }
   };
 
   return (
@@ -556,26 +701,62 @@ const FooterSection: React.FC = () => {
   const [newLayanan, setNewLayanan] = useState("");
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.footer);
-      if (saved) {
-        setForm(JSON.parse(saved));
-      } else {
+    const fetchFooter = async () => {
+      try {
+        const { data, error } = await supabase
+          .from('home_content')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .single();
+
+        if (error || !data) {
+          setForm(defaultFooter);
+          return;
+        }
+
+        setForm({
+          brandDesc: data.footer_brand_desc || defaultFooter.brandDesc,
+          LayananUtama: data.footer_layanan_utama || defaultFooter.LayananUtama,
+          address: data.footer_address || defaultFooter.address,
+          socialIg: data.footer_social_ig || defaultFooter.socialIg,
+          socialTiktok: data.footer_social_tiktok || defaultFooter.socialTiktok,
+        });
+      } catch (error) {
+        console.error("Error fetching footer content:", error);
         setForm(defaultFooter);
       }
-    } catch {
-      setForm(defaultFooter);
-    }
+    };
+
+    fetchFooter();
     setIsEditing(false);
   }, []);
 
-  const handleSave = () => {
+  const handleSave = async () => {
     try {
-      localStorage.setItem(STORAGE_KEYS.footer, JSON.stringify(form));
-      window.dispatchEvent(new Event("hsk_home_updated"));
-    } catch { /* ignore */ }
-    setIsEditing(false);
-    alert("Perubahan Footer disimpan!");
+      const { error } = await supabase
+        .from('home_content')
+        .upsert({
+          footer_brand_desc: form.brandDesc,
+          footer_layanan_utama: form.LayananUtama,
+          footer_address: form.address,
+          footer_social_ig: form.socialIg,
+          footer_social_tiktok: form.socialTiktok,
+          updated_at: new Date().toISOString(),
+        }, { onConflict: 'id' });
+
+      if (error) {
+        console.error("Error saving footer content:", error);
+        alert("Gagal menyimpan perubahan!");
+        return;
+      }
+
+      alert("Perubahan Footer disimpan!");
+      setIsEditing(false);
+    } catch (error) {
+      console.error("Error saving footer content:", error);
+      alert("Gagal menyimpan perubahan!");
+    }
   };
 
   const handleAddLayanan = () => {
