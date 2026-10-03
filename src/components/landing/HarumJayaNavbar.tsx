@@ -34,10 +34,7 @@ import {
   Car,
   Target,
   LineChart,
-  Mail,
-  Star,
-  Activity,
-  Image
+  Mail
 } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
 
@@ -76,32 +73,27 @@ const karirJobs: KarirJob[] = [
 export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenSidebar }) => {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-    const [searchTerm, setSearchTerm] = useState("");
-    const [perusahaanOpen, setPerusahaanOpen] = useState(false);
-    const [karirOpen, setKarirOpen] = useState(false);
-    const [newsOpen, setNewsOpen] = useState(false);
-  
-    // Refs for dropdown containers
-    const perusahaanRef = useRef<HTMLDivElement>(null);
-    const karirRef = useRef<HTMLDivElement>(null);
-    const newsRef = useRef<HTMLDivElement>(null);
-  
-    // Close dropdowns when clicking outside
-    useEffect(() => {
-      function handleClickOutside(event: MouseEvent) {
-        if (perusahaanRef.current && !perusahaanRef.current.contains(event.target as Node)) {
-          setPerusahaanOpen(false);
-        }
-        if (karirRef.current && !karirRef.current.contains(event.target as Node)) {
-          setKarirOpen(false);
-        }
-        if (newsRef.current && !newsRef.current.contains(event.target as Node)) {
-          setNewsOpen(false);
-        }
+  const [searchTerm, setSearchTerm] = useState("");
+  const [perusahaanOpen, setPerusahaanOpen] = useState(false);
+  const [karirOpen, setKarirOpen] = useState(false);
+
+  // Refs for dropdown containers
+  const perusahaanRef = useRef<HTMLDivElement>(null);
+  const karirRef = useRef<HTMLDivElement>(null);
+
+  // Close dropdowns when clicking outside
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (perusahaanRef.current && !perusahaanRef.current.contains(event.target as Node)) {
+        setPerusahaanOpen(false);
       }
-      document.addEventListener("mousedown", handleClickOutside);
-      return () => document.removeEventListener("mousedown", handleClickOutside);
-    }, []);
+      if (karirRef.current && !karirRef.current.contains(event.target as Node)) {
+        setKarirOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
