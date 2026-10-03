@@ -5,10 +5,12 @@ import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
 import { Newspaper, Bell, Calendar, Clock, Sparkles, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useNewsContent } from "@/hooks/useNewsContent";
+import { dataStore, useSupabaseData, NewsItem } from "@/lib/dataStore";
 
 const News: React.FC = () => {
-  const news = useNewsContent();
+  const { data: news, loading } = useSupabaseData<NewsItem>(() => dataStore.getNews(), ["news"]);
+
+  const publishedNews = news.filter((n) => n.published);
 
   return (
     <PageLayout>
@@ -20,7 +22,9 @@ const News: React.FC = () => {
 
       <section className="py-16 sm:py-20 bg-white">
         <div className="container mx-auto max-w-7xl px-4">
-          {news.length === 0 ? (
+          {loading && news.length === 0 ? (
+            <div className="text-center py-12 text-slate-500 text-sm">Memuat berita...</div>
+          ) : publishedNews.length === 0 ? (
             <div className="max-w-3xl mx-auto text-center">
               <div className="relative inline-block">
                 <div className="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-slate-100 to-slate-200 text-slate-400 flex items-center justify-center mb-6 border-2 border-slate-300 shadow-inner">
@@ -70,17 +74,17 @@ const News: React.FC = () => {
                     </div>
                   );
                 })}
+              </div>
 
-                <div className="mt-10 bg-slate-50 border border-slate-200 rounded-xl p-6 max-w-xl mx-auto">
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    Tetap kunjungi halaman ini untuk mendapatkan informasi terbaru tentang aktivitas dan pencapaian CV Hanya Satu Kata. Ikuti kami di media sosial untuk update tercepat.
-                  </p>
-                </div>
+              <div className="mt-10 bg-slate-50 border border-slate-200 rounded-xl p-6 max-w-xl mx-auto">
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Tetap kunjungi halaman ini untuk mendapatkan informasi terbaru tentang aktivitas dan pencapaian CV Hanya Satu Kata. Ikuti kami di media sosial untuk update tercepat.
+                </p>
               </div>
             </div>
           ) : (
             <div className="max-w-4xl mx-auto space-y-6">
-              {news.map((item) => (
+              {publishedNews.map((item) => (
                 <article key={item.id} className="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-all">
                   <div className="flex items-center gap-2 mb-3">
                     <span className="px-2.5 py-1 rounded-md bg-sky-50 border border-sky-100 text-sky-700 text-xs font-semibold">

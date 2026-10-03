@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
+
+const STORAGE_KEYS = {
+  profil: "hsk_perusahaan_profil",
+  visiMisi: "hsk_perusahaan_visi_misi",
+  nilaiInti: "hsk_perusahaan_nilai_inti",
+  strategi: "hsk_perusahaan_strategi",
+};
 
 export interface ProfilContent {
   judul: string;
@@ -25,75 +31,16 @@ export interface StrategiItem {
   desc: string;
 }
 
-export function useProfilContent(): ProfilContent {
-  const [content, setContent] = useState<ProfilContent>({
+const defaults = {
+  profil: {
     judul: "Profil Perusahaan",
     subtitle: "Mengenal lebih dekat sejarah, visi misi, struktur organisasi, dan pencapaian CV Hanya Satu Kata sebagai kontraktor dan leveransier terpercaya.",
     konten: "CV HANYA SATU KATA didirikan dengan tekad sederhana namun besar: memberikan layanan terbaik tanpa kompromi di industri konstruksi, leveransier, dan pengembangan SDM konstruksi nasional.",
-  });
-
-  useEffect(() => {
-    const fetchProfil = async () => {
-      try {
-        const { data, error } = await supabase
-          .from('profil')
-          .select('*')
-          .order('created_at', { ascending: false })
-          .limit(1)
-          .single();
-
-        if (error || !data) {
-          // Keep default values
-          return;
-        }
-
-        // Map database fields to interface
-        setContent({
-          judul: data.nama_perusahaan || "Profil Perusahaan",
-          subtitle: data.tagline || "Mengenal lebih dekat sejarah, visi misi, struktur organisasi, dan pencapaian CV Hanya Satu Kata sebagai kontraktor dan leveransier terpercaya.",
-          konten: data.deskripsi || "CV HANYA SATU KATA didirikan dengan tekad sederhana namun besar: memberikan layanan terbaik tanpa kompromi di industri konstruksi, leveransier, dan pengembangan SDM konstruksi nasional.",
-        });
-      } catch (error) {
-        console.error("Error fetching profil:", error);
-        // Keep default values on error
-      }
-    };
-
-    fetchProfil();
-
-    // Listen for real-time changes
-    const channel = supabase
-      .channel('profil_changes')
-      .on('postgres_changes', 
-        { event: '*', schema: 'public', table: 'profil' },
-        () => {
-          fetchProfil();
-        }
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, []);
-
-  return content;
-}
-
-// For now, I'll keep the other hooks using localStorage until I create the tables
-// But I'll update them to use Supabase once the tables are created
-
-const STORAGE_KEYS = {
-  visiMisi: "hsk_perusahaan_visi_misi",
-  nilaiInti: "hsk_perusahaan_nilai_inti",
-  strategi: "hsk_perusahaan_strategi",
-};
-
-const defaults = {
+  },
   visiMisi: {
       heading: "Fondasi yang Membawa Arah",
       visi: "Menjadi penyedia jasa konstruksi dan pengadaan yang paling kredibel dengan reputasi komitmen, ketepatan, dan keandalan eksekusi tanpa kompromi.",
-      misi: "1. Konsistensi Janji Teknis - Menjaga keselarasan antara janji teknis, spesifikasi kerja, dan realizeasi hasil di lapangan secara konsisten.\\n2. Tepat Mutu, Volume & Waktu - Menyelesaikan setiap proyek secara tepat mutu, tepat volume, dan tepat waktu tanpa kompromi kualitas.\\n3. Kultur Tim Disiplin - Mengembangkan kultur kerja tim yang disiplin, responsif, dan memegang teguh etika profesi di setiap aspek.",
+      misi: "1. Konsistensi Janji Teknis - Menjaga keselarasan antara janji teknis, spesifikasi kerja, dan realizeasi hasil di lapangan secara konsisten.\n2. Tepat Mutu, Volume & Waktu - Menyelesaikan setiap proyek secara tepat mutu, tepat volume, dan tepat waktu tanpa kompromi kualitas.\n3. Kultur Tim Disiplin - Mengembangkan kultur kerja tim yang disiplin, responsif, dan memegang teguh etika profesi di setiap aspek.",
     },
   nilaiInti: [
     { id: 1, title: "Integritas Mutlak", desc: "Satu kata dengan perbuatan. Komitmen yang diberikan langsung ditunaikan tanpa alasan dan tanpa kompromi." },
@@ -118,6 +65,22 @@ function readContent<T>(key: string, fallback: T): T {
   } catch {
     return fallback;
   }
+}
+
+export function useProfilContent(): ProfilContent {
+  const [content, setContent] = useState<ProfilContent>(() => readContent(STORAGE_KEYS.profil, defaults.profil));
+
+  useEffect(() => {
+    const update = () => setContent(readContent(STORAGE_KEYS.profil, defaults.profil));
+    window.addEventListener("storage", update);
+    window.addEventListener("hsk_perusahaan_updated", update);
+    return () => {
+      window.removeEventListener("storage", update);
+      window.removeEventListener("hsk_perusahaan_updated", update);
+    };
+  }, []);
+
+  return content;
 }
 
 export function useVisiMisiContent(): VisiMisiContent {

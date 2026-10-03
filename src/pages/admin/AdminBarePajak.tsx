@@ -1,419 +1,495 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { PageLayout } from "@/components/landing/PageLayout";
-import { PageHeader } from "@/components/landing/PageHeader";
-import { Plus, Edit, Save, X, Trash2, Loader2 } from "lucide-react";
+import React, { useState } from "react";
+import AdminLayout from "./AdminLayout";
+import {
+  Plus,
+  Edit2,
+  Trash2,
+  RotateCcw,
+  Search,
+  Info,
+  MapPin,
+  Calendar,
+  ChevronRight,
+  Sparkles,
+  CheckCircle2,
+  X,
+  FileText,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { dataStore, useSupabaseData, BarePajakItem } from "@/lib/dataStore";
 import { showSuccess, showError } from "@/utils/toast";
-import { supabase } from "@/integrations/supabase/client";
-
-interface BarePajakItem {
-  id: string;
-  title: string;
-  description: string;
-  category: string;
-  location: string;
-  year: string;
-  status: string;
-  icon_type: string;
-  icon_bg: string;
-  sort_order: number;
-  is_active: boolean;
-}
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 
 const AdminBarePajak: React.FC = () => {
-  const [barePajakList, setBarePajakList] = useState<BarePajakItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { data: barePajak, loading, refresh } = useSupabaseData<BarePajakItem>(
+    () => dataStore.getBarePajak(),
+    ["bare_pajak"]
+  );
+
+  const [search, setSearch] = useState("");
+    const [selectedTax, setSelectedTax] = useState<BarePajakItem | null>(null);
+  const [showForm, setShowForm] = useState(false);
+  const [editing, setEditing] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [formData, setFormData] = useState<Omit<BarePajakItem, 'id'>>({
+  const [form, setForm] = useState<Omit<BarePajakItem, "id"> & { id?: string }>({
     title: "",
-    category: "Pajak",
-    tax_type: "Pajak Penghasilan",
-    period: "2024",
-    amount: 0,
-    status: "Lunas",
-    document_number: "",
     description: "",
     content: "",
-    file_url: "",
-    published: false,
-    sort_order: 0,
-    is_active: true,
+    category: "Pajak Daerah",
+    location: "",
+    year: "",
+    status: "Aktif",
+    iconType: "sd",
+    iconBg: "bg-gradient-to-br from-emerald-500 to-teal-800",
   });
 
-  // Load bare pajak from Supabase
-  useEffect(() => {
-    const loadBarePajak = async () => {
-      try {
-        const { data, error } = await supabase
-          .from('bare_pajak')
-          .select('*')
-          .order('sort_order', { ascending: true });
+  const startCreate = () => {
+    setForm({
+      title: "",
+      description: "",
+      content: "",
+      category: "Pajak Daerah",
+      location: "",
+      year: "",
+      status: "Aktif",
+      iconType: "sd",
+      iconBg: "bg-gradient-to-br from-emerald-500 to-teal-800",
+    });
+    setEditing(null);
+    setShowForm(true);
+  };
 
-        if (error) throw error;
-        setBarePajakList(data || []);
-      } catch (error) {
-        console.error("Error loading bare pajak:", error);
-        showError("Gagal memuat daftar bare pajak");
-      } finally {
-        setLoading(false);
-      }
-    };
+  const startEdit = (id: string) => {
+    const bp = barePajak.find((x) => x.id === id);
+    if (!bp) return;
+    setForm({ ...bp });
+    setEditing(id);
+    setShowForm(true);
+  };
 
-    loadBarePajak();
-  }, []);
-
-  const handleSave = async () => {
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.title.trim()) {
+      showError("Judul pajak wajib diisi");
+      return;
+    }
     setSaving(true);
     try {
-      if (editingId) {
-        // Update existing
-        const { error } = await supabase
-          .from('bare_pajak')
-          .update(formData)
-          .eq('id', editingId);
-
-        if (error) throw error;
-        showSuccess("Data bare pajak berhasil diperbarui");
-      } else {
-        // Insert new
-        const { error } = await supabase
-          .from('bare_pajak')
-          .insert(formData);
-
-        if (error) throw error;
-        showSuccess("Data bare pajak berhasil ditambahkan");
-      }
-
-      setEditingId(null);
-      setFormData({
-        title: "",
-        category: "Pajak",
-        tax_type: "Pajak Penghasilan",
-        period: new Date().getFullYear().toString(),
-        amount: 0,
-        status: "Lunas",
-        document_number: "",
-        description: "",
-        content: "",
-        file_url: "",
-        published: false,
-        sort_order: 0,
-        is_active: true,
-      });
-    } catch (error) {
-      console.error("Error saving bare pajak:", error);
-      showError("Gagal menyimpan data bare pajak");
+      const payload: BarePajakItem = {
+        id: editing || crypto.randomUUID(),
+        title: form.title,
+        description: form.description,
+        content: form.content,
+        category: form.category,
+        location: form.location,
+        year: form.year,
+        status: form.status,
+        iconType: form.iconType,
+        iconBg: form.iconBg,
+      };
+      await dataStore.upsertBarePajak(payload);
+      await refresh();
+      setShowForm(false);
+      setEditing(null);
+      showSuccess(editing ? "Pajak diperbarui" : "Pajak ditambahkan");
+    } catch (err) {
+      showError("Gagal menyimpan: " + (err as Error).message);
     } finally {
       setSaving(false);
     }
   };
 
-  const handleEdit = (barePajak: BarePajakItem) => {
-    setEditingId(barePajak.id);
-    setFormData({
-      title: barePajak.title,
-      category: barePajak.category,
-      tax_type: barePajak.tax_type,
-      period: barePajak.period,
-      amount: barePajak.amount,
-      status: barePajak.status,
-      document_number: barePajak.document_number,
-      description: barePajak.description,
-      content: barePajak.content,
-      file_url: barePajak.file_url,
-      published: barePajak.published,
-      sort_order: barePajak.sort_order,
-      is_active: barePajak.is_active,
-    });
-  };
-
   const handleDelete = async (id: string) => {
-    if (!confirm("Yakin ingin menghapus data bare pajak ini?")) return;
-    
+    if (!confirm("Hapus pajak ini?")) return;
     try {
-      const { error } = await supabase
-        .from('bare_pajak')
-        .delete()
-        .eq('id', id);
-
-      if (error) throw error;
-      showSuccess("Data bare pajak berhasil dihapus");
-    } catch (error) {
-      console.error("Error deleting bare pajak:", error);
-      showError("Gagal menghapus data bare pajak");
+      await dataStore.deleteBarePajak(id);
+      await refresh();
+      showSuccess("Pajak dihapus");
+    } catch (err) {
+      showError("Gagal menghapus: " + (err as Error).message);
     }
   };
 
-  const handleCancel = () => {
-    setEditingId(null);
-    setFormData({
-      title: "",
-      category: "Pajak",
-      tax_type: "Pajak Penghasilan",
-      period: new Date().getFullYear().toString(),
-      amount: 0,
-      status: "Lunas",
-      document_number: "",
-      description: "",
-      content: "",
-      file_url: "",
-      published: false,
-      sort_order: 0,
-      is_active: true,
-    });
+  const handleReset = async () => {
+    if (!confirm("Reset ke data awal?")) return;
+    try {
+      await dataStore.resetBarePajak();
+      await refresh();
+      showSuccess("Data pajak direset");
+    } catch (err) {
+      showError("Gagal reset: " + (err as Error).message);
+    }
   };
 
-  if (loading) {
-    return (
-      <PageLayout>
-        <div className="flex items-center justify-center py-20">
-          <div className="text-center">
-            <Loader2 className="w-8 h-8 text-sky-600 animate-spin mx-auto mb-2" />
-            <p className="text-slate-600">Memuat daftar bare pajak...</p>
-          </div>
-        </div>
-      </PageLayout>
-    );
-  }
+  const filteredTaxes = barePajak.filter((item) => {
+    const matchesSearch =
+      item.title.toLowerCase().includes(search.toLowerCase()) ||
+      (item.description && item.description.toLowerCase().includes(search.toLowerCase())) ||
+      (item.location && item.location.toLowerCase().includes(search.toLowerCase()));
+
+    return matchesSearch;
+  });
 
   return (
-    <PageLayout>
-      <PageHeader
-        title="Kelola Bare Pajak"
-        subtitle="Kelola data bare pajak yang ditampilkan di halaman publik"
-        breadcrumb="ADMIN BARE PAJAK"
-      />
-
-      <section className="py-8 bg-white">
-        <div className="container mx-auto max-w-6xl px-4">
-          <div className="flex justify-between items-center mb-6">
-            <div>
-              <h2 className="text-xl font-bold text-slate-900">Daftar Data Bare Pajak</h2>
-              <p className="text-sm text-slate-600 mt-1">Data ini akan ditampilkan di halaman Bare Pajak publik</p>
-            </div>
-            <Button
-              onClick={() => setEditingId("new")}
-              className="bg-sky-600 hover:bg-sky-700 text-white flex items-center gap-2"
-            >
-              <Plus className="w-4 h-4" />
-              Tambah Data Bare Pajak
+    <AdminLayout>
+      <div className="p-6 max-w-6xl mx-auto">
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h1 className="text-2xl font-bold text-slate-900">Pajak</h1>
+            <p className="text-sm text-slate-500 mt-1">Kelola data pajak dan informasi terkait</p>
+          </div>
+          <div className="flex gap-2">
+            <Button variant="outline" size="sm" onClick={handleReset}>
+              <RotateCcw className="w-4 h-4 mr-2" /> Reset
+            </Button>
+            <Button size="sm" onClick={startCreate}>
+              <Plus className="w-4 h-4 mr-2" /> Tambah
             </Button>
           </div>
+        </div>
 
-          {/* Form */}
-          <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden mb-6">
-            <div className="p-6">
-              <h3 className="text-lg font-semibold text-slate-900 mb-4">
-                {editingId ? (editingId === "new" ? "Tambah Data Bare Pajak Baru" : "Edit Data Bare Pajak") : "Form Data Bare Pajak"}
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Judul</label>
-                  <Input
-                    value={formData.title}
-                    onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                    placeholder="Masukkan judul"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Kategori</label>
-                  <Input
-                    value={formData.category}
-                    onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    placeholder="Contoh: Pajak"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Jenis Pajak</label>
-                  <Input
-                    value={formData.tax_type}
-                    onChange={(e) => setFormData({ ...formData, tax_type: e.target.value })}
-                    placeholder="Contoh: Pajak Penghasilan"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Periode</label>
-                  <Input
-                    value={formData.period}
-                    onChange={(e) => setFormData({ ...formData, period: e.target.value })}
-                    placeholder="Contoh: 2024"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Jumlah (IDR)</label>
-                  <Input
-                    type="number"
-                    value={formData.amount}
-                    onChange={(e) => setFormData({ ...formData, amount: parseFloat(e.target.value) })}
-                    placeholder="Masukkan jumlah"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Status</label>
-                  <Input
-                    value={formData.status}
-                    onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                    placeholder="Contoh: Lunas"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Nomor Dokumen</label>
-                  <Input
-                    value={formData.document_number}
-                    onChange={(e) => setFormData({ ...formData, document_number: e.target.value })}
-                    placeholder="Masukkan nomor dokumen"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Deskripsi</label>
-                  <Textarea
-                    value={formData.description}
-                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                    placeholder="Masukkan deskripsi"
-                    rows={3}
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1">URL File</label>
-                  <Input
-                    value={formData.file_url}
-                    onChange={(e) => setFormData({ ...formData, file_url: e.target.value })}
-                    placeholder="Masukkan URL file"
-                  />
-                </div>
-                <div className="md:col-span-2">
-                  <label className="block text-sm font-medium text-slate-700 mb-1">Isi Lengkap</label>
-                  <Textarea
-                    value={formData.content}
-                    onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                    placeholder="Masukkan isi lengkap"
-                    rows={5}
-                  />
-                </div>
-                <div className="flex items-center gap-2">
-                  <Checkbox
-                    id="published"
-                    checked={formData.published}
-                    onCheckedChange={(checked) => setFormData({ ...formData, published: checked as boolean })}
-                  />
-                  <label htmlFor="published" className="text-sm font-medium text-slate-700">
-                    Dipublikasikan
-                  </label>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Checkbox
-                    id="isActive"
-                    checked={formData.is_active}
-                    onCheckedChange={(checked) => setFormData({ ...formData, is_active: checked as boolean })}
-                  />
-                  <label htmlFor="isActive" className="text-sm font-medium text-slate-700">
-                    Aktif
-                  </label>
-                </div>
-              </div>
-              <div className="mt-4 flex gap-2">
-                <Button
-                  onClick={handleSave}
-                  disabled={saving}
-                  className="bg-green-600 hover:bg-green-700 text-white flex items-center gap-2"
-                >
-                  <Save className="w-4 h-4" />
-                  {saving ? "Menyimpan..." : editingId ? "Update" : "Simpan"}
-                </Button>
-                {editingId && (
-                  <Button
-                    onClick={handleCancel}
-                    variant="outline"
-                    className="border-slate-300 text-slate-700 hover:bg-slate-50 flex items-center gap-2"
-                  >
-                    <X className="w-4 h-4" />
-                    Batal
-                  </Button>
-                )}
+        {/* Main Content */}
+        <section className="py-12 sm:py-16 bg-slate-50 min-h-[500px]">
+          <div className="container mx-auto max-w-7xl px-4">
+
+            {/* Controls: Search */}
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+              {/* Search Input */}
+              <div className="relative w-full sm:w-72">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Cari jenis pajak..."
+                  className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-all"
+                />
               </div>
             </div>
-          </div>
 
-          {/* List */}
-          <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead className="bg-slate-50">
-                  <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Judul</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Kategori</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Jenis Pajak</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Periode</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Jumlah</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Status</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Urutan</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Status</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200">
-                  {barePajakList.map((barePajak) => (
-                    <tr key={barePajak.id} className="hover:bg-slate-50">
-                      <td className="px-6 py-4 text-sm text-slate-900">{barePajak.title}</td>
-                      <td className="px-6 py-4 text-sm text-slate-600">{barePajak.category}</td>
-                      <td className="px-6 py-4 text-sm text-slate-600">{barePajak.tax_type}</td>
-                      <td className="px-6 py-4 text-sm text-slate-600">{barePajak.period}</td>
-                      <td className="px-6 py-4 text-sm text-slate-600">Rp {barePajak.amount.toLocaleString('id-ID')}</td>
-                      <td className="px-6 py-4 text-sm text-slate-600">{barePajak.status}</td>
-                      <td className="px-6 py-4 text-sm text-slate-600">{barePajak.sort_order}</td>
-                      <td className="px-6 py-4 text-sm text-slate-600">
-                        <span className={`px-2 py-1 rounded-full text-xs ${barePajak.is_active ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}`}>
-                          {barePajak.is_active ? "Aktif" : "Tidak Aktif"}
-                        </span>
-                      </td>
-                      <td className="px-6 py-4 text-sm">
-                        <div className="flex gap-2">
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => handleEdit(barePajak)}
-                            className="text-sky-600 hover:text-sky-700 hover:bg-sky-50"
-                          >
-                            <Edit className="w-4 h-4" />
-                          </Button>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => handleDelete(barePajak.id)}
-                            className="text-red-600 hover:text-red-700 hover:bg-red-50"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </Button>
+            {/* Cards Grid */}
+            {loading && barePajak.length === 0 ? (
+              <div className="text-center py-20">
+                <div className="w-10 h-10 border-4 border-sky-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+                <p className="text-slate-600 font-medium text-sm">Memuat data perpajakan...</p>
+              </div>
+            ) : filteredTaxes.length === 0 ? (
+              <div className="text-center py-16 bg-white rounded-2xl border border-slate-200 p-8 shadow-sm">
+                <div className="w-14 h-14 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-3 text-slate-400">
+                  <Info className="w-7 h-7" />
+                </div>
+                <h3 className="text-base font-bold text-slate-800 mb-1">Data Tidak Tersedia</h3>
+                <p className="text-slate-500 text-xs sm:text-sm max-w-md mx-auto">
+                  {search
+                                      ? `Tidak ada data pajak yang cocok dengan kata kunci "${search}".`
+                                      : "Belum ada data pajak yang tersedia."}
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredTaxes.map((item) => {
+                  const IconComponent = FileText;
+                  return (
+                    <div
+                      key={item.id}
+                      onClick={() => setSelectedTax(item)}
+                      className="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-sky-400 transition-all duration-300 p-6 flex flex-col justify-between cursor-pointer group"
+                    >
+                      <div>
+                        {/* Top Badges */}
+                        <div className="flex items-center justify-between gap-2 mb-4">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-sky-50 border border-sky-100 text-sky-700 text-[11px] font-semibold">
+                            <IconComponent className="w-3.5 h-3.5" />
+                            {item.category}
+                          </span>
+
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-700 text-[11px] font-semibold">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                            {item.status || "Aktif"}
+                          </span>
                         </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            {barePajakList.length === 0 && (
-              <div className="p-8 text-center text-slate-500">
-                Belum ada data bare pajak. Klik "Tambah Data Bare Pajak" untuk menambah data baru.
+
+                        {/* Title */}
+                        <h3 className="font-bold text-slate-900 text-base sm:text-lg mb-2.5 group-hover:text-sky-600 transition-colors leading-snug">
+                          {item.title}
+                        </h3>
+
+                        {/* Description */}
+                        <p className="text-slate-600 text-xs sm:text-sm line-clamp-3 leading-relaxed mb-4">
+                          {item.description || "Kepatuhan dan pelaporan administrasi perpajakan yang dilaksanakan secara tertib sesuai regulasi."}
+                        </p>
+                      </div>
+
+                      {/* Metadata footer */}
+                      <div className="pt-4 border-t border-slate-100 mt-2">
+                        <div className="flex items-center justify-between text-xs text-slate-500 mb-3">
+                          <div className="flex items-center gap-1.5 truncate">
+                            <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                            <span className="truncate">{item.location || "Indonesia"}</span>
+                          </div>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                            <span>{item.year || "2024 / 2025"}</span>
+                          </div>
+                        </div>
+
+                        {/* Action Buttons */}
+                        <div className="flex items-center gap-2 pt-1 border-t border-slate-100">
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              startEdit(item.id);
+                            }}
+                            className="flex items-center gap-1 text-xs font-semibold text-sky-600 hover:text-sky-700 px-2 py-1 rounded hover:bg-sky-50 transition-colors"
+                          >
+                            <Edit2 className="w-3.5 h-3.5" />
+                            Edit
+                          </button>
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleDelete(item.id);
+                            }}
+                            className="flex items-center gap-1 text-xs font-semibold text-red-600 hover:text-red-700 px-2 py-1 rounded hover:bg-red-50 transition-colors"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                            Hapus
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             )}
-          </div>
 
-          <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-            <p className="text-sm text-blue-800">
-              <strong>Catatan:</strong> Perubahan yang Anda buat di sini akan langsung terlihat di halaman Bare Pajak publik. 
-              Data disimpan di Supabase database untuk sinkronisasi real-time.
-            </p>
+            {/* Compliance statement callout */}
+            <div className="mt-12 bg-gradient-to-r from-slate-900 to-sky-950 rounded-2xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-md border border-slate-800">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-semibold mb-3 border border-sky-400/30">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Integritas & Akuntabilitas
+                </div>
+                <h4 className="text-lg sm:text-xl font-bold mb-2 text-white">
+                  Komitmen Tertib Pajak CV Hanya Satu Kata
+                </h4>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Sebagai badan usaha konstruksi dan pengadaan terpercaya, seluruh transaksi, pemotongan, dan pembayaran pajak daerah maupun pusat dikelola dengan tertib melalui kanal resmi DJP Online dan Badan Pendapatan Daerah.
+                </p>
+              </div>
+              <div className="shrink-0 flex items-center gap-3">
+                <div className="p-3 bg-white/10 rounded-xl border border-white/10 text-center">
+                  <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto mb-1" />
+                  <span className="text-[11px] font-semibold text-slate-200">100% Kepatuhan</span>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
-    </PageLayout>
-  );
-};
+        </section>
 
-export default AdminBarePajak;
+        {/* Modal Detail Pajak */}
+        <Dialog open={!!selectedTax} onOpenChange={(open) => !open && setSelectedTax(null)}>
+          <DialogContent className="max-w-xl bg-white p-6 sm:p-8 rounded-2xl">
+            {selectedTax && (
+              <div>
+                <DialogHeader className="mb-4">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="px-2.5 py-0.5 rounded-md bg-sky-50 border border-sky-200 text-sky-700 text-xs font-bold">
+                      {selectedTax.category}
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                      {selectedTax.status || "Aktif"}
+                    </span>
+                  </div>
+                  <DialogTitle className="text-xl font-bold text-slate-900 leading-snug">
+                    {selectedTax.title}
+                  </DialogTitle>
+                  <DialogDescription className="text-xs text-slate-500 pt-1">
+                    Keterangan dan kepatuhan administrasi perpajakan
+                  </DialogDescription>
+                </DialogHeader>
+
+                <div className="space-y-4 text-sm text-slate-700">
+                  <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">
+                      Ringkasan
+                    </p>
+                    <p className="text-slate-800 leading-relaxed text-xs sm:text-sm">
+                      {selectedTax.description}
+                    </p>
+                  </div>
+
+                  {selectedTax.content && (
+                    <div>
+                      <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">
+                        Keterangan Detail & Regulasi
+                      </p>
+                      <p className="text-slate-700 leading-relaxed text-xs sm:text-sm whitespace-pre-line bg-sky-50/50 p-4 rounded-xl border border-sky-100">
+                        {selectedTax.content}
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-2 gap-3 pt-2">
+                    <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                      <span className="text-[11px] text-slate-400 block font-medium">Wilayah Yurisdiksi</span>
+                      <span className="text-xs sm:text-sm font-semibold text-slate-800 flex items-center gap-1.5 mt-0.5">
+                        <MapPin className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+                        {selectedTax.location || "Indonesia"}
+                      </span>
+                    </div>
+                    <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                      <span className="text-[11px] text-slate-400 block font-medium">Tahun / Periode</span>
+                      <span className="text-xs sm:text-sm font-semibold text-slate-800 flex items-center gap-1.5 mt-0.5">
+                        <Calendar className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+                        {selectedTax.year || "2024 / 2025"}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
+
+        {/* Form Tambah/Edit */}
+        {showForm && (
+          <div className="fixed bottom-0 left-0 right-0 z-50 p-4">
+            <div className="max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-2xl p-6 max-h-[80vh] overflow-y-auto">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-xl font-bold text-slate-800">
+                  {editing ? "Edit Pajak" : "Tambah Pajak Baru"}
+                </h3>
+                <button
+                  onClick={() => setShowForm(false)}
+                  className="p-1 hover:bg-slate-100 rounded-lg transition-colors"
+                >
+                  <X className="w-5 h-5 text-slate-500" />
+                </button>
+              </div>
+              <form onSubmit={handleSave} className="space-y-4">
+                <div>
+                  <Label>Judul <span className="text-red-500">*</span></Label>
+                  <Input
+                    type="text"
+                    value={form.title}
+                    onChange={(e) => setForm({ ...form, title: e.target.value })}
+                    required
+                  />
+                </div>
+                <div>
+                  <Label>Kategori</Label>
+                  <select
+                    value={form.category}
+                    onChange={(e) => setForm({ ...form, category: e.target.value })}
+                    className="w-full px-3 py-2 border border-slate-300 rounded focus:outline-none focus:border-sky-500"
+                  >
+                    <option value="Pajak Daerah">Pajak Daerah</option>
+                    <option value="Pajak Pusat">Pajak Pusat</option>
+                  </select>
+                </div>
+                <div>
+                  <Label>Deskripsi</Label>
+                  <textarea
+                    value={form.description}
+                    onChange={(e) => setForm({ ...form, description: e.target.value })}
+                    className="w-full px-3 py-2 border border-slate-300 rounded focus:outline-none focus:border-sky-500 h-24 resize-none"
+                    rows={3}
+                  ></textarea>
+                </div>
+                <div>
+                  <Label>Konten</Label>
+                  <textarea
+                    value={form.content}
+                    onChange={(e) => setForm({ ...form, content: e.target.value })}
+                    className="w-full px-3 py-2 border border-slate-300 rounded focus:outline-none focus:border-sky-500 h-32 resize-none"
+                    rows={4}
+                  ></textarea>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label>Lokasi</Label>
+                    <Input
+                      type="text"
+                      value={form.location}
+                      onChange={(e) => setForm({ ...form, location: e.target.value })}
+                    />
+                  </div>
+                  <div>
+                    <Label>Tahun</Label>
+                    <Input
+                      type="text"
+                      value={form.year}
+                      onChange={(e) => setForm({ ...form, year: e.target.value })}
+                    />
+                  </div>
+                </div>
+                <div>
+                  <Label>Status</Label>
+                  <select
+                    value={form.status}
+                    onChange={(e) => setForm({ ...form, status: e.target.value })}
+                    className="w-full px-3 py-2 border border-slate-300 rounded focus:outline-none focus:border-sky-500"
+                  >
+                    <option value="Aktif">Aktif</option>
+                    <option value="Non-Aktif">Non-Aktif</option>
+                  </select>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label>Ikon Type</Label>
+                    <select
+                      value={form.iconType}
+                      onChange={(e) => setForm({ ...form, iconType: e.target.value as any })}
+                      className="w-full px-3 py-2 border border-slate-300 rounded focus:outline-none focus:border-sky-500"
+                    >
+                      <option value="sd">sd</option>
+                      <option value="rektorat">rektorat</option>
+                      <option value="pertanian">pertanian</option>
+                      <option value="nikah">nikah</option>
+                      <option value="ponpes">ponpes</option>
+                    </select>
+                  </div>
+                  <div>
+                    <Label>Ikon Background</Label>
+                    <select
+                      value={form.iconBg}
+                      onChange={(e) => setForm({ ...form, iconBg: e.target.value as any })}
+                      className="w-full px-3 py-2 border border-slate-300 rounded focus:outline-none focus:border-sky-500"
+                    >
+                      <option value="bg-gradient-to-br from-emerald-500 to-teal-800">Emerald to Teal</option>
+                      <option value="bg-gradient-to-br from-sky-500 to-blue-800">Sky to Blue</option>
+                      <option value="bg-gradient-to-br from-amber-500 to-orange-600">Amber to Orange</option>
+                      <option value="bg-gradient-to-br from-violet-500 to-purple-800">Violet to Purple</option>
+                    </select>
+                  </div>
+                </div>
+                <div className="flex gap-2">
+                  <Button type="submit" disabled={saving}>
+                    {saving ? "Menyimpan..." : editing ? "Perbarui" : "Simpan"}
+                  </Button>
+                  <Button type="button" variant="outline" onClick={() => setShowForm(false)}>
+                    Batal
+                  </Button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
+              </div>
+              </AdminLayout>
+          );
+        };
+        
+        export default AdminBarePajak;

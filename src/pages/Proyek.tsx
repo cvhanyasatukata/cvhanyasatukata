@@ -4,52 +4,165 @@ import React from "react";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
 import { MapPin, Filter } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useProyekContent } from "@/hooks/useProyekContent";
+import { dataStore, useSupabaseData, Project } from "@/lib/dataStore";
+
+type ProjectIconKey = "sd" | "rektorat" | "pertanian" | "nikah" | "ponpes";
+
+const ProjectSymbol: React.FC<{ type: ProjectIconKey; bg: string }> = ({ type, bg }) => {
+  return (
+    <div className={`relative w-full h-full flex items-center justify-center ${bg} overflow-hidden`}>
+      <svg className="absolute inset-0 w-full h-full opacity-10" preserveAspectRatio="none" viewBox="0 0 100 100">
+        <defs>
+          <pattern id={`grid-${type}`} width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" strokeWidth="0.5" />
+          </pattern>
+        </defs>
+        <rect width="100" height="100" fill={`url(#grid-${type})`} />
+      </svg>
+      <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+      <div className="absolute bottom-0 left-0 w-32 h-32 bg-black/10 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+      <div className="relative z-10">
+        {type === "sd" && (
+          <svg viewBox="0 0 100 100" className="w-28 h-28 sm:w-36 sm:h-36">
+            <rect x="20" y="40" width="60" height="45" fill="white" />
+            <polygon points="15,42 50,18 85,42" fill="white" />
+            <rect x="49" y="10" width="2" height="20" fill="white" />
+            <polygon points="51,12 62,16 51,20" fill="#fbbf24" />
+            <rect x="44" y="60" width="12" height="25" fill={bg.includes("amber") ? "#f59e0b" : "#1e40af"} />
+            <rect x="26" y="50" width="10" height="10" fill={bg.includes("amber") ? "#f59e0b" : "#1e40af"} />
+            <rect x="64" y="50" width="10" height="10" fill={bg.includes("amber") ? "#f59e0b" : "#1e40af"} />
+            <rect x="26" y="65" width="10" height="10" fill={bg.includes("amber") ? "#f59e0b" : "#1e40af"} />
+            <rect x="64" y="65" width="10" height="10" fill={bg.includes("amber") ? "#f59e0b" : "#1e40af"} />
+            <rect x="15" y="83" width="70" height="5" fill="white" />
+          </svg>
+        )}
+        {type === "rektorat" && (
+          <svg viewBox="0 0 100 100" className="w-28 h-28 sm:w-36 sm:h-36">
+            <rect x="25" y="35" width="50" height="55" fill="white" />
+            <rect x="25" y="35" width="50" height="8" fill="#bfdbfe" />
+            <rect x="30" y="48" width="3" height="40" fill="#1e3a8a" />
+            <rect x="40" y="48" width="3" height="40" fill="#1e3a8a" />
+            <rect x="50" y="48" width="3" height="40" fill="#1e3a8a" />
+            <rect x="60" y="48" width="3" height="40" fill="#1e3a8a" />
+            <rect x="67" y="48" width="3" height="40" fill="#1e3a8a" />
+            <polygon points="20,37 50,18 80,37" fill="white" />
+            <rect x="46" y="22" width="8" height="15" fill="#1e3a8a" />
+            <rect x="20" y="88" width="60" height="4" fill="white" />
+            <rect x="18" y="86" width="64" height="3" fill="#bfdbfe" />
+          </svg>
+        )}
+        {type === "pertanian" && (
+          <svg viewBox="0 0 100 100" className="w-28 h-28 sm:w-36 sm:h-36">
+            <circle cx="50" cy="28" r="10" fill="#fbbf24" />
+            <path d="M 10 75 Q 30 55 50 70 Q 70 55 90 75 L 90 90 L 10 90 Z" fill="#86efac" />
+            <g stroke="white" strokeWidth="2" fill="none" strokeLinecap="round">
+              <line x1="30" y1="80" x2="30" y2="60" />
+              <line x1="28" y1="62" x2="30" y2="64" />
+              <line x1="32" y1="62" x2="30" y2="64" />
+              <ellipse cx="30" cy="58" rx="3" ry="5" fill="white" stroke="none" />
+              <line x1="50" y1="80" x2="50" y2="55" />
+              <line x1="48" y1="58" x2="50" y2="60" />
+              <line x1="52" y1="58" x2="50" y2="60" />
+              <ellipse cx="50" cy="53" rx="3" ry="5" fill="white" stroke="none" />
+              <line x1="70" y1="80" x2="70" y2="60" />
+              <line x1="68" y1="62" x2="70" y2="64" />
+              <line x1="72" y1="62" x2="70" y2="64" />
+              <ellipse cx="70" cy="58" rx="3" ry="5" fill="white" stroke="none" />
+            </g>
+            <rect x="10" y="88" width="80" height="6" fill="white" />
+          </svg>
+        )}
+        {type === "nikah" && (
+          <svg viewBox="0 0 100 100" className="w-28 h-28 sm:w-36 sm:h-36">
+            <path d="M 30 50 Q 30 30 50 30 Q 70 30 70 50 Z" fill="white" />
+            <rect x="15" y="35" width="8" height="55" fill="white" />
+            <polygon points="15,35 19,28 23,35" fill="white" />
+            <circle cx="19" cy="25" r="2" fill="white" />
+            <rect x="77" y="35" width="8" height="55" fill="white" />
+            <polygon points="77,35 81,28 85,35" fill="white" />
+            <circle cx="81" cy="25" r="2" fill="white" />
+            <rect x="25" y="50" width="50" height="40" fill="white" />
+            <path d="M 42 90 L 42 70 Q 50 60 58 70 L 58 90 Z" fill={bg.includes("violet") ? "#7c3aed" : "#1e40af"} />
+            <path d="M 30 80 L 30 65 Q 34 60 38 65 L 38 80 Z" fill={bg.includes("violet") ? "#7c3aed" : "#1e40af"} />
+            <path d="M 62 80 L 62 65 Q 66 60 70 65 L 70 80 Z" fill={bg.includes("violet") ? "#7c3aed" : "#1e40af"} />
+            <path d="M 50 18 A 5 5 0 1 0 52 26 A 4 4 0 1 1 50 18 Z" fill="#fbbf24" />
+            <line x1="50" y1="10" x2="50" y2="22" stroke="#fbbf24" strokeWidth="1" />
+            <rect x="10" y="88" width="80" height="5" fill="white" />
+          </svg>
+        )}
+        {type === "ponpes" && (
+          <svg viewBox="0 0 100 100" className="w-28 h-28 sm:w-36 sm:h-36">
+            <rect x="20" y="40" width="60" height="50" fill="white" />
+            <line x1="20" y1="55" x2="80" y2="55" stroke={bg.includes("rose") ? "#be185d" : "#1e40af"} strokeWidth="1" />
+            <line x1="20" y1="70" x2="80" y2="70" stroke={bg.includes("rose") ? "#be185d" : "#1e40af"} strokeWidth="1" />
+            {[45, 60, 75].map((y, row) => (
+              <g key={row}>
+                {[27, 37, 47, 57, 67].map((x) => (
+                  <rect key={`${row}-${x}`} x={x} y={y} width="6" height="6" fill={bg.includes("rose") ? "#fbcfe8" : "#bfdbfe"} />
+                ))}
+              </g>
+            ))}
+            <path d="M 44 90 L 44 78 Q 50 72 56 78 L 56 90 Z" fill={bg.includes("rose") ? "#be185d" : "#1e40af"} />
+            <path d="M 35 40 Q 35 25 50 25 Q 65 25 65 40 Z" fill="white" />
+            <path d="M 50 18 A 3 3 0 1 0 51 24 A 2.5 2.5 0 1 1 50 18 Z" fill="#fbbf24" />
+            <line x1="50" y1="13" x2="50" y2="22" stroke="#fbbf24" strokeWidth="1" />
+            <rect x="15" y="88" width="70" height="4" fill="white" />
+          </svg>
+        )}
+      </div>
+      <div className="absolute bottom-0 left-0 right-0 bg-black/20 backdrop-blur-sm py-1.5 px-3">
+        <p className="text-white text-[10px] sm:text-xs font-bold tracking-widest text-center uppercase">
+          {type === "sd" && "Sekolah"}
+          {type === "rektorat" && "Gedung Rektorat"}
+          {type === "pertanian" && "Prasarana Pertanian"}
+          {type === "nikah" && "Balai Nikah KUA"}
+          {type === "ponpes" && "Rumah Susun Ponpes"}
+        </p>
+      </div>
+    </div>
+  );
+};
 
 const Proyek: React.FC = () => {
-  const projects = useProyekContent();
+  const { data: projects, loading } = useSupabaseData<Project>(() => dataStore.getProjects(), ["projects"]);
 
   return (
     <PageLayout>
-      <PageHeader
-        title="Portofolio Proyek"
+      <PageHeader 
+        title="Portofolio Proyek" 
         subtitle="Galeri lengkap proyek konstruksi, leveransier, dan aktivitas sertifikasi yang telah kami selesaikan dengan hasil terbaik."
         breadcrumb="PROYEK"
       />
 
       <section className="py-16 sm:py-20 bg-white">
         <div className="container mx-auto max-w-7xl px-4">
-          {projects.length === 0 ? (
-            <div className="text-center py-12 text-slate-500 text-sm">
-              <Filter className="w-8 h-8 mx-auto mb-2 opacity-50" />
-              <p>Belum ada proyek.</p>
-            </div>
+          {loading && projects.length === 0 ? (
+            <div className="text-center py-12 text-slate-500 text-sm">Memuat proyek...</div>
           ) : (
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {projects.map((p) => (
                   <div key={p.id} className="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm hover:shadow-xl transition-all">
                     <div className="relative h-52 overflow-hidden">
-                      {/* Project icon will be rendered based on category */}
+                      <ProjectSymbol type={p.iconType} bg={p.iconBg} />
                       <div className="absolute top-3 right-3 flex flex-col items-end gap-1.5">
-                        <span className="bg-slate-900/90 text-sky-400 text-[11px] font-bold px-2.5 py-1 rounded-md border border-slate-700">{p.kategori}</span>
-                        <span className={`${p.status === "selesai" ? "bg-emerald-600/95" : "bg-amber-500/95"} text-white text-[11px] font-bold px-2.5 py-1 rounded-md`}>{p.status}</span>
+                        <span className="bg-slate-900/90 text-sky-400 text-[11px] font-bold px-2.5 py-1 rounded-md border border-slate-700">{p.category}</span>
+                        <span className={`${p.status === "Selesai" ? "bg-emerald-600/95" : "bg-amber-500/95"} text-white text-[11px] font-bold px-2.5 py-1 rounded-md`}>{p.status}</span>
                       </div>
                     </div>
                     <div className="p-5">
                       <h4 className="font-sans font-bold text-base text-slate-900 group-hover:text-sky-600 transition-colors leading-snug">
-                        {p.judul}
+                        {p.title}
                       </h4>
                       <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-2">
                         <MapPin className="w-3.5 h-3.5 text-sky-600" />
-                        <span>{p.lokasi}</span>
+                        <span>{p.location}</span>
                       </div>
                     </div>
                   </div>
                 ))}
               </div>
-              {projects.length === 0 && (
+              {projects.length === 0 && !loading && (
                 <div className="text-center py-12 text-slate-500 text-sm">
                   <Filter className="w-8 h-8 mx-auto mb-2 opacity-50" />
                   <p>Belum ada proyek.</p>

@@ -8,13 +8,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { showSuccess, showError } from "@/utils/toast";
-import { supabase } from "@/integrations/supabase/client";
 
 interface ContactInfo {
   alamat: string[];
   email: string[];
   telepon: string[];
-  jam_operasional: string[];
+  jamOperasional: string[];
 }
 
 const AdminKontak: React.FC = () => {
@@ -24,18 +23,16 @@ const AdminKontak: React.FC = () => {
   const [editing, setEditing] = useState(false);
   const [formData, setFormData] = useState<ContactInfo | null>(null);
 
-  // Load contact info from Supabase
+  // Load contact info from localStorage
   useEffect(() => {
-    const loadContactInfo = async () => {
+    const loadContactInfo = () => {
       try {
-        const { data, error } = await supabase
-          .from('kontak')
-          .select('*')
-          .order('created_at', { ascending: false })
-          .limit(1)
-          .single();
-
-        if (error || !data) {
+        const savedData = localStorage.getItem("kontakInfo");
+        if (savedData) {
+          const parsedData = JSON.parse(savedData);
+          setContactInfo(parsedData);
+          setFormData(parsedData);
+        } else {
           // Default data
           const defaultData: ContactInfo = {
             alamat: [
@@ -46,7 +43,7 @@ const AdminKontak: React.FC = () => {
             ],
             email: ["hanyasatukata@gmail.com"],
             telepon: ["+62 812-3456-7890", "+62 813-9876-5432"],
-            jam_operasional: [
+            jamOperasional: [
               "Senin - Jumat: 08.00 - 17.00 WIB",
               "Sabtu: 08.00 - 13.00 WIB",
               "Minggu & Hari Libur: Tutup"
@@ -54,11 +51,7 @@ const AdminKontak: React.FC = () => {
           };
           setContactInfo(defaultData);
           setFormData(defaultData);
-          // Save default data to Supabase
-          await supabase.from('kontak').insert(defaultData);
-        } else {
-          setContactInfo(data);
-          setFormData(data);
+          localStorage.setItem("kontakInfo", JSON.stringify(defaultData));
         }
       } catch (error) {
         console.error("Error loading contact info:", error);
@@ -76,34 +69,16 @@ const AdminKontak: React.FC = () => {
     
     setSaving(true);
     try {
-      // Get existing kontak ID
-      const { data: existingData } = await supabase
-        .from('kontak')
-        .select('id')
-        .order('created_at', { ascending: false })
-        .limit(1)
-        .single();
-
-      if (existingData) {
-        // Update existing
-        const { error } = await supabase
-          .from('kontak')
-          .update(formData)
-          .eq('id', existingData.id);
-
-        if (error) throw error;
-      } else {
-        // Insert new
-        const { error } = await supabase
-          .from('kontak')
-          .insert(formData);
-
-        if (error) throw error;
-      }
-
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      localStorage.setItem("kontakInfo", JSON.stringify(formData));
       setContactInfo(formData);
       setEditing(false);
       showSuccess("Informasi kontak berhasil disimpan");
+      
+      // Dispatch event for real-time sync across tabs
+      window.dispatchEvent(new Event("hsk_kontak_updated"));
     } catch (error) {
       console.error("Error saving contact info:", error);
       showError("Gagal menyimpan informasi kontak");
@@ -141,6 +116,8 @@ const AdminKontak: React.FC = () => {
     updatedData[field] = updatedData[field].filter((_, i) => i !== index);
     setFormData(updatedData);
   };
+
+  if (loading) {
     return (
       <PageLayout>
         <div className="flex items-center justify-center py-20">
@@ -344,16 +321,16 @@ const AdminKontak: React.FC = () => {
                   </h3>
                   {editing ? (
                     <div className="space-y-2">
-                      {formData?.jam_operasional.map((item, index) => (
+                      {formData?.jamOperasional.map((item, index) => (
                         <div key={index} className="flex gap-2">
                           <Input
                             value={item}
-                            onChange={(e) => handleFieldChange("jam_operasional", index, e.target.value)}
+                            onChange={(e) => handleFieldChange("jamOperasional", index, e.target.value)}
                             className="flex-1"
                             placeholder="Masukkan jam operasional"
                           />
                           <Button
-                            onClick={() => removeField("jam_operasional", index)}
+                            onClick={() => removeField("jamOperasional", index)}
                             variant="outline"
                             size="sm"
                             className="text-red-600 hover:text-red-700 hover:bg-red-50"
@@ -363,7 +340,7 @@ const AdminKontak: React.FC = () => {
                         </div>
                       ))}
                       <Button
-                        onClick={() => addField("jam_operasional")}
+                        onClick={() => addField("jamOperasional")}
                         variant="outline"
                         size="sm"
                         className="text-sky-600 hover:text-sky-700 hover:bg-sky-50"
@@ -373,7 +350,7 @@ const AdminKontak: React.FC = () => {
                     </div>
                   ) : (
                     <div className="space-y-1">
-                      {contactInfo.jam_operasional.map((item, index) => (
+                      {contactInfo.jamOperasional.map((item, index) => (
                         <p key={index} className="text-slate-600">• {item}</p>
                       ))}
                     </div>
@@ -386,7 +363,7 @@ const AdminKontak: React.FC = () => {
           <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
             <p className="text-sm text-blue-800">
               <strong>Catatan:</strong> Perubahan yang Anda buat di sini akan langsung terlihat di halaman Kontak publik. 
-              Data disimpan di Supabase database untuk sinkronisasi real-time.
+              Data disimpan di browser Anda (localStorage) untuk simulasi sinkronisasi real-time.
             </p>
           </div>
         </div>
