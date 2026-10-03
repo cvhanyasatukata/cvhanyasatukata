@@ -76,10 +76,12 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
   const [searchTerm, setSearchTerm] = useState("");
   const [perusahaanOpen, setPerusahaanOpen] = useState(false);
   const [karirOpen, setKarirOpen] = useState(false);
+  const [newsOpen, setNewsOpen] = useState(false);
 
   // Refs for dropdown containers
   const perusahaanRef = useRef<HTMLDivElement>(null);
   const karirRef = useRef<HTMLDivElement>(null);
+  const newsRef = useRef<HTMLDivElement>(null);
 
   // Close dropdowns when clicking outside
   useEffect(() => {
@@ -89,6 +91,9 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
       }
       if (karirRef.current && !karirRef.current.contains(event.target as Node)) {
         setKarirOpen(false);
+      }
+      if (newsRef.current && !newsRef.current.contains(event.target as Node)) {
+        setNewsOpen(false);
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
@@ -184,16 +189,31 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
             <Users className="w-3.5 h-3.5 text-sky-400" />
           </Link>
 
-          {/* NEWS - Direct Link */}
-                    <Link
-                      to="/news"
-                      className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
-                        isActive("/news") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
-                      }`}
-                    >
-                      <span>NEWS</span>
-                      <Newspaper className="w-3.5 h-3.5 text-sky-400" />
-                    </Link>
+          {/* NEWS - Dropdown */}
+                    <div className="relative" ref={newsRef}>
+                      <button
+                        onClick={() => setNewsOpen(!newsOpen)}
+                        className={`flex items-center gap-1.5 px-3 py-3 transition-colors uppercase ${
+                          isActive("/news") ? "text-sky-400" : "text-slate-200 hover:text-sky-400"
+                        }`}
+                      >
+                        <span>NEWS</span>
+                        <ChevronDown className={`w-3.5 h-3.5 text-sky-400 transition-transform ${newsOpen ? "rotate-180" : ""}`} />
+                      </button>
+                      {newsOpen && (
+                        <div className="absolute left-0 top-full mt-0 w-56 bg-slate-900 border border-slate-700 rounded-lg shadow-xl overflow-hidden z-50">
+                          <button onClick={() => { window.location.href = "/news?tab=corporate-social-responsibility"; setNewsOpen(false); }} className="w-full text-left px-4 py-2.5 text-xs text-slate-300 hover:bg-slate-800 hover:text-sky-400 flex items-center gap-2 transition-colors">
+                            <Users className="w-3.5 h-3.5" /> Corporate Social Responsibility
+                          </button>
+                          <button onClick={() => { window.location.href = "/news?tab=kegiatan"; setNewsOpen(false); }} className="w-full text-left px-4 py-2.5 text-xs text-slate-300 hover:bg-slate-800 hover:text-sky-400 flex items-center gap-2 transition-colors">
+                            <FileText className="w-3.5 h-3.5" /> Kegiatan
+                          </button>
+                          <button onClick={() => { window.location.href = "/news?tab=galeri"; setNewsOpen(false); }} className="w-full text-left px-4 py-2.5 text-xs text-slate-300 hover:bg-slate-800 hover:text-sky-400 flex items-center gap-2 transition-colors">
+                            <FolderKanban className="w-3.5 h-3.5" /> Galeri
+                          </button>
+                        </div>
+                      )}
+                    </div>
           
                     {/* PAJAK - Direct Link */}
                                         <Link
@@ -281,7 +301,24 @@ export const HarumJayaNavbar: React.FC<NavbarProps> = ({ onOpenRegister, onOpenS
           <Link to="/proyek" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">PROYEK</Link>
           <Link to="/pelayanan" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">PELAYANAN</Link>
           <Link to="/karir" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">KARIR</Link>
-          <Link to="/news" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">NEWS</Link>
+          
+          {/* NEWS Mobile Dropdown */}
+          <div>
+            <button
+              onClick={() => setNewsOpen(!newsOpen)}
+              className="flex items-center justify-between w-full py-1.5 text-slate-200"
+            >
+              <span>NEWS</span>
+              <ChevronDown className={`w-4 h-4 transition-transform ${newsOpen ? "rotate-180" : ""}`} />
+            </button>
+            {newsOpen && (
+              <div className="pl-4 mt-1 space-y-1 border-l border-slate-700">
+                <button onClick={() => { window.location.href = "/news?tab=corporate-social-responsibility"; setMobileMenuOpen(false); setNewsOpen(false); }} className="block py-1.5 text-xs text-slate-400 hover:text-sky-400">Corporate Social Responsibility</button>
+                <button onClick={() => { window.location.href = "/news?tab=kegiatan"; setMobileMenuOpen(false); setNewsOpen(false); }} className="block py-1.5 text-xs text-slate-400 hover:text-sky-400">Kegiatan</button>
+                <button onClick={() => { window.location.href = "/news?tab=galeri"; setMobileMenuOpen(false); setNewsOpen(false); }} className="block py-1.5 text-xs text-slate-400 hover:text-sky-400">Galeri</button>
+              </div>
+            )}
+          </div>
                     <Link to="/bare-pajak" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">PAJAK</Link>
                     <Link to="/kontak" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-slate-200">KONTAK</Link>
 
