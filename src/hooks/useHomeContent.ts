@@ -134,7 +134,7 @@ export function useHeroContent(): HeroContent {
 
     // Listen for real-time changes
     const channel = supabase
-      .channel('home_changes')
+      .channel('home_hero_changes')
       .on('postgres_changes', 
         { event: '*', schema: 'public', table: 'home_content' },
         () => {
@@ -188,7 +188,7 @@ export function useAboutContent(): AboutContent {
 
     // Listen for real-time changes
     const channel = supabase
-      .channel('home_changes')
+      .channel('home_about_changes')
       .on('postgres_changes', 
         { event: '*', schema: 'public', table: 'home_content' },
         () => {
@@ -239,7 +239,7 @@ export function useMapsContent(): MapsContent {
 
     // Listen for real-time changes
     const channel = supabase
-      .channel('home_changes')
+      .channel('home_maps_changes')
       .on('postgres_changes', 
         { event: '*', schema: 'public', table: 'home_content' },
         () => {
@@ -289,7 +289,7 @@ export function useHeaderContent(): HeaderContent {
 
     // Listen for real-time changes
     const channel = supabase
-      .channel('home_changes')
+      .channel('home_header_changes')
       .on('postgres_changes', 
         { event: '*', schema: 'public', table: 'home_content' },
         () => {
@@ -341,7 +341,7 @@ export function useFooterContent(): FooterContent {
 
     // Listen for real-time changes
     const channel = supabase
-      .channel('home_changes')
+      .channel('home_footer_changes')
       .on('postgres_changes', 
         { event: '*', schema: 'public', table: 'home_content' },
         () => {

@@ -4,27 +4,27 @@ import React from "react";
 import { PageLayout } from "@/components/landing/PageLayout";
 import { PageHeader } from "@/components/landing/PageHeader";
 import { Building2, PencilRuler, HardHat, Building, Lightbulb, GraduationCap, CheckCircle } from "lucide-react";
-import { dataStore, useSupabaseData, Service } from "@/lib/dataStore";
+import { useServicesContent } from "@/hooks/useServicesContent";
 
 const iconMap: Record<string, React.ElementType> = {
   Building2, PencilRuler, HardHat, Building, Lightbulb, GraduationCap,
 };
 
 const Pelayanan: React.FC = () => {
-  const { data: services, loading } = useSupabaseData<Service>(() => dataStore.getServices(), ["services"]);
+  const services = useServicesContent();
 
   return (
     <PageLayout>
-      <PageHeader 
-        title="Layanan Unggulan" 
+      <PageHeader
+        title="Layanan Unggulan"
         subtitle="Solusi terintegrasi untuk kebutuhan konstruksi, teknologi, dan pengembangan SDM konstruksi Anda."
         breadcrumb="PELAYANAN"
       />
 
       <section className="py-16 sm:py-20 bg-white">
         <div className="container mx-auto max-w-7xl px-4">
-          {loading && services.length === 0 ? (
-            <div className="text-center py-12 text-slate-500 text-sm">Memuat layanan...</div>
+          {services.length === 0 ? (
+            <div className="text-center py-12 text-slate-500 text-sm">Belum ada layanan.</div>
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {services.map((service) => {
